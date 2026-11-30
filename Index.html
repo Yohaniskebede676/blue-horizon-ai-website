@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Horizon AI | Join Us</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#071a36,#123d70,#087eb7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  border-radius: 22px;
+  padding: 32px 25px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.25);
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.logo-icon {
+  width: 65px;
+  height: 65px;
+  margin: auto;
+  background: linear-gradient(135deg,#087fc1,#123b70);
+  color: white;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.logo h2 {
+  color: #123b70;
+  margin-top: 13px;
+  font-size: 24px;
+}
+
+.logo p {
+  color: #8290a3;
+  font-size: 12px;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+
+h3 {
+  color: #17375e;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #8793a3;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #344b68;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dce4ed;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  background: #f8fafd;
+}
+
+input:focus {
+  border-color: #1687cb;
+  background: white;
+}
+
+.phone-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dce4ed;
+  border-radius: 10px;
+  background: #f8fafd;
+  overflow: hidden;
+}
+
+.phone-wrap:focus-within {
+  border-color: #1687cb;
+  background: white;
+}
+
+.phone-code {
+  padding: 0 12px;
+  color: #17375e;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.phone-wrap input {
+  border: none;
+  border-radius: 0;
+  min-width: 0;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 65px;
+}
+
+.show-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #087fc1;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.register-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#087fc1,#123b70);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.register-btn:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+.loader {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  border: 3px solid rgba(255,255,255,.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+.loader[hidden] {
+  display: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.message {
+  margin-top: 15px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #17375e;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  width: calc(100% - 30px);
+  max-width: 380px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #087443;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s ease;
+  z-index: 9999;
+}
+
+.notification.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #8793a3;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+a {
+  color: #087fc1;
+  font-weight: bold;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="notification" class="notification" role="status">
+  ACCOUNT LOGGED IN SUCCESSFULLY!
+</div>
+
+<div class="container">
+
+  <div class="logo">
+    <div class="logo-icon">BH</div>
+    <h2>BLUE HORIZON AI</h2>
+    <p>CONNECTING MARKETS. DELIVERING TRUST.</p>
+  </div>
+
+  <h3>Create Account</h3>
+  <p class="subtitle">Join Blue Horizon AI today.</p>
+
+  <form id="registerForm">
+
+    <div class="field">
+      <label for="phone">Phone Number</label>
+      <div class="phone-wrap">
+        <span class="phone-code">🇪🇹 +251</span>
+        <input type="tel" id="phone"
+          placeholder="9XXXXXXXX"
+          inputmode="numeric"
+          autocomplete="tel-national"
+          maxlength="12"
+          required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="password-wrap">
+        <input type="password" id="password"
+          placeholder="Create a password"
+          minlength="6"
+          autocomplete="new-password"
+          required>
+        <button type="button" class="show-password"
+          onclick="togglePassword('password', this)">SHOW</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="confirmPassword">Confirm Password</label>
+      <div class="password-wrap">
+        <input type="password" id="confirmPassword"
+          placeholder="Enter your password again"
+          minlength="6"
+          autocomplete="new-password"
+          required>
+        <button type="button" class="show-password"
+          onclick="togglePassword('confirmPassword', this)">SHOW</button>
+      </div>
+    </div>
+
+    <button class="register-btn" type="submit">
+      <span class="btn-text">REGISTER →</span>
+      <span class="loader" hidden></span>
+    </button>
+
+    <p id="message" class="message" role="status"></p>
+
+    <p id="loginLink" style="text-align:center;margin-top:20px;color:#64748b;font-size:14px;">
+      Already have an account?
+      <a href="#" onclick="showLogin(event)">Log In</a>
+    </p>
+
+  </form>
+
+  <div class="footer">
+    By joining, you agree to our terms and conditions.<br>
+    <strong>Blue Horizon AI Company</strong><br>
+    © 2026 All Rights Reserved.
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+  "https://rcgbrkiwjlgxtlejcjbm.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_Zm3I2DcH_2JrVtNCMhVtcQ_8aCTRx0A";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const form = document.getElementById("registerForm");
+
+function normalizeEthiopianPhone(value) {
+  let digits = value.replace(/\D/g, "");
+
+  if (digits.startsWith("251")) {
+    digits = digits.slice(3);
+  } else if (digits.startsWith("0")) {
+    digits = digits.slice(1);
+  }
+
+  if (!/^\d{9}$/.test(digits)) {
+    throw new Error(
+      "Enter a valid Ethiopian phone number with 9 digits."
+    );
+  }
+
+  return "+251" + digits;
+}
+
+function togglePassword(id, button) {
+  const password = document.getElementById(id);
+
+  password.type =
+    password.type === "password" ? "text" : "password";
+
+  button.textContent =
+    password.type === "password" ? "SHOW" : "HIDE";
+}
+
+async function createMemberRecord(user) {
+  const { error } = await supabaseClient
+    .from("Members")
+    .upsert({
+      id: user.id,
+      membership_level: 1,
+      account_status: "pending"
+    }, {
+      onConflict: "id",
+      ignoreDuplicates: true
+    });
+
+  if (error) {
+    console.error("Member profile error:", error.message);
+    return false;
+  }
+
+  return true;
+}
+
+function setLoading(button, loading, text) {
+  button.disabled = loading;
+  button.querySelector(".btn-text").textContent = text;
+  button.querySelector(".loader").hidden = !loading;
+}
+
+function showMessage(text, isError = false) {
+  const message = document.getElementById("message");
+  message.textContent = text;
+  message.style.color = isError ? "#dc2626" : "#087443";
+}
+
+// SHOW NOTIFICATION
+
+function showNotification(text) {
+  const notification =
+    document.getElementById("notification");
+
+  notification.textContent = text;
+  notification.classList.add("show");
+}
+
+// REGISTRATION
+
+form.onsubmit = async function(event) {
+  event.preventDefault();
+
+  const button = form.querySelector(".register-btn");
+  setLoading(button, true, "Creating Account...");
+
+  try {
+    const password =
+      document.getElementById("password").value;
+
+    const confirmPassword =
+      document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+      throw new Error("Passwords do not match.");
+    }
+
+    if (password.length < 6) {
+      throw new Error(
+        "Password must contain at least 6 characters."
+      );
+    }
+
+    const phone = normalizeEthiopianPhone(
+      document.getElementById("phone").value
+    );
+
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        phone: phone,
+        password: password
+      });
+
+    if (error) throw error;
+
+    if (!data.user) {
+      throw new Error("Account creation could not be confirmed.");
+    }
+
+    if (!data.session) {
+      throw new Error(
+        "Supabase is still requiring phone confirmation. Disable Confirm phone in Supabase Auth settings."
+      );
+    }
+
+    await createMemberRecord(data.user);
+
+    showMessage("ACCOUNT CREATED SUCCESSFULLY! Redirecting...");
+
+    window.location.href = "dashboard.html";
+
+  } catch (error) {
+    showMessage(
+      error.message || "Registration failed. Please try again.",
+      true
+    );
+
+  } finally {
+    if (!button.hidden) {
+      setLoading(button, false, "REGISTER →");
+    }
+  }
+};
+
+// PHONE LOGIN
+
+function showLogin(event) {
+  event.preventDefault();
+
+  document.querySelector("h3").textContent =
+    "Welcome Back";
+
+  document.querySelector(".subtitle").textContent =
+    "Log in to your Blue Horizon AI account.";
+
+  form.innerHTML = `
+    <div class="field">
+      <label for="loginPhone">Phone Number</label>
+      <div class="phone-wrap">
+        <span class="phone-code">🇪🇹 +251</span>
+        <input type="tel" id="loginPhone"
+          placeholder="9XXXXXXXX"
+          inputmode="numeric"
+          maxlength="12"
+          required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="loginPassword">Password</label>
+      <div class="password-wrap">
+        <input type="password" id="loginPassword"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required>
+        <button type="button" class="show-password"
+          onclick="togglePassword('loginPassword', this)">SHOW</button>
+      </div>
+    </div>
+
+    <button class="register-btn" type="submit">
+      <span class="btn-text">LOG IN →</span>
+      <span class="loader" hidden></span>
+    </button>
+
+    <p id="loginMessage" class="message" role="status"></p>
+
+    <p style="text-align:center;margin-top:20px;">
+      New member?
+      <a href="#" onclick="location.reload()">Create Account</a>
+    </p>
+  `;
+
+  form.onsubmit = async function(event) {
+    event.preventDefault();
+
+    const button = form.querySelector(".register-btn");
+
+    setLoading(button, true, "Logging in...");
+
+    try {
+      const phone = normalizeEthiopianPhone(
+        document.getElementById("loginPhone").value
+      );
+
+      const password =
+        document.getElementById("loginPassword").value;
+
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          phone: phone,
+          password: password
+        });
+
+      if (error) throw error;
+
+      // SHOW LOGIN NOTIFICATION
+      showNotification("ACCOUNT LOGGED IN SUCCESSFULLY!");
+
+      // WAIT BRIEFLY BEFORE OPENING DASHBOARD
+      setTimeout(function() {
+        window.location.href = "dashboard.html";
+      }, 1800);
+
+    } catch (error) {
+      const loginMessage =
+        document.getElementById("loginMessage");
+
+      loginMessage.textContent =
+        error.message || "Login failed. Please try again.";
+
+      loginMessage.style.color = "#dc2626";
+
+      setLoading(button, false, "LOG IN →");
+    }
+  };
+}
+</script>
+
+</body>
+</html>
