@@ -4,24 +4,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07172f">
 <title>Blue Horizon AI | Member Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-:root{--navy:#102447;--blue:#1769e0;--light:#f3f6fb;--text:#26354b;--muted:#7b8798}
+:root{--navy:#102447;--blue:#1769e0;--gold:#d4b66b;--light:#f3f6fb;--text:#26354b;--muted:#7b8798}
 body{background:var(--light);color:var(--text);min-height:100vh}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:250px;background:var(--navy);color:white;padding:25px 16px;position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;z-index:10;overflow-y:auto}
-.brand{padding:5px 12px 30px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:25px}
-.brand h2{font-size:20px;letter-spacing:.3px}
-.brand p{color:#a9c5f5;font-size:10px;letter-spacing:1.5px;margin-top:7px}
-.nav-title{color:#8298b9;font-size:10px;font-weight:bold;letter-spacing:1.5px;padding:0 12px;margin-bottom:12px}
-.nav-list{display:flex;flex-direction:column}
-.nav-button{width:100%;border:none;background:transparent;color:#d5deed;text-align:left;padding:13px 14px;border-radius:9px;margin-bottom:5px;font-size:14px;cursor:pointer;text-decoration:none;display:block}
-.nav-button:hover,.nav-button.active{background:#214477;color:white}
-.logout{margin-top:12px;color:#ffb8b8}
-.main{margin-left:250px;width:calc(100% - 250px);padding:28px 35px}
+
+/* SIDEBAR */
+.sidebar{width:350px;background:linear-gradient(160deg,#07172f,#102447 60%,#173c70);color:white;padding:25px 16px;position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;z-index:10;overflow-y:auto}
+.brand{padding:5px 12px 25px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:25px}
+.brand h2{font-size:20px;letter-spacing:.5px}
+.brand p{color:var(--gold);font-size:9px;letter-spacing:1.2px;margin-top:7px}
+.nav-title{color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:1.5px;padding:0 12px;margin-bottom:12px}
+.nav-list{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:1fr 1fr;gap:6px;direction:rtl}
+.nav-button{width:100%;border:1px solid transparent;background:transparent;color:#d5deed;text-align:left;padding:12px 9px;border-radius:9px;margin:0;font-size:12px;cursor:pointer;text-decoration:none;display:block;direction:ltr;min-width:0}
+.nav-button:hover,.nav-button.active{background:linear-gradient(120deg,#294b78,#41618c);border-color:rgba(212,182,107,.4);color:white}
+.logout{margin-top:15px;color:#ffb8b8;width:100%;text-align:center;border-color:rgba(255,184,184,.15)}
+.main{margin-left:350px;width:calc(100% - 350px);padding:28px 35px}
+
+/* TOP BAR */
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
 .topbar h2{font-size:23px;color:var(--navy)}
 .topbar p{color:var(--muted);font-size:13px;margin-top:5px}
@@ -29,10 +34,36 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 .avatar{width:35px;height:35px;background:#e5efff;color:var(--blue);border-radius:50%;display:grid;place-items:center;font-weight:bold}
 .page{display:none}
 .page.active{display:block}
-.welcome{background:linear-gradient(120deg,#102447,#1769e0);color:white;border-radius:17px;padding:30px;margin-bottom:25px}
-.welcome small{color:#c8dcff;font-size:12px;letter-spacing:1px}
-.welcome h1{font-size:26px;margin:12px 0 8px}
-.welcome p{color:#d8e6ff;font-size:14px;line-height:1.6}
+
+/* PREMIUM OVERVIEW */
+.premium-welcome{background:linear-gradient(120deg,#07172f,#102d56 60%,#1c477d);border:1px solid rgba(212,182,107,.35);border-radius:20px;padding:30px;color:white;position:relative;overflow:hidden;box-shadow:0 12px 35px rgba(7,23,47,.16);margin-bottom:30px}
+.premium-welcome:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(212,182,107,.2);border-radius:50%;right:-75px;top:-90px;box-shadow:0 0 0 25px rgba(212,182,107,.04),0 0 0 55px rgba(212,182,107,.03)}
+.premium-label{color:#e1c47e;font-size:10px;font-weight:bold;letter-spacing:2px}
+.premium-welcome-content{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:25px 0;position:relative;z-index:1}
+.welcome-greeting{color:#e1c47e!important;font-size:11px!important;letter-spacing:2px;font-weight:bold}
+.premium-welcome h1{font-size:32px;margin:10px 0;overflow-wrap:anywhere}
+.premium-welcome-content p:last-child{color:#d5e1f2;font-size:13px}
+.welcome-emblem{width:75px;height:75px;flex-shrink:0;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#e1c47e;font-size:23px;font-weight:bold;background:rgba(255,255,255,.05)}
+.welcome-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:15px;display:flex;justify-content:space-between;gap:10px;color:var(--gold);font-size:9px;letter-spacing:1.2px;font-weight:bold}
+.overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 16px}
+.overview-heading h2{color:var(--navy);font-size:19px}
+.overview-heading p{color:#8793a5;font-size:12px;margin-top:5px}
+.overview-live{color:#98752d;background:#fbf5e7;border:1px solid #eadbb6;padding:8px 11px;border-radius:20px;font-size:9px;font-weight:bold}
+.premium-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.premium-stat-card{background:white;border:1px solid #eee7d7;border-radius:15px;padding:20px;box-shadow:0 5px 20px rgba(16,36,71,.04);min-width:0}
+.premium-stat-top{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#8793a5;font-size:9px;font-weight:bold;letter-spacing:.6px}
+.premium-stat-icon{color:#b18b40;font-size:20px}
+.premium-stat-card h2{color:#102447;font-size:22px;margin:17px 0 7px;overflow-wrap:anywhere}
+.premium-stat-card p{color:#8995a6;font-size:11px;line-height:1.5}
+.balance-card{background:linear-gradient(145deg,#102447,#1b477c);border-color:#b18b40}
+.balance-card .premium-stat-top,.balance-card h2,.balance-card p{color:white}
+.balance-card .premium-stat-icon{color:#e1c47e}
+.quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick-actions button{background:white;border:1px solid #e8edf5;border-radius:13px;padding:17px 10px;color:#26354b;font-size:12px;font-weight:bold;cursor:pointer;transition:.2s}
+.quick-actions button:hover{border-color:#c5a45c;transform:translateY(-3px);box-shadow:0 7px 18px rgba(16,36,71,.08)}
+.quick-actions button span{display:block;color:#b18b40;font-size:23px;margin-bottom:9px}
+
+/* GENERAL COMPONENTS */
 .section-heading{margin:28px 0 15px;font-size:17px;color:var(--navy)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .stat-card{background:white;border-radius:14px;padding:22px;box-shadow:0 3px 15px rgba(0,0,0,.035)}
@@ -40,6 +71,7 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 .stat-card h2{font-size:23px;margin-top:12px;color:var(--navy)}
 .panel{background:white;border-radius:14px;padding:24px;margin-bottom:18px;box-shadow:0 3px 15px rgba(0,0,0,.035)}
 .panel h3{color:var(--navy);font-size:16px;margin-bottom:18px}
+.premium-information{border-top:3px solid var(--gold)}
 .info-row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #edf0f5;font-size:13px}
 .info-row:last-child{border-bottom:none}
 .info-row span:first-child{color:var(--muted)}
@@ -201,17 +233,19 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 .telegram-link{display:block;text-decoration:none;text-align:center;padding:14px 9px;background:#eaf5ff;color:#1769e0;border-radius:10px;font-size:12px;font-weight:bold}
 .telegram-link:hover{background:#d8eaff}
 
+@media(max-width:1050px){
+.premium-stats{grid-template-columns:1fr 1fr}
+}
 @media(max-width:800px){
 .sidebar{width:100%;height:auto;position:relative;padding:15px}
 .layout{display:block}
 .brand{padding:5px 8px 15px;margin-bottom:15px}
 .nav-title{display:none}
-.nav-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:5px}
-.nav-button{width:auto;min-width:max-content;margin:0;padding:10px 12px;font-size:12px}
-.logout{margin-top:0}
+.nav-list{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:1fr 1fr;gap:6px;direction:rtl}
+.nav-button{width:100%;min-width:0;margin:0;padding:11px 8px;font-size:11px}
+.logout{margin-top:12px}
 .main{margin-left:0;width:100%;padding:20px 15px}
 .stats{grid-template-columns:1fr}
-.welcome{padding:23px}
 .welcome h1{font-size:22px}
 .topbar h2{font-size:19px}
 }
@@ -232,6 +266,11 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 .task-card{padding:17px}
 .task-card-top{flex-direction:column}
 .task-deadline{white-space:normal}
+.premium-welcome{padding:22px}
+.premium-welcome h1{font-size:25px}
+.welcome-emblem{width:58px;height:58px;font-size:18px}
+.premium-stats{grid-template-columns:1fr}
+.quick-actions{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -245,6 +284,7 @@ body{background:var(--light);color:var(--text);min-height:100vh}
         <p>CONNECTING MARKETS. DELIVERING TRUST.</p>
     </div>
     <div class="nav-title">MAIN MENU</div>
+
     <div class="nav-list">
         <button class="nav-button active" onclick="showPage('home',this)">⌂ Overview</button>
         <button class="nav-button" onclick="showPage('account',this)">▣ Account</button>
@@ -257,8 +297,8 @@ body{background:var(--light);color:var(--text);min-height:100vh}
         <button class="nav-button" onclick="showPage('support',this)">✉ Customer Service</button>
         <a class="nav-button" href="https://t.me/BLUEHORIZONAI" target="_blank" rel="noopener noreferrer">✈ Telegram Channel</a>
         <a class="nav-button" href="https://t.me/+Zp_hnjMi2rU2YTZk" target="_blank" rel="noopener noreferrer">◉ Discussion Group</a>
-        <button class="nav-button logout" onclick="logout()">↪ Logout</button>
     </div>
+    <button class="nav-button logout" onclick="logout()">↪ Logout</button>
 </aside>
 
 <main class="main" id="dashboardContent" style="display:none">
@@ -273,24 +313,68 @@ body{background:var(--light);color:var(--text);min-height:100vh}
         </div>
     </div>
 
+    <!-- PREMIUM OVERVIEW -->
     <section class="page active" id="home">
-        <div class="welcome">
-            <small>BLUE HORIZON AI MEMBER PORTAL</small>
-            <h1>Welcome Back!</h1>
-            <p>Manage your account, membership, tasks and payment information from one place.</p>
+        <div class="premium-welcome">
+            <div class="premium-label">✦ BLUE HORIZON AI · MEMBER PORTAL</div>
+            <div class="premium-welcome-content">
+                <div>
+                    <p class="welcome-greeting">WELCOME BACK</p>
+                    <h1 id="welcomeName">Member</h1>
+                    <p>Your membership journey, all in one place.</p>
+                </div>
+                <div class="welcome-emblem">BH</div>
+            </div>
+            <div class="welcome-bottom">
+                <span>CONNECTING MARKETS.</span>
+                <span>DELIVERING TRUST.</span>
+            </div>
         </div>
-        <h3 class="section-heading">Account Overview</h3>
-        <div class="stats">
-            <div class="stat-card"><span>Membership Level</span><h2 id="homeLevel">Level 0</h2></div>
-            <div class="stat-card"><span>Account Status</span><h2 id="homeStatus">Pending</h2></div>
-            <div class="stat-card"><span>Account Balance</span><h2>Not available</h2></div>
+
+        <div class="overview-heading">
+            <div><h2>Account Overview</h2><p>Your membership at a glance</p></div>
+            <span class="overview-live">● ACCOUNT</span>
         </div>
-        <h3 class="section-heading">Account Information</h3>
-        <div class="panel">
+
+        <div class="premium-stats">
+            <div class="premium-stat-card">
+                <div class="premium-stat-top"><span>MEMBERSHIP LEVEL</span><span class="premium-stat-icon">♛</span></div>
+                <h2 id="homeLevel">Level 0</h2>
+                <p>Your current membership</p>
+            </div>
+            <div class="premium-stat-card">
+                <div class="premium-stat-top"><span>ACCOUNT STATUS</span><span class="premium-stat-icon">✓</span></div>
+                <h2 id="homeStatus">Pending</h2>
+                <p>Your account verification status</p>
+            </div>
+            <div class="premium-stat-card balance-card">
+                <div class="premium-stat-top"><span>ACCOUNT BALANCE</span><span class="premium-stat-icon">◇</span></div>
+                <h2 id="homeBalance">Not available</h2>
+                <p>Balance information</p>
+            </div>
+        </div>
+
+        <div class="overview-heading">
+            <div><h2>Quick Actions</h2><p>Access your member services</p></div>
+        </div>
+
+        <div class="quick-actions">
+            <button onclick="showPage('account')"><span>▣</span>My Account</button>
+            <button onclick="showPage('bank')"><span>▤</span>Bank Account</button>
+            <button onclick="showPage('membership')"><span>♛</span>Membership</button>
+            <button onclick="showPage('tasks')"><span>✓</span>Daily Tasks</button>
+            <button onclick="showPage('payments')"><span>◇</span>Payments</button>
+            <button onclick="showPage('invitation')"><span>✧</span>Invite Members</button>
+        </div>
+
+        <div class="panel premium-information" style="margin-top:25px">
+            <h3>Personal Account Information</h3>
+            <div class="info-row"><span>Full Name</span><span id="homeFullName">Loading...</span></div>
             <div class="info-row"><span>Phone Number</span><span id="homePhone">Loading...</span></div>
             <div class="info-row"><span>Member ID</span><span id="homeID">Loading...</span></div>
             <div class="info-row"><span>Membership</span><span id="homeMembership">Level 0</span></div>
         </div>
+
         <div class="panel">
             <h3>Official Community</h3>
             <div class="telegram-links">
@@ -305,6 +389,7 @@ body{background:var(--light);color:var(--text);min-height:100vh}
         <p class="page-description">Your registered account information.</p>
         <div class="panel">
             <h3>Account Details</h3>
+            <div class="info-row"><span>Full Name</span><span id="accountFullName">Loading...</span></div>
             <div class="info-row"><span>Phone Number</span><span id="accountPhone">Loading...</span></div>
             <div class="info-row"><span>Member ID</span><span id="accountID">Loading...</span></div>
             <div class="info-row"><span>Account Status</span><span id="accountStatus">Loading...</span></div>
@@ -319,13 +404,10 @@ body{background:var(--light);color:var(--text);min-height:100vh}
             <h3>REGISTER YOUR BANK ACCOUNT</h3>
             <p>Select your bank and carefully enter your account details. Each member can register one bank account.</p>
         </div>
-
         <div id="bankLoading" class="panel">Checking your bank account...</div>
-
         <div id="bankFormArea" class="bank-form" style="display:none">
             <h3>Bank Account Details</h3>
             <p class="subtext">Please ensure that your account holder name and account number are correct.</p>
-
             <form id="bankForm">
                 <div class="form-group">
                     <label for="bankName">Choose Your Bank</label>
@@ -360,7 +442,6 @@ body{background:var(--light);color:var(--text);min-height:100vh}
                     </select>
                     <p class="bank-select-hint">Choose your bank from the list. You can search by bank name.</p>
                 </div>
-
                 <div class="form-group">
                     <label for="accountHolder">Account Holder's Full Name</label>
                     <input type="text" id="accountHolder" placeholder="Enter the name registered with your bank" maxlength="120" required>
@@ -373,14 +454,11 @@ body{background:var(--light);color:var(--text);min-height:100vh}
                     <label for="confirmBankAccount">Confirm Bank Account Number</label>
                     <input type="text" id="confirmBankAccount" placeholder="Re-enter your bank account number" maxlength="50" autocomplete="off" required>
                 </div>
-                <div class="notice" style="margin-bottom:18px">
-                    <strong>Important:</strong> You can register only one bank account. Contact customer service if you need a correction.
-                </div>
+                <div class="notice" style="margin-bottom:18px"><strong>Important:</strong> You can register only one bank account. Contact customer service if you need a correction.</div>
                 <button type="submit" class="bank-submit" id="bankSubmit">REGISTER BANK ACCOUNT</button>
                 <div id="bankMessage" class="bank-message" role="status"></div>
             </form>
         </div>
-
         <div id="bankSavedArea" style="display:none">
             <div class="bank-saved">
                 <h3>YOUR REGISTERED BANK ACCOUNT</h3>
@@ -406,27 +484,18 @@ body{background:var(--light);color:var(--text);min-height:100vh}
         </div>
     </section>
 
-    <!-- CONNECTED DAILY TASK CENTER -->
     <section class="page" id="tasks">
         <h2 class="page-title">Daily Tasks</h2>
         <p class="page-description">View published tasks, complete the instructions and submit your proof for review.</p>
-
         <div class="bank-hero">
             <h3>BLUE HORIZON AI TASK CENTER</h3>
             <p>Complete the published task and submit a screenshot as proof. Your submission status will appear here after submission.</p>
         </div>
-
         <div class="task-toolbar">
-            <div>
-                <strong style="color:#102447;font-size:14px">Available Tasks</strong>
-                <div class="task-count" id="taskCount">Loading tasks...</div>
-            </div>
+            <div><strong style="color:#102447;font-size:14px">Available Tasks</strong><div class="task-count" id="taskCount">Loading tasks...</div></div>
             <button class="task-refresh" id="taskRefreshButton" onclick="loadTasks()">↻ REFRESH TASKS</button>
         </div>
-
-        <div id="taskList">
-            <div class="task-loading">Loading published tasks...</div>
-        </div>
+        <div id="taskList"><div class="task-loading">Loading published tasks...</div></div>
     </section>
 
     <section class="page" id="payments">
@@ -438,17 +507,8 @@ body{background:var(--light);color:var(--text);min-height:100vh}
         </div>
         <div class="panel">
             <h3>Payment Request</h3>
-            <div class="form-group">
-                <label>Request Type</label>
-                <select id="paymentType">
-                    <option value="Deposit">Deposit</option>
-                    <option value="Withdrawal">Withdrawal</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Amount (ETB)</label>
-                <input type="number" id="paymentAmount" placeholder="Enter amount" min="1">
-            </div>
+            <div class="form-group"><label>Request Type</label><select id="paymentType"><option value="Deposit">Deposit</option><option value="Withdrawal">Withdrawal</option></select></div>
+            <div class="form-group"><label>Amount (ETB)</label><input type="number" id="paymentAmount" placeholder="Enter amount" min="1"></div>
             <button class="primary-button" onclick="paymentNotice()">Submit Request</button>
         </div>
     </section>
@@ -456,50 +516,28 @@ body{background:var(--light);color:var(--text);min-height:100vh}
     <section class="page" id="invitation">
         <h2 class="page-title">Invitation Center</h2>
         <p class="page-description">Invite new members to Blue Horizon AI using your personal invitation link.</p>
-
         <div class="invite-hero">
             <div class="invite-label">BLUE HORIZON AI · MEMBER REFERRAL PROGRAM</div>
             <h2>Grow With Your Network.</h2>
             <p>Share your personal invitation link with friends and people you know. Every member has an individual invitation code for accurate referral tracking.</p>
         </div>
-
         <div class="invite-stats">
-            <div class="invite-stat">
-                <div class="stat-icon">👥</div>
-                <small>Total Members Invited</small>
-                <h2 id="referralCount">—</h2>
-            </div>
-            <div class="invite-stat">
-                <div class="stat-icon">✧</div>
-                <small>Your Invitation Status</small>
-                <h2 id="referralStatus" style="font-size:19px">Loading...</h2>
-            </div>
+            <div class="invite-stat"><div class="stat-icon">👥</div><small>Total Members Invited</small><h2 id="referralCount">—</h2></div>
+            <div class="invite-stat"><div class="stat-icon">✧</div><small>Your Invitation Status</small><h2 id="referralStatus" style="font-size:19px">Loading...</h2></div>
         </div>
-
         <div class="invite-card">
             <h3>Your Personal Invitation Code</h3>
             <p class="invite-subtitle">This unique code belongs to your account. Share it with people you want to invite.</p>
-            <div class="invite-code-box">
-                <div class="invite-code" id="myReferralCode">Loading...</div>
-                <button class="invite-copy" onclick="copyReferralCode()">COPY CODE</button>
-            </div>
+            <div class="invite-code-box"><div class="invite-code" id="myReferralCode">Loading...</div><button class="invite-copy" onclick="copyReferralCode()">COPY CODE</button></div>
             <div class="invite-message" id="codeMessage" role="status"></div>
         </div>
-
         <div class="invite-card">
             <h3>Your Personal Registration Link</h3>
             <p class="invite-subtitle">Anyone who registers through this link will have your invitation code included in the registration address.</p>
-            <div class="invite-link-box">
-                <input type="text" id="myReferralLink" class="invite-link-input" readonly placeholder="Generating your personal link...">
-                <button class="invite-action" onclick="copyReferralLink()">COPY LINK</button>
-            </div>
-            <div class="invite-share">
-                <button onclick="shareReferralLink()">↗ SHARE INVITATION</button>
-                <button onclick="openRegistrationLink()">↗ OPEN REGISTRATION</button>
-            </div>
+            <div class="invite-link-box"><input type="text" id="myReferralLink" class="invite-link-input" readonly placeholder="Generating your personal link..."><button class="invite-action" onclick="copyReferralLink()">COPY LINK</button></div>
+            <div class="invite-share"><button onclick="shareReferralLink()">↗ SHARE INVITATION</button><button onclick="openRegistrationLink()">↗ OPEN REGISTRATION</button></div>
             <div class="invite-message" id="linkMessage" role="status"></div>
         </div>
-
         <div class="invite-card">
             <h3>How It Works</h3>
             <p class="invite-subtitle">Three simple steps to invite new members.</p>
@@ -508,12 +546,8 @@ body{background:var(--light);color:var(--text);min-height:100vh}
                 <div class="invite-step"><span>2</span><h4>Member Registers</h4><p>The new member opens your link and completes registration.</p></div>
                 <div class="invite-step"><span>3</span><h4>Referral Recorded</h4><p>The registration is associated with your member account.</p></div>
             </div>
-            <div class="invite-note">
-                <strong>Important Information</strong><br>
-                Each member has a unique invitation code. Referral counts display registrations recorded under your account. Any invitation rewards are subject to the official program terms and eligibility requirements.
-            </div>
+            <div class="invite-note"><strong>Important Information</strong><br>Each member has a unique invitation code. Referral counts display registrations recorded under your account. Any invitation rewards are subject to the official program terms and eligibility requirements.</div>
         </div>
-
         <div class="invite-card">
             <button class="invite-refresh" onclick="loadInvitationCenter()">↻ REFRESH</button>
             <h3>Invitation Information</h3>
@@ -530,6 +564,7 @@ body{background:var(--light);color:var(--text);min-height:100vh}
         <p class="page-description">Your personal account profile.</p>
         <div class="panel">
             <h3>Profile Information</h3>
+            <div class="info-row"><span>Full Name</span><span id="profileFullName">Loading...</span></div>
             <div class="info-row"><span>Phone Number</span><span id="profilePhone">Loading...</span></div>
             <div class="info-row"><span>Member ID</span><span id="profileID">Loading...</span></div>
             <div class="info-row"><span>Membership Level</span><span id="profileLevel">Level 0</span></div>
@@ -541,14 +576,10 @@ body{background:var(--light);color:var(--text);min-height:100vh}
         <p class="page-description">Professional assistance whenever you need it.</p>
         <div class="panel telegram-support">
             <div class="telegram-icon">
-                <svg viewBox="0 0 24 24" fill="#229ED9" aria-hidden="true">
-                    <path d="M21.9 4.2c.2-1-.8-1.8-1.7-1.4L2.6 9.7c-1.2.5-1.2 2.2.1 2.6l4.5 1.4 1.7 5.2c.4 1.1 1.8 1.3 2.5.4l2.5-3.1 4.6 3.4c.9.7 2.2.2 2.4-.9l3-14.5ZM9.2 13.1l8.9-5.8-7.2 7.1-.3 3.1-1.4-4.4Z"/>
-                </svg>
+                <svg viewBox="0 0 24 24" fill="#229ED9" aria-hidden="true"><path d="M21.9 4.2c.2-1-.8-1.8-1.7-1.4L2.6 9.7c-1.2.5-1.2 2.2.1 2.6l4.5 1.4 1.7 5.2c.4 1.1 1.8 1.3 2.5.4l2.5-3.1 4.6 3.4c.9.7 2.2.2 2.4-.9l3-14.5ZM9.2 13.1l8.9-5.8-7.2 7.1-.3 3.1-1.4-4.4Z"/></svg>
             </div>
             <h3>Blue Horizon AI Customer Service</h3>
-            <p style="color:#7b8798;font-size:14px;line-height:1.8;margin-bottom:25px">
-                Do you have a question or need assistance with your account, membership, tasks or payments? Our customer service team is ready to help you.
-            </p>
+            <p style="color:#7b8798;font-size:14px;line-height:1.8;margin-bottom:25px">Do you have a question or need assistance with your account, membership, tasks or payments? Our customer service team is ready to help you.</p>
             <a href="https://t.me/Blue_Horizon_Service1" target="_blank" rel="noopener noreferrer" class="telegram-button">Contact Us on Telegram</a>
             <p style="color:#98a2b1;font-size:12px;margin-top:17px">Official Telegram: @Blue_Horizon_Service1</p>
             <div class="telegram-links">
@@ -558,10 +589,7 @@ body{background:var(--light);color:var(--text);min-height:100vh}
         </div>
     </section>
 
-    <div class="footer">
-        © 2026 Blue Horizon AI Company. All rights reserved.
-        <br><br>CONNECTING MARKETS. DELIVERING TRUST.
-    </div>
+    <div class="footer">© 2026 Blue Horizon AI Company. All rights reserved.<br><br>CONNECTING MARKETS. DELIVERING TRUST.</div>
 </main>
 
 <div class="loading" id="loading">Loading your dashboard...</div>
@@ -582,9 +610,7 @@ body{background:var(--light);color:var(--text);min-height:100vh}
         <div class="program-item"><div class="emoji">💵</div><div><h3>Minimum Withdrawal: 22 ETB</h3><p>Withdrawal requests are subject to account verification and applicable requirements.</p></div></div>
         <div class="program-item"><div class="emoji">🚫</div><div><h3>Zero Withdrawal Fees</h3><p>The program advertises zero withdrawal fees. Check the actual payment terms for any other deductions.</p></div></div>
         <div class="program-item"><div class="emoji">🌟</div><div><h3>Our Commitment</h3><p>Clear program information, transparent procedures and accessible customer support.</p></div></div>
-        <div class="program-disclaimer">
-            <strong>Important:</strong> Please review all deposit, withdrawal and referral conditions before making financial commitments. Advertised rewards and fees should be verified against the actual company policies.
-        </div>
+        <div class="program-disclaimer"><strong>Important:</strong> Please review all deposit, withdrawal and referral conditions before making financial commitments. Advertised rewards and fees should be verified against the actual company policies.</div>
         <div class="telegram-links">
             <a class="telegram-link" href="https://t.me/BLUEHORIZONAI" target="_blank" rel="noopener noreferrer">✈ JOIN TELEGRAM CHANNEL</a>
             <a class="telegram-link" href="https://t.me/+Zp_hnjMi2rU2YTZk" target="_blank" rel="noopener noreferrer">◉ JOIN DISCUSSION GROUP</a>
@@ -594,133 +620,103 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 </div>
 
 <script>
-const SUPABASE_URL = "https://rcgbrkiwjlgxtlejcjbm.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Zm3I2DcH_2JrVtNCMhVtcQ_8aCTRx0A";
-const TASK_BUCKET = "task-screenshots";
-const MAX_TASK_IMAGE_SIZE = 8 * 1024 * 1024;
+const SUPABASE_URL="https://rcgbrkiwjlgxtlejcjbm.supabase.co";
+const SUPABASE_KEY="sb_publishable_Zm3I2DcH_2JrVtNCMhVtcQ_8aCTRx0A";
+const TASK_BUCKET="task-screenshots";
+const MAX_TASK_IMAGE_SIZE=8*1024*1024;
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let currentUser = null;
-let currentReferralCode = "";
-let currentReferralLink = "";
-let taskListCache = [];
+let currentUser=null;
+let currentReferralCode="";
+let currentReferralLink="";
+let taskListCache=[];
 
 function showPage(pageId,button){
     document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
     document.querySelectorAll(".nav-button").forEach(nav=>nav.classList.remove("active"));
-    document.getElementById(pageId).classList.add("active");
+    const page=document.getElementById(pageId);
+    if(!page)return;
+    page.classList.add("active");
     if(button)button.classList.add("active");
     window.scrollTo(0,0);
-
     if(pageId==="invitation")loadInvitationCenter();
     if(pageId==="tasks")loadTasks();
 }
 
-function openProgramModal(){
-    document.getElementById("programModal").style.display="flex";
-}
+function openProgramModal(){document.getElementById("programModal").style.display="flex"}
+function closeProgramModal(){document.getElementById("programModal").style.display="none"}
 
-function closeProgramModal(){
-    document.getElementById("programModal").style.display="none";
-}
-
-/* VERIFIED BANK LOGO IMAGE SOURCES */
-const BANK_LOGOS = {
-    "Commercial Bank of Ethiopia (CBE)":"https://logo.et/logos/commercial-bank-of-ethiopia/commercial-bank-of-ethiopia-logo-1024.png",
-    "Bank of Abyssinia":"https://logo.et/logos/bank-of-abyssinia/bank-of-abyssinia-logo-1024.png",
-    "Awash Bank":"https://logo.et/logos/awash-bank/awash-bank-logo-1024.png",
-    "Bunna Bank":"https://logo.et/logos/bunna-bank/bunna-bank-logo-904.png",
-    "Dashen Bank":"https://logo.et/logos/dashen-bank/dashen-bank-logo-1024.png",
-    "Wegagen Bank":"https://logo.et/logos/wegagen-bank/wegagen-bank-logo-1024.png",
-    "Nib International Bank":"https://logo.et/logos/nib-international-bank/nib-international-bank-logo-1024.png",
-    "Cooperative Bank of Oromia":"https://logo.et/logos/cooperative-bank-of-oromia/cooperative-bank-of-oromia-logo-1024.png",
-    "Zemen Bank":"https://logo.et/logos/zemen-bank/zemen-bank-logo-1024.png",
-    "Amhara Bank":"https://logo.et/logos/amhara-bank/amhara-bank-logo-1024.png",
-    "Enat Bank":"https://logo.et/logos/enat-bank/enat-bank-logo-1024.png",
-    "Berhan Bank":"https://logo.et/logos/berhan-bank/berhan-bank-logo-1024.png",
-    "Siinqee Bank":"https://logo.et/logos/siinqee-bank/siinqee-bank-logo-1024.png",
-    "Ahadu Bank":"https://logo.et/logos/ahadu-bank/ahadu-bank-logo-1024.png",
-    "ZamZam Bank":"https://logo.et/logos/zamzam-bank/zamzam-bank-logo-1024.png",
-    "Tsedey Bank":"https://logo.et/logos/tsedey-bank/tsedey-bank-logo-1024.png",
-    "Hijra Bank":"https://logo.et/logos/hijra-bank/hijra-bank-logo-1024.png",
-    "Shabelle Bank":"https://logo.et/logos/shabelle-bank/shabelle-bank-logo-1024.png"
+/* BANK LOGOS */
+const BANK_LOGOS={
+"Commercial Bank of Ethiopia (CBE)":"https://logo.et/logos/commercial-bank-of-ethiopia/commercial-bank-of-ethiopia-logo-1024.png",
+"Bank of Abyssinia":"https://logo.et/logos/bank-of-abyssinia/bank-of-abyssinia-logo-1024.png",
+"Awash Bank":"https://logo.et/logos/awash-bank/awash-bank-logo-1024.png",
+"Bunna Bank":"https://logo.et/logos/bunna-bank/bunna-bank-logo-904.png",
+"Dashen Bank":"https://logo.et/logos/dashen-bank/dashen-bank-logo-1024.png",
+"Wegagen Bank":"https://logo.et/logos/wegagen-bank/wegagen-bank-logo-1024.png",
+"Nib International Bank":"https://logo.et/logos/nib-international-bank/nib-international-bank-logo-1024.png",
+"Cooperative Bank of Oromia":"https://logo.et/logos/cooperative-bank-of-oromia/cooperative-bank-of-oromia-logo-1024.png",
+"Zemen Bank":"https://logo.et/logos/zemen-bank/zemen-bank-logo-1024.png",
+"Amhara Bank":"https://logo.et/logos/amhara-bank/amhara-bank-logo-1024.png",
+"Enat Bank":"https://logo.et/logos/enat-bank/enat-bank-logo-1024.png",
+"Berhan Bank":"https://logo.et/logos/berhan-bank/berhan-bank-logo-1024.png",
+"Siinqee Bank":"https://logo.et/logos/siinqee-bank/siinqee-bank-logo-1024.png",
+"Ahadu Bank":"https://logo.et/logos/ahadu-bank/ahadu-bank-logo-1024.png",
+"ZamZam Bank":"https://logo.et/logos/zamzam-bank/zamzam-bank-logo-1024.png",
+"Tsedey Bank":"https://logo.et/logos/tsedey-bank/tsedey-bank-logo-1024.png",
+"Hijra Bank":"https://logo.et/logos/hijra-bank/hijra-bank-logo-1024.png",
+"Shabelle Bank":"https://logo.et/logos/shabelle-bank/shabelle-bank-logo-1024.png"
 };
 
 /* PREMIUM SEARCHABLE BANK SELECTOR */
 function initializePremiumBankSelector(){
     const select=document.getElementById("bankName");
     if(!select||select.dataset.premiumReady)return;
-
     select.dataset.premiumReady="true";
     select.required=false;
     select.classList.add("bank-native-select");
-
     const banks=Array.from(select.options).filter(option=>option.value!=="");
     const wrapper=document.createElement("div");
     wrapper.className="bank-select-wrap";
-
     const trigger=document.createElement("button");
     trigger.type="button";
     trigger.className="bank-select-trigger";
     trigger.setAttribute("aria-expanded","false");
     trigger.setAttribute("aria-haspopup","listbox");
-
     const triggerLeft=document.createElement("span");
     triggerLeft.className="bank-select-left";
-    const triggerLogo=createBankLogo("Blue Horizon AI","BH");
-
     const triggerText=document.createElement("span");
     const triggerName=document.createElement("span");
     triggerName.className="bank-select-name";
     triggerName.textContent="Choose your bank";
-
     const triggerCaption=document.createElement("span");
     triggerCaption.className="bank-select-caption";
     triggerCaption.textContent="Select your preferred bank";
-
-    triggerText.appendChild(triggerName);
-    triggerText.appendChild(triggerCaption);
-    triggerLeft.appendChild(triggerLogo);
-    triggerLeft.appendChild(triggerText);
-
+    triggerText.append(triggerName,triggerCaption);
+    triggerLeft.append(createBankLogo("Blue Horizon AI","BH"),triggerText);
     const arrow=document.createElement("span");
     arrow.className="bank-select-arrow";
     arrow.textContent="⌄";
-
-    trigger.appendChild(triggerLeft);
-    trigger.appendChild(arrow);
-
+    trigger.append(triggerLeft,arrow);
     const dropdown=document.createElement("div");
     dropdown.className="bank-dropdown";
-
     const searchBox=document.createElement("div");
     searchBox.className="bank-search-box";
-
     const searchIcon=document.createElement("span");
     searchIcon.className="bank-search-icon";
     searchIcon.textContent="⌕";
-
     const search=document.createElement("input");
     search.type="search";
     search.placeholder="Search for your bank...";
     search.autocomplete="off";
     search.setAttribute("aria-label","Search banks");
-
-    searchBox.appendChild(searchIcon);
-    searchBox.appendChild(search);
-
+    searchBox.append(searchIcon,search);
     const optionsArea=document.createElement("div");
     optionsArea.className="bank-options";
     optionsArea.setAttribute("role","listbox");
-
-    dropdown.appendChild(searchBox);
-    dropdown.appendChild(optionsArea);
-
+    dropdown.append(searchBox,optionsArea);
     select.parentNode.insertBefore(wrapper,select);
-    wrapper.appendChild(select);
-    wrapper.appendChild(trigger);
-    wrapper.appendChild(dropdown);
+    wrapper.append(select,trigger,dropdown);
 
     function initials(name){
         const cleaned=name.replace(/\(.*?\)/g,"").trim();
@@ -732,7 +728,6 @@ function initializePremiumBankSelector(){
         if(words.length===1)return words[0].substring(0,3).toUpperCase();
         return (words[0][0]+words[1][0]).toUpperCase();
     }
-
     function createBankLogo(bankName,fallbackText){
         const frame=document.createElement("span");
         frame.className="bank-logo-frame";
@@ -740,7 +735,6 @@ function initializePremiumBankSelector(){
         fallback.className="bank-logo-fallback";
         fallback.textContent=fallbackText||initials(bankName);
         frame.appendChild(fallback);
-
         const logoURL=BANK_LOGOS[bankName];
         if(logoURL){
             const image=document.createElement("img");
@@ -749,19 +743,17 @@ function initializePremiumBankSelector(){
             image.loading="lazy";
             image.decoding="async";
             image.referrerPolicy="no-referrer";
-            image.onload=()=>{fallback.style.display="none"};
+            image.onload=()=>fallback.style.display="none";
             image.onerror=()=>{image.remove();fallback.style.display="grid"};
             frame.appendChild(image);
         }
         return frame;
     }
-
     function updateTrigger(){
         const selected=select.options[select.selectedIndex];
         const oldLogo=triggerLeft.querySelector(".bank-logo-frame");
         const name=trigger.querySelector(".bank-select-name");
         const caption=trigger.querySelector(".bank-select-caption");
-
         if(!selected||!selected.value){
             oldLogo.replaceWith(createBankLogo("Blue Horizon AI","BH"));
             name.textContent="Choose your bank";
@@ -772,11 +764,9 @@ function initializePremiumBankSelector(){
         name.textContent=selected.textContent;
         caption.textContent="Selected bank · Ready to register";
     }
-
     function renderOptions(query=""){
         optionsArea.innerHTML="";
         const filtered=banks.filter(option=>option.textContent.toLowerCase().includes(query.toLowerCase()));
-
         if(!filtered.length){
             const empty=document.createElement("div");
             empty.className="bank-no-results";
@@ -784,7 +774,6 @@ function initializePremiumBankSelector(){
             optionsArea.appendChild(empty);
             return;
         }
-
         filtered.forEach(option=>{
             const item=document.createElement("button");
             item.type="button";
@@ -792,29 +781,21 @@ function initializePremiumBankSelector(){
             item.setAttribute("role","option");
             item.setAttribute("aria-selected",String(select.value===option.value));
             if(select.value===option.value)item.classList.add("selected");
-
             const logo=createBankLogo(option.textContent);
             const text=document.createElement("span");
             text.className="bank-option-text";
-
             const name=document.createElement("strong");
             name.textContent=option.textContent;
-
             const caption=document.createElement("small");
-            caption.textContent=BANK_LOGOS[option.textContent]?"Official bank logo":"Bank logo unavailable · Select this bank";
-
-            text.appendChild(name);
-            text.appendChild(caption);
-            item.appendChild(logo);
-            item.appendChild(text);
-
+            caption.textContent=BANK_LOGOS[option.textContent]?"Bank logo":"Bank logo unavailable · Select this bank";
+            text.append(name,caption);
+            item.append(logo,text);
             if(select.value===option.value){
                 const check=document.createElement("span");
                 check.className="bank-option-check";
                 check.textContent="✓";
                 item.appendChild(check);
             }
-
             item.addEventListener("click",()=>{
                 select.value=option.value;
                 select.dispatchEvent(new Event("change",{bubbles:true}));
@@ -828,403 +809,162 @@ function initializePremiumBankSelector(){
             optionsArea.appendChild(item);
         });
     }
-
     function closeDropdown(){
         wrapper.classList.remove("open");
         trigger.setAttribute("aria-expanded","false");
     }
-
     trigger.addEventListener("click",()=>{
         const isOpen=wrapper.classList.toggle("open");
         trigger.setAttribute("aria-expanded",String(isOpen));
-        if(isOpen){
-            search.value="";
-            renderOptions();
-            setTimeout(()=>search.focus(),50);
-        }
+        if(isOpen){search.value="";renderOptions();setTimeout(()=>search.focus(),50)}
     });
-
     search.addEventListener("input",()=>renderOptions(search.value));
     search.addEventListener("keydown",event=>{
-        if(event.key==="Escape"){
-            closeDropdown();
-            trigger.focus();
-        }
+        if(event.key==="Escape"){closeDropdown();trigger.focus()}
     });
-
-    document.addEventListener("click",event=>{
-        if(!wrapper.contains(event.target))closeDropdown();
-    });
-
-    select.addEventListener("change",()=>{
-        updateTrigger();
-        renderOptions(search.value);
-    });
-
+    document.addEventListener("click",event=>{if(!wrapper.contains(event.target))closeDropdown()});
+    select.addEventListener("change",()=>{updateTrigger();renderOptions(search.value)});
     renderOptions();
     updateTrigger();
 }
 
-/* SAFE HTML TEXT */
+/* SAFE HTML */
 function escapeHTML(value){
-    return String(value??"").replace(/[&<>"']/g,char=>({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
-    })[char]);
+    return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 
-/* TASK DEADLINE CHECK */
+/* TASK DEADLINES */
 function isTaskExpired(task){
     if(!task.deadline)return false;
     const deadline=new Date(task.deadline);
     if(Number.isNaN(deadline.getTime()))return false;
     return deadline.getTime()<Date.now();
 }
-
 function formatTaskDeadline(deadline){
     if(!deadline)return "No deadline specified";
     const date=new Date(deadline);
     if(Number.isNaN(date.getTime()))return "Deadline not available";
-    return date.toLocaleString(undefined,{
-        year:"numeric",month:"short",day:"numeric",
-        hour:"2-digit",minute:"2-digit"
-    });
+    return date.toLocaleString(undefined,{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
 }
 
-/* LOAD PUBLISHED TASKS AND MEMBER SUBMISSIONS */
+/* LOAD TASKS */
 async function loadTasks(){
     const list=document.getElementById("taskList");
     const count=document.getElementById("taskCount");
     const refresh=document.getElementById("taskRefreshButton");
-
-    if(!currentUser){
-        list.innerHTML='<div class="notice">Please log in again to view your tasks.</div>';
-        return;
-    }
-
+    if(!currentUser){list.innerHTML='<div class="notice">Please log in again to view your tasks.</div>';return}
     refresh.disabled=true;
     refresh.textContent="LOADING...";
     list.innerHTML='<div class="task-loading">Loading published tasks...</div>';
     count.textContent="Checking for available tasks...";
-
     try{
-        const {data:tasks,error:taskError}=await supabaseClient
-            .from("tasks")
-            .select("id,title,video_url,instructions,deadline,status,created_at,published_at")
-            .eq("status","PUBLISHED")
-            .order("published_at",{ascending:false});
-
+        const {data:tasks,error:taskError}=await supabaseClient.from("tasks").select("id,title,video_url,instructions,deadline,status,created_at,published_at").eq("status","PUBLISHED").order("published_at",{ascending:false});
         if(taskError)throw taskError;
-
         const publishedTasks=tasks||[];
         taskListCache=publishedTasks;
-
         if(!publishedTasks.length){
             count.textContent="0 published tasks";
-            list.innerHTML=`
-                <div class="task-empty">
-                    <div class="task-empty-icon">📋</div>
-                    <h3>No Published Tasks Yet</h3>
-                    <p>There are currently no tasks published for members.<br>Please check again later.</p>
-                </div>`;
+            list.innerHTML='<div class="task-empty"><div class="task-empty-icon">📋</div><h3>No Published Tasks Yet</h3><p>There are currently no tasks published for members.<br>Please check again later.</p></div>';
             return;
         }
-
         const taskIds=publishedTasks.map(task=>task.id);
-
-        const {data:submissions,error:submissionError}=await supabaseClient
-            .from("task_submissions")
-            .select("id,task_id,user_id,screenshot_path,confirmation,status,reviewer_note,submitted_at,reviewed_at")
-            .eq("user_id",currentUser.id)
-            .in("task_id",taskIds);
-
+        const {data:submissions,error:submissionError}=await supabaseClient.from("task_submissions").select("id,task_id,user_id,screenshot_path,confirmation,status,reviewer_note,submitted_at,reviewed_at").eq("user_id",currentUser.id).in("task_id",taskIds);
         if(submissionError)throw submissionError;
-
-        const submissionMap=new Map(
-            (submissions||[]).map(item=>[String(item.task_id),item])
-        );
-
+        const submissionMap=new Map((submissions||[]).map(item=>[String(item.task_id),item]));
         count.textContent=publishedTasks.length+" published task"+(publishedTasks.length===1?"":"s");
-
-        list.innerHTML=publishedTasks.map((task,index)=>{
-            const submission=submissionMap.get(String(task.id));
-            return renderTaskCard(task,submission,index);
-        }).join("");
-
+        list.innerHTML=publishedTasks.map((task,index)=>renderTaskCard(task,submissionMap.get(String(task.id)),index)).join("");
     }catch(error){
         console.error("Task loading error:",error);
         count.textContent="Unable to load tasks";
-        list.innerHTML=`
-            <div class="notice">
-                <strong>Unable to load tasks.</strong><br>
-                ${escapeHTML(error.message||"Please try again later.")}
-            </div>`;
+        list.innerHTML='<div class="notice"><strong>Unable to load tasks.</strong><br>'+escapeHTML(error.message||"Please try again later.")+'</div>';
     }finally{
         refresh.disabled=false;
         refresh.textContent="↻ REFRESH TASKS";
     }
 }
 
-/* RENDER A TASK CARD */
+/* TASK CARD */
 function renderTaskCard(task,submission,index){
     const expired=isTaskExpired(task);
     const title=escapeHTML(task.title||"Daily Task");
     const instructions=escapeHTML(task.instructions||"Please follow the task instructions.");
     const deadline=escapeHTML(formatTaskDeadline(task.deadline));
-
     let videoButton="";
     if(task.video_url){
         let safeVideoURL="";
         try{
             const parsed=new URL(task.video_url);
-            if(parsed.protocol==="https:"||parsed.protocol==="http:"){
-                safeVideoURL=parsed.href;
-            }
+            if(parsed.protocol==="https:"||parsed.protocol==="http:")safeVideoURL=parsed.href;
         }catch(error){}
-
-        if(safeVideoURL){
-            videoButton=`<a class="task-video" href="${escapeHTML(safeVideoURL)}" target="_blank" rel="noopener noreferrer">▶ WATCH TASK VIDEO</a>`;
-        }
+        if(safeVideoURL)videoButton='<a class="task-video" href="'+escapeHTML(safeVideoURL)+'" target="_blank" rel="noopener noreferrer">▶ WATCH TASK VIDEO</a>';
     }
-
-    let statusHTML="";
     let submissionHTML="";
-
     if(submission){
         const status=String(submission.status||"PENDING").toUpperCase();
         const allowed=["PENDING","APPROVED","REJECTED"];
         const safeStatus=allowed.includes(status)?status:"PENDING";
-        const statusClass=safeStatus.toLowerCase();
-
-        statusHTML=`<span class="task-status ${statusClass}">${safeStatus}</span>`;
-
-        let reviewNote="";
-        if(submission.reviewer_note){
-            reviewNote=`
-                <div class="task-review-note">
-                    <strong>Supervisor Feedback:</strong><br>
-                    ${escapeHTML(submission.reviewer_note)}
-                </div>`;
-        }
-
-        let submittedDate="";
-        if(submission.submitted_at){
-            submittedDate=`<div class="task-file-hint">Submitted: ${escapeHTML(formatTaskDeadline(submission.submitted_at))}</div>`;
-        }
-
-        submissionHTML=`
-            <div class="task-upload-area">
-                ${statusHTML}
-                ${submittedDate}
-                ${reviewNote}
-                <div class="notice" style="margin-top:13px">
-                    You have already submitted this task. Your submission is recorded and cannot be submitted again.
-                </div>
-            </div>`;
+        let reviewNote=submission.reviewer_note?'<div class="task-review-note"><strong>Supervisor Feedback:</strong><br>'+escapeHTML(submission.reviewer_note)+'</div>':"";
+        let submittedDate=submission.submitted_at?'<div class="task-file-hint">Submitted: '+escapeHTML(formatTaskDeadline(submission.submitted_at))+'</div>':"";
+        submissionHTML='<div class="task-upload-area"><span class="task-status '+safeStatus.toLowerCase()+'">'+safeStatus+'</span>'+submittedDate+reviewNote+'<div class="notice" style="margin-top:13px">You have already submitted this task. Your submission is recorded and cannot be submitted again.</div></div>';
     }else if(expired){
-        statusHTML='<span class="task-status expired">DEADLINE PASSED</span>';
-        submissionHTML=`
-            <div class="task-upload-area">
-                ${statusHTML}
-                <div class="notice" style="margin-top:13px">The submission deadline for this task has passed. New submissions are closed.</div>
-            </div>`;
+        submissionHTML='<div class="task-upload-area"><span class="task-status expired">DEADLINE PASSED</span><div class="notice" style="margin-top:13px">The submission deadline for this task has passed. New submissions are closed.</div></div>';
     }else{
-        statusHTML='<span class="task-status available">AVAILABLE</span>';
-        submissionHTML=`
-            <div class="task-upload-area">
-                ${statusHTML}
-                <form onsubmit="submitTask(event,'${escapeHTML(String(task.id))}')">
-                    <label for="taskFile_${index}">Upload Your Screenshot</label>
-                    <input
-                        type="file"
-                        id="taskFile_${index}"
-                        accept="image/jpeg,image/png,image/webp,image/gif"
-                        required
-                    >
-                    <div class="task-file-hint">Accepted formats: JPG, PNG, WEBP or GIF. Maximum file size: 8 MB.</div>
-
-                    <label class="task-confirm">
-                        <input type="checkbox" id="taskConfirm_${index}" required>
-                        <span>I confirm that I have completed this task and that the screenshot I am submitting is genuine and belongs to this task.</span>
-                    </label>
-
-                    <button type="submit" class="task-submit" id="taskSubmit_${index}">SUBMIT TASK FOR REVIEW</button>
-                    <div class="task-message" id="taskMessage_${index}" role="status"></div>
-                </form>
-            </div>`;
+        submissionHTML='<div class="task-upload-area"><span class="task-status available">AVAILABLE</span><form onsubmit="submitTask(event,\''+escapeHTML(String(task.id))+'\')"><label for="taskFile_'+index+'">Upload Your Screenshot</label><input type="file" id="taskFile_'+index+'" accept="image/jpeg,image/png,image/webp,image/gif" required><div class="task-file-hint">Accepted formats: JPG, PNG, WEBP or GIF. Maximum file size: 8 MB.</div><label class="task-confirm"><input type="checkbox" id="taskConfirm_'+index+'" required><span>I confirm that I have completed this task and that the screenshot I am submitting is genuine and belongs to this task.</span></label><button type="submit" class="task-submit" id="taskSubmit_'+index+'">SUBMIT TASK FOR REVIEW</button><div class="task-message" id="taskMessage_'+index+'" role="status"></div></form></div>';
     }
-
-    return `
-        <article class="task-card">
-            <div class="task-card-top">
-                <div>
-                    <div class="task-number">TASK ${index+1}</div>
-                    <h3>${title}</h3>
-                </div>
-                <div class="task-deadline">⏱ ${deadline}</div>
-            </div>
-
-            <div class="task-instructions">${instructions}</div>
-            ${videoButton}
-            ${submissionHTML}
-        </article>`;
+    return '<article class="task-card"><div class="task-card-top"><div><div class="task-number">TASK '+(index+1)+'</div><h3>'+title+'</h3></div><div class="task-deadline">⏱ '+deadline+'</div></div><div class="task-instructions">'+instructions+'</div>'+videoButton+submissionHTML+'</article>';
 }
 
-/* SUBMIT TASK SCREENSHOT */
+/* SUBMIT TASK */
 async function submitTask(event,taskId){
     event.preventDefault();
-
-    if(!currentUser){
-        alert("Your login session has expired. Please log in again.");
-        return;
-    }
-
+    if(!currentUser){alert("Your login session has expired. Please log in again.");return}
     const taskIndex=taskListCache.findIndex(task=>String(task.id)===String(taskId));
-    if(taskIndex===-1){
-        alert("This task could not be found. Refresh your task list.");
-        return;
-    }
-
+    if(taskIndex===-1){alert("This task could not be found. Refresh your task list.");return}
     const task=taskListCache[taskIndex];
-
-    if(isTaskExpired(task)){
-        alert("The deadline for this task has passed.");
-        await loadTasks();
-        return;
-    }
-
+    if(isTaskExpired(task)){alert("The deadline for this task has passed.");await loadTasks();return}
     const fileInput=document.getElementById("taskFile_"+taskIndex);
     const confirmInput=document.getElementById("taskConfirm_"+taskIndex);
     const button=document.getElementById("taskSubmit_"+taskIndex);
     const message=document.getElementById("taskMessage_"+taskIndex);
-
-    if(!fileInput||!fileInput.files||!fileInput.files.length){
-        message.className="task-message error";
-        message.textContent="Please select a screenshot before submitting.";
-        return;
-    }
-
-    if(!confirmInput.checked){
-        message.className="task-message error";
-        message.textContent="Please confirm that you have completed this task.";
-        return;
-    }
-
+    if(!fileInput||!fileInput.files||!fileInput.files.length){message.className="task-message error";message.textContent="Please select a screenshot before submitting.";return}
+    if(!confirmInput.checked){message.className="task-message error";message.textContent="Please confirm that you have completed this task.";return}
     const file=fileInput.files[0];
     const allowedTypes=["image/jpeg","image/png","image/webp","image/gif"];
-
-    if(!allowedTypes.includes(file.type)){
-        message.className="task-message error";
-        message.textContent="Please upload a JPG, PNG, WEBP or GIF image.";
-        return;
-    }
-
-    if(file.size>MAX_TASK_IMAGE_SIZE){
-        message.className="task-message error";
-        message.textContent="Your image is larger than 8 MB. Please choose a smaller image.";
-        return;
-    }
-
+    if(!allowedTypes.includes(file.type)){message.className="task-message error";message.textContent="Please upload a JPG, PNG, WEBP or GIF image.";return}
+    if(file.size>MAX_TASK_IMAGE_SIZE){message.className="task-message error";message.textContent="Your image is larger than 8 MB. Please choose a smaller image.";return}
     button.disabled=true;
     button.textContent="UPLOADING YOUR SUBMISSION...";
     message.className="task-message";
     message.textContent="Please wait while your screenshot is uploaded.";
-
     let uploadedPath=null;
-
     try{
-        /* Check again for an existing submission */
-        const {data:existing,error:existingError}=await supabaseClient
-            .from("task_submissions")
-            .select("id,status")
-            .eq("task_id",task.id)
-            .eq("user_id",currentUser.id)
-            .maybeSingle();
-
+        const {data:existing,error:existingError}=await supabaseClient.from("task_submissions").select("id,status").eq("task_id",task.id).eq("user_id",currentUser.id).maybeSingle();
         if(existingError)throw existingError;
-
-        if(existing){
-            message.className="task-message error";
-            message.textContent="You have already submitted this task. Refreshing your task status.";
-            await loadTasks();
-            return;
-        }
-
-        /* Create a safe file name */
-        const extensionMap={
-            "image/jpeg":"jpg",
-            "image/png":"png",
-            "image/webp":"webp",
-            "image/gif":"gif"
-        };
-
-        const extension=extensionMap[file.type];
-        const safeName="task_"+Date.now()+"."+extension;
+        if(existing){message.className="task-message error";message.textContent="You have already submitted this task. Refreshing your task status.";await loadTasks();return}
+        const extensionMap={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"};
+        const safeName="task_"+Date.now()+"."+extensionMap[file.type];
         const storagePath=currentUser.id+"/"+task.id+"/"+safeName;
-
-        /* Upload image to the private task-screenshots bucket */
-        const {data:uploadData,error:uploadError}=await supabaseClient
-            .storage
-            .from(TASK_BUCKET)
-            .upload(storagePath,file,{
-                cacheControl:"3600",
-                upsert:false,
-                contentType:file.type
-            });
-
+        const {data:uploadData,error:uploadError}=await supabaseClient.storage.from(TASK_BUCKET).upload(storagePath,file,{cacheControl:"3600",upsert:false,contentType:file.type});
         if(uploadError)throw uploadError;
         uploadedPath=uploadData.path;
-
         button.textContent="SAVING SUBMISSION...";
-
-        /* Save the submission record */
-        const {error:insertError}=await supabaseClient
-            .from("task_submissions")
-            .insert({
-                task_id:task.id,
-                user_id:currentUser.id,
-                screenshot_path:uploadedPath,
-                confirmation:true,
-                status:"PENDING"
-            });
-
+        const {error:insertError}=await supabaseClient.from("task_submissions").insert({task_id:task.id,user_id:currentUser.id,screenshot_path:uploadedPath,confirmation:true,status:"PENDING"});
         if(insertError)throw insertError;
-
         message.className="task-message success";
         message.textContent="✓ Your task has been submitted successfully. Your submission is now PENDING review.";
-
         await loadTasks();
-
     }catch(error){
         console.error("Task submission error:",error);
-
-        /* Remove uploaded file if database insertion failed */
         if(uploadedPath){
-            const {error:removeError}=await supabaseClient
-                .storage
-                .from(TASK_BUCKET)
-                .remove([uploadedPath]);
-
+            const {error:removeError}=await supabaseClient.storage.from(TASK_BUCKET).remove([uploadedPath]);
             if(removeError)console.error("Uploaded file cleanup error:",removeError);
         }
-
         let friendlyMessage=error.message||"Your task could not be submitted.";
-
-        if(error.code==="23505"){
-            friendlyMessage="You have already submitted this task.";
-            await loadTasks();
-        }else if(error.code==="42501"){
-            friendlyMessage="Permission denied. Please contact customer service.";
-        }else if(error.statusCode==="413"){
-            friendlyMessage="The uploaded image is too large.";
-        }
-
+        if(error.code==="23505"){friendlyMessage="You have already submitted this task.";await loadTasks()}
+        else if(error.code==="42501")friendlyMessage="Permission denied. Please contact customer service.";
+        else if(error.statusCode==="413")friendlyMessage="The uploaded image is too large.";
         message.className="task-message error";
         message.textContent=friendlyMessage;
-
     }finally{
         if(document.getElementById("taskSubmit_"+taskIndex)){
             button.disabled=false;
@@ -1233,36 +973,35 @@ async function submitTask(event,taskId){
     }
 }
 
-/* DASHBOARD INITIALIZATION */
+/* LOAD MEMBER DASHBOARD */
 async function loadDashboard(){
     try{
         const {data:authData,error:authError}=await supabaseClient.auth.getUser();
-
-        if(authError||!authData.user){
-            window.location.replace("index.html");
-            return;
-        }
-
+        if(authError||!authData.user){window.location.replace("index.html");return}
         currentUser=authData.user;
-
         const phone=currentUser.phone||"Not available";
         const memberID=currentUser.id;
-
+        let fullName="Member";
         let membershipLevel=0;
         let accountStatus="Pending";
 
         const {data:member,error:memberError}=await supabaseClient
             .from("Members")
-            .select("id,membership_level,account_status")
+            .select('id, "Full name", membership_level, account_status')
             .eq("id",memberID)
             .maybeSingle();
 
         if(memberError)console.error("Member information error:",memberError);
-
         if(member){
+            fullName=member["Full name"]||"Member";
             membershipLevel=member.membership_level??0;
             accountStatus=member.account_status??"Pending";
         }
+
+        document.getElementById("welcomeName").textContent=fullName;
+        document.getElementById("homeFullName").textContent=fullName;
+        document.getElementById("accountFullName").textContent=fullName;
+        document.getElementById("profileFullName").textContent=fullName;
 
         document.getElementById("topPhone").textContent=phone;
         document.getElementById("homePhone").textContent=phone;
@@ -1289,66 +1028,39 @@ async function loadDashboard(){
 
         document.getElementById("loading").style.display="none";
         document.getElementById("dashboardContent").style.display="block";
-
         openProgramModal();
-
     }catch(error){
         console.error("Dashboard error:",error);
-        document.getElementById("loading").textContent=
-            "Unable to load your dashboard: "+(error.message||"Unknown error");
+        document.getElementById("loading").textContent="Unable to load your dashboard: "+(error.message||"Unknown error");
     }
 }
 
 /* INVITATION CENTER */
 async function loadInvitationCenter(){
     const errorBox=document.getElementById("referralError");
-
-    if(!currentUser){
-        errorBox.textContent="Your login session is unavailable. Please log in again.";
-        return;
-    }
-
+    if(!currentUser){errorBox.textContent="Your login session is unavailable. Please log in again.";return}
     errorBox.textContent="";
     document.getElementById("myReferralCode").textContent="Loading...";
     document.getElementById("referralCount").textContent="...";
     document.getElementById("referralStatus").textContent="Loading...";
-
     try{
-        const {data:member,error:memberError}=await supabaseClient
-            .from("Members")
-            .select("id,referral_code")
-            .eq("id",currentUser.id)
-            .single();
-
+        const {data:member,error:memberError}=await supabaseClient.from("Members").select("id,referral_code").eq("id",currentUser.id).single();
         if(memberError)throw memberError;
-
-        if(!member||!member.referral_code){
-            throw new Error("Your invitation code has not been generated. Please contact customer service.");
-        }
-
+        if(!member||!member.referral_code)throw new Error("Your invitation code has not been generated. Please contact customer service.");
         currentReferralCode=String(member.referral_code).trim();
-
         const registrationURL=new URL("index.html",window.location.href);
         registrationURL.searchParams.set("ref",currentReferralCode);
         currentReferralLink=registrationURL.toString();
-
         document.getElementById("myReferralCode").textContent=currentReferralCode;
         document.getElementById("myReferralLink").value=currentReferralLink;
         document.getElementById("referralMemberID").textContent=currentUser.id;
         document.getElementById("referralCodeDetail").textContent=currentReferralCode;
         document.getElementById("referralStatus").textContent="Active";
-
-        const {count,error:countError}=await supabaseClient
-            .from("Members")
-            .select("id",{count:"exact",head:true})
-            .eq("referred_by",currentUser.id);
-
+        const {count,error:countError}=await supabaseClient.from("Members").select("id",{count:"exact",head:true}).eq("referred_by",currentUser.id);
         if(countError)throw countError;
-
         const totalReferrals=count??0;
         document.getElementById("referralCount").textContent=totalReferrals;
         document.getElementById("referralCountDetail").textContent=totalReferrals;
-
     }catch(error){
         console.error("Invitation Center error:",error);
         document.getElementById("myReferralCode").textContent="Unavailable";
@@ -1360,71 +1072,29 @@ async function loadInvitationCenter(){
     }
 }
 
-/* COPY INVITATION CODE */
+/* COPY AND SHARE INVITATION */
 async function copyReferralCode(){
-    if(!currentReferralCode){
-        alert("Your invitation code is not available yet.");
-        return;
-    }
-    try{
-        await navigator.clipboard.writeText(currentReferralCode);
-        document.getElementById("codeMessage").textContent="✓ Your invitation code has been copied successfully.";
-    }catch(error){
-        fallbackCopy(currentReferralCode);
-        document.getElementById("codeMessage").textContent="Your invitation code is ready to copy.";
-    }
+    if(!currentReferralCode){alert("Your invitation code is not available yet.");return}
+    try{await navigator.clipboard.writeText(currentReferralCode);document.getElementById("codeMessage").textContent="✓ Your invitation code has been copied successfully."}
+    catch(error){fallbackCopy(currentReferralCode);document.getElementById("codeMessage").textContent="Your invitation code is ready to copy."}
 }
-
-/* COPY INVITATION LINK */
 async function copyReferralLink(){
-    if(!currentReferralLink){
-        alert("Your invitation link is not available yet.");
-        return;
-    }
-    try{
-        await navigator.clipboard.writeText(currentReferralLink);
-        document.getElementById("linkMessage").textContent="✓ Your personal invitation link has been copied.";
-    }catch(error){
-        fallbackCopy(currentReferralLink);
-        document.getElementById("linkMessage").textContent="Your invitation link is ready to copy.";
-    }
+    if(!currentReferralLink){alert("Your invitation link is not available yet.");return}
+    try{await navigator.clipboard.writeText(currentReferralLink);document.getElementById("linkMessage").textContent="✓ Your personal invitation link has been copied."}
+    catch(error){fallbackCopy(currentReferralLink);document.getElementById("linkMessage").textContent="Your invitation link is ready to copy."}
 }
-
-/* SHARE INVITATION */
 async function shareReferralLink(){
-    if(!currentReferralLink){
-        alert("Your invitation link is not available yet.");
-        return;
-    }
-
-    const shareData={
-        title:"Blue Horizon AI",
-        text:"Join Blue Horizon AI using my personal invitation link:",
-        url:currentReferralLink
-    };
-
+    if(!currentReferralLink){alert("Your invitation link is not available yet.");return}
+    const shareData={title:"Blue Horizon AI",text:"Join Blue Horizon AI using my personal invitation link:",url:currentReferralLink};
     if(navigator.share){
-        try{
-            await navigator.share(shareData);
-        }catch(error){
-            if(error.name!=="AbortError")console.error("Share error:",error);
-        }
-    }else{
-        await copyReferralLink();
-        alert("Your invitation link has been copied. You can now share it with your friends.");
-    }
+        try{await navigator.share(shareData)}
+        catch(error){if(error.name!=="AbortError")console.error("Share error:",error)}
+    }else{await copyReferralLink();alert("Your invitation link has been copied. You can now share it with your friends.")}
 }
-
-/* OPEN REGISTRATION */
 function openRegistrationLink(){
-    if(!currentReferralLink){
-        alert("Your invitation link is not available yet.");
-        return;
-    }
+    if(!currentReferralLink){alert("Your invitation link is not available yet.");return}
     window.open(currentReferralLink,"_blank","noopener,noreferrer");
 }
-
-/* COPY FALLBACK */
 function fallbackCopy(text){
     const input=document.createElement("textarea");
     input.value=text;
@@ -1432,13 +1102,7 @@ function fallbackCopy(text){
     input.style.opacity="0";
     document.body.appendChild(input);
     input.select();
-
-    try{
-        document.execCommand("copy");
-    }catch(error){
-        console.error("Copy failed:",error);
-    }
-
+    try{document.execCommand("copy")}catch(error){console.error("Copy failed:",error)}
     document.body.removeChild(input);
 }
 
@@ -1447,48 +1111,30 @@ async function loadBankAccount(){
     const loading=document.getElementById("bankLoading");
     const formArea=document.getElementById("bankFormArea");
     const savedArea=document.getElementById("bankSavedArea");
-
     loading.style.display="block";
     loading.textContent="Checking your bank account...";
     loading.className="panel";
     formArea.style.display="none";
     savedArea.style.display="none";
-
     try{
-        if(!currentUser||!currentUser.id){
-            throw new Error("Your login session was not found. Please log in again.");
-        }
-
-        const {data,error}=await supabaseClient
-            .from("bank_accounts")
-            .select("bank_name,account_holder,account_number,registered_at")
-            .eq("user_id",currentUser.id)
-            .maybeSingle();
-
+        if(!currentUser||!currentUser.id)throw new Error("Your login session was not found. Please log in again.");
+        const {data,error}=await supabaseClient.from("bank_accounts").select("bank_name,account_holder,account_number,registered_at").eq("user_id",currentUser.id).maybeSingle();
         if(error)throw error;
-
         if(data){
             document.getElementById("savedBankName").textContent=data.bank_name||"Not available";
             document.getElementById("savedHolder").textContent=data.account_holder||"Not available";
-
             const number=String(data.account_number||"");
-            document.getElementById("savedAccountNumber").textContent=
-                number.length>4?"••••••"+number.slice(-4):"••••";
-
+            document.getElementById("savedAccountNumber").textContent=number.length>4?"••••••"+number.slice(-4):"••••";
             savedArea.style.display="block";
-        }else{
-            formArea.style.display="block";
-        }
-
+        }else{formArea.style.display="block"}
+        loading.style.display="none";
     }catch(error){
         console.error("Bank account error:",error);
         loading.className="panel bank-error";
-        loading.textContent="Bank account error: "+(error.message||"Unknown error")+
-            (error.code?" | Error code: "+error.code:"");
+        loading.textContent="Bank account error: "+(error.message||"Unknown error")+(error.code?" | Error code: "+error.code:"");
         loading.style.display="block";
     }
 }
-
 function showBankMessage(type,message){
     const box=document.getElementById("bankMessage");
     box.className="bank-message";
@@ -1499,70 +1145,30 @@ function showBankMessage(type,message){
 /* BANK REGISTRATION */
 document.getElementById("bankForm").addEventListener("submit",async function(event){
     event.preventDefault();
-
-    if(!currentUser){
-        showBankMessage("error","Please log in again.");
-        return;
-    }
-
+    if(!currentUser){showBankMessage("error","Please log in again.");return}
     const bankName=document.getElementById("bankName").value;
     const accountHolder=document.getElementById("accountHolder").value.trim();
     const accountNumber=document.getElementById("bankAccountNumber").value.trim();
     const confirmNumber=document.getElementById("confirmBankAccount").value.trim();
-
-    if(!bankName){
-        showBankMessage("error","Please select your bank before continuing.");
-        document.querySelector(".bank-select-trigger").focus();
-        return;
-    }
-
-    if(!accountHolder||!accountNumber||!confirmNumber){
-        showBankMessage("error","Please complete all fields.");
-        return;
-    }
-
-    if(accountNumber!==confirmNumber){
-        showBankMessage("error","The account numbers do not match.");
-        return;
-    }
-
-    if(!/^[a-zA-Z0-9-]+$/.test(accountNumber)){
-        showBankMessage("error","Please enter a valid account number.");
-        return;
-    }
-
+    if(!bankName){showBankMessage("error","Please select your bank before continuing.");document.querySelector(".bank-select-trigger").focus();return}
+    if(!accountHolder||!accountNumber||!confirmNumber){showBankMessage("error","Please complete all fields.");return}
+    if(accountNumber!==confirmNumber){showBankMessage("error","The account numbers do not match.");return}
+    if(!/^[a-zA-Z0-9-]+$/.test(accountNumber)){showBankMessage("error","Please enter a valid account number.");return}
     const button=document.getElementById("bankSubmit");
     button.disabled=true;
     button.textContent="REGISTERING...";
-
     try{
-        const {error}=await supabaseClient
-            .from("bank_accounts")
-            .insert({
-                user_id:currentUser.id,
-                bank_name:bankName,
-                account_holder:accountHolder,
-                account_number:accountNumber
-            });
-
+        const {error}=await supabaseClient.from("bank_accounts").insert({user_id:currentUser.id,bank_name:bankName,account_holder:accountHolder,account_number:accountNumber});
         if(error)throw error;
-
         await loadBankAccount();
         showBankMessage("success","Your bank account has been registered successfully.");
         document.getElementById("bankForm").reset();
         initializePremiumBankSelector();
-
     }catch(error){
         console.error("Bank registration error:",error);
-
-        if(error.code==="23505"){
-            showBankMessage("error","You have already registered a bank account. Contact customer service.");
-        }else if(error.code==="42501"){
-            showBankMessage("error","Permission denied. Please contact the administrator.");
-        }else{
-            showBankMessage("error",error.message||"Registration failed. Please try again.");
-        }
-
+        if(error.code==="23505")showBankMessage("error","You have already registered a bank account. Contact customer service.");
+        else if(error.code==="42501")showBankMessage("error","Permission denied. Please contact the administrator.");
+        else showBankMessage("error",error.message||"Registration failed. Please try again.");
     }finally{
         button.disabled=false;
         button.textContent="REGISTER BANK ACCOUNT";
@@ -1573,13 +1179,8 @@ document.getElementById("bankForm").addEventListener("submit",async function(eve
 async function logout(){
     const confirmed=confirm("Are you sure you want to log out?");
     if(!confirmed)return;
-
     const {error}=await supabaseClient.auth.signOut();
-
-    if(error){
-        alert("Logout failed. Please try again.");
-        return;
-    }
+    if(error){alert("Logout failed. Please try again.");return}
     window.location.replace("index.html");
 }
 
@@ -1587,18 +1188,13 @@ async function logout(){
 function paymentNotice(){
     const type=document.getElementById("paymentType").value;
     const amount=document.getElementById("paymentAmount").value;
-
-    if(!amount||Number(amount)<=0){
-        alert("Please enter a valid amount.");
-        return;
-    }
+    if(!amount||Number(amount)<=0){alert("Please enter a valid amount.");return}
     alert(type+" request is not connected yet. Please contact customer service.");
 }
 
 /* START DASHBOARD */
 initializePremiumBankSelector();
 loadDashboard();
-
 </script>
 </body>
 </html>
