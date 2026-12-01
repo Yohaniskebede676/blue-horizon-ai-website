@@ -238,14 +238,107 @@ a {
   font-weight: bold;
   text-decoration: none;
 }
+
+/* ABOUT BLUE HORIZON SECTION */
+
+.about-section {
+  margin-top: 28px;
+  border: 1px solid #e1eaf3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f8fafd;
+}
+
+.about-section summary {
+  padding: 17px;
+  color: #123b70;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.about-section summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-section summary::after {
+  content: "+";
+  font-size: 22px;
+  color: #087fc1;
+}
+
+.about-section[open] summary::after {
+  content: "−";
+}
+
+.about-content {
+  padding: 0 17px 18px;
+}
+
+.about-intro {
+  background: linear-gradient(135deg,#0b2c55,#087fc1);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.about-intro h4 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.about-intro p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #e5f3ff;
+}
+
+.about-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #e4eaf1;
+}
+
+.about-item:last-child {
+  border-bottom: none;
+}
+
+.about-item h4 {
+  color: #123b70;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.about-item p,
+.about-item li {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.about-item ul {
+  padding-left: 18px;
+}
+
+.about-note {
+  margin-top: 15px;
+  padding: 12px;
+  background: #edf5fc;
+  border-radius: 9px;
+  color: #425c78;
+  font-size: 11px;
+  line-height: 1.7;
+}
 </style>
 </head>
 
 <body>
 
-<div id="notification" class="notification" role="status">
-  ACCOUNT LOGGED IN SUCCESSFULLY!
-</div>
+<div id="notification" class="notification" role="status"></div>
 
 <div class="container">
 
@@ -259,6 +352,15 @@ a {
   <p class="subtitle">Join Blue Horizon AI today.</p>
 
   <form id="registerForm">
+
+    <div class="field">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        maxlength="100"
+        required>
+    </div>
 
     <div class="field">
       <label for="phone">Phone Number</label>
@@ -306,12 +408,154 @@ a {
 
     <p id="message" class="message" role="status"></p>
 
-    <p id="loginLink" style="text-align:center;margin-top:20px;color:#64748b;font-size:14px;">
+    <p style="text-align:center;margin-top:20px;color:#64748b;font-size:14px;">
       Already have an account?
       <a href="#" onclick="showLogin(event)">Log In</a>
     </p>
 
   </form>
+
+  <!-- ABOUT BLUE HORIZON AI -->
+
+  <details class="about-section">
+    <summary>ABOUT BLUE HORIZON AI</summary>
+
+    <div class="about-content">
+
+      <div class="about-intro">
+        <h4>Connecting Markets. Delivering Trust.</h4>
+        <p>
+          Blue Horizon AI is a business initiative focused on
+          digital participation, product visibility, marketing
+          activities, and structured online and offline work
+          opportunities.
+        </p>
+      </div>
+
+      <div class="about-item">
+        <h4>1. Company Overview</h4>
+        <p>
+          Our stated ambition is to contribute to economic
+          participation and support skills development in Ethiopia
+          through responsible commercial and digital activities.
+        </p>
+      </div>
+
+      <div class="about-item">
+        <h4>2. Our Vision</h4>
+        <p>
+          To contribute to a more connected and digitally capable
+          economy by supporting responsible commercial activity
+          and accessible opportunities.
+        </p>
+      </div>
+
+      <div class="about-item">
+        <h4>3. Our Mission</h4>
+        <p>
+          To develop structured digital and market-related
+          activities, communicate terms clearly, and encourage
+          members to participate responsibly and build relevant
+          skills.
+        </p>
+      </div>
+
+      <div class="about-item">
+        <h4>4. Our Objectives</h4>
+        <ul>
+          <li>Promote genuine products and services.</li>
+          <li>Support clearly described work opportunities.</li>
+          <li>Encourage digital skills and communication.</li>
+          <li>Explore responsible market connections.</li>
+          <li>Encourage informed economic participation.</li>
+        </ul>
+      </div>
+
+      <div class="about-item">
+        <h4>5. Business Activities</h4>
+        <ul>
+          <li>Product and service promotion.</li>
+          <li>Digital marketing and promotional services.</li>
+          <li>Digital content and eligible platform partnerships.</li>
+          <li>Documented commercial partnerships.</li>
+        </ul>
+        <p>
+          Activities and services are subject to actual business
+          arrangements, available resources, and applicable
+          requirements.
+        </p>
+      </div>
+
+      <div class="about-item">
+        <h4>6. Our Core Values</h4>
+        <ul>
+          <li><strong>Discipline:</strong> Consistent and reliable work.</li>
+          <li><strong>Transparency:</strong> Clear and accurate information.</li>
+          <li><strong>Education:</strong> Helping members understand procedures.</li>
+          <li><strong>Accountability:</strong> Taking responsibility for actions.</li>
+          <li><strong>Integrity:</strong> Honest communication and conduct.</li>
+          <li><strong>Respect:</strong> Fair treatment of everyone.</li>
+          <li><strong>Improvement:</strong> Learning and improving continuously.</li>
+        </ul>
+      </div>
+
+      <div class="about-item">
+        <h4>7. Member Responsibilities</h4>
+        <ul>
+          <li>Provide accurate registration information.</li>
+          <li>Protect account access and personal information.</li>
+          <li>Follow current published company policies.</li>
+          <li>Complete assigned work honestly and accurately.</li>
+          <li>Use authorized company communication channels.</li>
+          <li>Submit genuine task reports and evidence.</li>
+        </ul>
+      </div>
+
+      <div class="about-item">
+        <h4>8. Member Rights</h4>
+        <ul>
+          <li>Receive clear information about applicable terms.</li>
+          <li>Be treated fairly and respectfully.</li>
+          <li>Understand payment calculations and conditions.</li>
+          <li>Access relevant transaction records.</li>
+          <li>Ask questions and raise genuine complaints.</li>
+          <li>Have personal information handled securely.</li>
+          <li>Decide voluntarily whether to participate.</li>
+        </ul>
+      </div>
+
+      <div class="about-item">
+        <h4>9. Transparency and Accountability</h4>
+        <p>
+          Important announcements, task instructions, payment
+          conditions, and policy changes should be communicated
+          clearly. Transactions and records should be accurate
+          and verifiable.
+        </p>
+      </div>
+
+      <div class="about-item">
+        <h4>10. Customer Support</h4>
+        <p>
+          Members should use the company's authorized support
+          channels for questions, account concerns, transaction
+          issues, and complaints.
+        </p>
+      </div>
+
+      <div class="about-note">
+        <strong>Important information:</strong>
+        This profile describes Blue Horizon AI's stated goals
+        and operating principles. Specific services, eligibility,
+        deposits, withdrawals, rewards, and payment conditions
+        must be checked against current official written policies.
+        No income is guaranteed. Members should understand the
+        terms and verify information before making financial
+        decisions.
+      </div>
+
+    </div>
+  </details>
 
   <div class="footer">
     By joining, you agree to our terms and conditions.<br>
@@ -365,21 +609,32 @@ function togglePassword(id, button) {
     password.type === "password" ? "SHOW" : "HIDE";
 }
 
-async function createMemberRecord(user) {
+// SAVE MEMBER DETAILS
+async function createMemberRecord(user, fullName) {
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError) throw sessionError;
+
+  const session = sessionData.session;
+
+  if (!session || session.user.id !== user.id) {
+    throw new Error("User session is missing or does not match.");
+  }
+
   const { error } = await supabaseClient
     .from("Members")
-    .upsert({
-      id: user.id,
-      membership_level: 1,
+    .insert({
+      id: session.user.id,
+      "Full name": fullName,
+      phone: session.user.phone,
+      membership_level: 0,
       account_status: "pending"
-    }, {
-      onConflict: "id",
-      ignoreDuplicates: true
     });
 
   if (error) {
-    console.error("Member profile error:", error.message);
-    return false;
+    console.error("Member profile error:", error);
+    throw new Error(error.message);
   }
 
   return true;
@@ -397,18 +652,13 @@ function showMessage(text, isError = false) {
   message.style.color = isError ? "#dc2626" : "#087443";
 }
 
-// SHOW NOTIFICATION
-
 function showNotification(text) {
-  const notification =
-    document.getElementById("notification");
-
+  const notification = document.getElementById("notification");
   notification.textContent = text;
   notification.classList.add("show");
 }
 
 // REGISTRATION
-
 form.onsubmit = async function(event) {
   event.preventDefault();
 
@@ -416,6 +666,13 @@ form.onsubmit = async function(event) {
   setLoading(button, true, "Creating Account...");
 
   try {
+    const fullName =
+      document.getElementById("fullName").value.trim();
+
+    if (fullName.length < 2) {
+      throw new Error("Please enter your full name.");
+    }
+
     const password =
       document.getElementById("password").value;
 
@@ -427,9 +684,7 @@ form.onsubmit = async function(event) {
     }
 
     if (password.length < 6) {
-      throw new Error(
-        "Password must contain at least 6 characters."
-      );
+      throw new Error("Password must contain at least 6 characters.");
     }
 
     const phone = normalizeEthiopianPhone(
@@ -450,37 +705,33 @@ form.onsubmit = async function(event) {
 
     if (!data.session) {
       throw new Error(
-        "Supabase is still requiring phone confirmation. Disable Confirm phone in Supabase Auth settings."
+        "Phone confirmation is still enabled in Supabase. Please disable Confirm phone in Auth settings."
       );
     }
 
-    await createMemberRecord(data.user);
+    await createMemberRecord(data.user, fullName);
 
-    showMessage("ACCOUNT CREATED SUCCESSFULLY! Redirecting...");
+    showNotification("ACCOUNT REGISTERED SUCCESSFULLY!");
 
-    window.location.href = "dashboard.html";
+    setTimeout(function() {
+      window.location.href = "dashboard.html";
+    }, 1800);
 
   } catch (error) {
     showMessage(
       error.message || "Registration failed. Please try again.",
       true
     );
-
   } finally {
-    if (!button.hidden) {
-      setLoading(button, false, "REGISTER →");
-    }
+    setLoading(button, false, "REGISTER →");
   }
 };
 
 // PHONE LOGIN
-
 function showLogin(event) {
   event.preventDefault();
 
-  document.querySelector("h3").textContent =
-    "Welcome Back";
-
+  document.querySelector("h3").textContent = "Welcome Back";
   document.querySelector(".subtitle").textContent =
     "Log in to your Blue Horizon AI account.";
 
@@ -526,7 +777,6 @@ function showLogin(event) {
     event.preventDefault();
 
     const button = form.querySelector(".register-btn");
-
     setLoading(button, true, "Logging in...");
 
     try {
@@ -537,7 +787,7 @@ function showLogin(event) {
       const password =
         document.getElementById("loginPassword").value;
 
-      const { data, error } =
+      const { error } =
         await supabaseClient.auth.signInWithPassword({
           phone: phone,
           password: password
@@ -545,10 +795,8 @@ function showLogin(event) {
 
       if (error) throw error;
 
-      // SHOW LOGIN NOTIFICATION
       showNotification("ACCOUNT LOGGED IN SUCCESSFULLY!");
 
-      // WAIT BRIEFLY BEFORE OPENING DASHBOARD
       setTimeout(function() {
         window.location.href = "dashboard.html";
       }, 1800);
@@ -561,7 +809,6 @@ function showLogin(event) {
         error.message || "Login failed. Please try again.";
 
       loginMessage.style.color = "#dc2626";
-
       setLoading(button, false, "LOG IN →");
     }
   };
