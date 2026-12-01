@@ -9,63 +9,273 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#EEF3FF;color:#172554}
-header{background:linear-gradient(135deg,#071944,#123B9B,#2861D9);color:white;padding:27px 18px;text-align:center}
+
+body{background:#F1F4FA;color:#102447}
+
+header{
+background:linear-gradient(135deg,#102447,#17345F);
+color:white;
+padding:27px 18px;
+text-align:center;
+border-bottom:1px solid rgba(255,255,255,.1)
+}
+
 header h2{font-size:24px;letter-spacing:1.5px}
 header p{font-size:12px;margin-top:7px;letter-spacing:1px}
+
 .container{max-width:850px;padding:22px 16px;margin:auto}
 .heading{margin-bottom:20px}
-.heading h2{font-size:23px;margin-bottom:7px}
-.heading p{color:#64748B;font-size:14px;line-height:1.5}
-.current{background:linear-gradient(135deg,#102B75,#315ED1,#6489F5);color:white;padding:25px;border-radius:17px;margin-bottom:28px;box-shadow:0 10px 25px rgba(30,64,175,.18)}
+.heading h2{font-size:23px;margin-bottom:7px;color:#102447}
+.heading p{color:#7B8798;font-size:14px;line-height:1.5}
+
+.current{
+background:linear-gradient(120deg,#102447,#1B5FC2);
+color:white;
+padding:25px;
+border-radius:17px;
+margin-bottom:28px;
+box-shadow:0 10px 25px rgba(16,36,71,.15)
+}
+
 .current h2{font-size:30px;margin:12px 0}
-.section-title{font-size:20px;margin-bottom:15px}
+.section-title{font-size:20px;margin-bottom:15px;color:#102447}
+
 .levels{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.level{background:white;padding:20px 16px;border-radius:15px;border:1px solid #DCE5FF;box-shadow:0 5px 16px rgba(20,50,120,.05)}
-.level h3{color:#244CC5;font-size:21px;margin:12px 0}
-.detail{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #EDF1FA;font-size:13px}
-.detail span:first-child{color:#64748B}
-.detail strong{text-align:right}
+
+.level{
+background:white;
+padding:20px 16px;
+border-radius:15px;
+border:1px solid #E2E8F0;
+box-shadow:0 5px 16px rgba(16,36,71,.05)
+}
+
+.level h3{color:#1B5FC2;font-size:21px;margin:12px 0}
+
+.detail{
+display:flex;
+justify-content:space-between;
+gap:8px;
+padding:10px 0;
+border-bottom:1px solid #EDF1F5;
+font-size:13px
+}
+
+.detail span:first-child{color:#7B8798}
+.detail strong{text-align:right;color:#102447}
+
 button{cursor:pointer;font-weight:bold;border:0}
-.purchase-btn{width:100%;padding:14px;border-radius:9px;margin-top:16px;background:linear-gradient(135deg,#173CBA,#3972ED);color:white;box-shadow:0 5px 12px rgba(36,76,197,.18)}
+
+.purchase-btn{
+width:100%;
+padding:14px;
+border-radius:9px;
+margin-top:16px;
+background:linear-gradient(135deg,#102447,#1B5FC2);
+color:white;
+box-shadow:0 5px 12px rgba(27,95,194,.18)
+}
+
 .purchase-btn:active,.submit-btn:active{transform:scale(.98)}
+
 .navigation{margin-top:28px;display:grid;gap:12px}
-.back{display:block;text-align:center;text-decoration:none;color:#244CC5;padding:14px;background:white;border:1px solid #DCE5FF;border-radius:9px;font-weight:bold}
-.logout{background:#172554;color:white;padding:14px;border-radius:9px;width:100%}
-.notice{font-size:12px;color:#64748B;line-height:1.6;margin-top:20px;padding:15px;background:white;border-radius:10px}
-footer{text-align:center;padding:25px 15px;color:#64748B;font-size:12px}
-#loading{text-align:center;padding:80px 15px;color:#244CC5}
+
+.back{
+display:block;
+text-align:center;
+text-decoration:none;
+color:#1B5FC2;
+padding:14px;
+background:white;
+border:1px solid #E2E8F0;
+border-radius:9px;
+font-weight:bold
+}
+
+.logout{
+background:#102447;
+color:white;
+padding:14px;
+border-radius:9px;
+width:100%
+}
+
+.notice{
+font-size:12px;
+color:#718096;
+line-height:1.6;
+margin-top:20px;
+padding:15px;
+background:white;
+border:1px solid #E2E8F0;
+border-radius:10px
+}
+
+footer{text-align:center;padding:25px 15px;color:#7B8798;font-size:12px}
+
+#loading{text-align:center;padding:80px 15px;color:#1B5FC2}
 #error{display:none;text-align:center;padding:40px 20px;color:#DC2626}
+
 .deposit-page{display:none;max-width:650px;margin:25px auto;padding:18px}
-.deposit-card{background:white;border-radius:16px;padding:22px;margin-bottom:16px;border:1px solid #DCE5FF;box-shadow:0 5px 18px rgba(15,40,100,.06)}
-.deposit-card h3{color:#244CC5;margin-bottom:14px}
-.deposit-card p{font-size:14px;margin:11px 0;color:#475569;line-height:1.5}
-.deposit-card strong{color:#172554}
-.copy-btn{background:#E8EEFF;color:#244CC5;padding:10px 13px;border-radius:7px;margin-top:5px}
-.amount-box{background:linear-gradient(135deg,#102B75,#244CC5,#5680ED);color:white;padding:22px;border-radius:16px;text-align:center;margin-bottom:18px;box-shadow:0 8px 20px rgba(36,76,197,.2)}
-.amount-box small{color:#E0E9FF}
+
+.deposit-card{
+background:white;
+border-radius:16px;
+padding:22px;
+margin-bottom:16px;
+border:1px solid #E2E8F0;
+box-shadow:0 5px 18px rgba(16,36,71,.06)
+}
+
+.deposit-card h3{color:#1B5FC2;margin-bottom:14px}
+.deposit-card p{font-size:14px;margin:11px 0;color:#64748B;line-height:1.5}
+.deposit-card strong{color:#102447}
+
+.copy-btn{
+background:#EAF0FA;
+color:#1B5FC2;
+padding:10px 13px;
+border-radius:7px;
+margin-top:5px
+}
+
+.amount-box{
+background:linear-gradient(120deg,#102447,#1B5FC2);
+color:white;
+padding:22px;
+border-radius:16px;
+text-align:center;
+margin-bottom:18px;
+box-shadow:0 8px 20px rgba(16,36,71,.18)
+}
+
+.amount-box small{color:#DCE8FA}
 .amount-box h2{color:white;font-size:29px;margin:8px 0}
-.back-btn{width:100%;padding:14px;background:#172554;color:white;border-radius:9px;margin-top:10px}
-.telegram-btn{display:block;text-align:center;text-decoration:none;background:#168BD0;color:white;padding:14px;border-radius:9px;margin-top:12px;font-weight:bold}
-.deposit-form{background:linear-gradient(145deg,#071944,#102D70 65%,#1746A5);color:white;border-radius:19px;padding:23px;margin:18px 0;box-shadow:0 12px 28px rgba(7,25,68,.2)}
-.form-label{display:block;font-size:13px;font-weight:bold;margin:18px 0 8px;color:#E5EDFF}
-.form-input{width:100%;padding:15px;border:1px solid #4967A6;border-radius:10px;background:#F8FAFF;color:#172554;font-size:15px;outline:none}
+
+.back-btn{
+width:100%;
+padding:14px;
+background:#102447;
+color:white;
+border-radius:9px;
+margin-top:10px
+}
+
+.telegram-btn{
+display:block;
+text-align:center;
+text-decoration:none;
+background:#1B5FC2;
+color:white;
+padding:14px;
+border-radius:9px;
+margin-top:12px;
+font-weight:bold
+}
+
+.deposit-form{
+background:linear-gradient(145deg,#102447,#17345F 65%,#1B5FC2);
+color:white;
+border-radius:19px;
+padding:23px;
+margin:18px 0;
+box-shadow:0 12px 28px rgba(16,36,71,.2)
+}
+
+.form-label{
+display:block;
+font-size:13px;
+font-weight:bold;
+margin:18px 0 8px;
+color:#E5EDFF
+}
+
+.form-input{
+width:100%;
+padding:15px;
+border:1px solid #4967A6;
+border-radius:10px;
+background:#F8FAFF;
+color:#102447;
+font-size:15px;
+outline:none
+}
+
 .form-input:focus{border:2px solid #8DB5FF}
-.upload-area{display:block;margin-top:8px;padding:24px 14px;text-align:center;border:2px dashed #7898D8;border-radius:12px;background:rgba(255,255,255,.08);cursor:pointer}
+
+.upload-area{
+display:block;
+margin-top:8px;
+padding:24px 14px;
+text-align:center;
+border:2px dashed #7898D8;
+border-radius:12px;
+background:rgba(255,255,255,.08);
+cursor:pointer
+}
+
 .upload-area strong{display:block;margin-bottom:7px;color:white}
 .upload-area span{font-size:12px;color:#D5E3FF;line-height:1.5}
 .upload-area input{display:none}
-#fileName{display:block;margin-top:12px;color:#C5DCFF;font-size:12px;overflow-wrap:anywhere}
-.submit-btn{width:100%;padding:16px;border-radius:10px;margin-top:20px;background:linear-gradient(135deg,#E8C66B,#F6DFA0);color:#172554;font-size:14px;box-shadow:0 5px 16px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .2s,transform .2s}
+
+#fileName{
+display:block;
+margin-top:12px;
+color:#C5DCFF;
+font-size:12px;
+overflow-wrap:anywhere
+}
+
+.submit-btn{
+width:100%;
+padding:16px;
+border-radius:10px;
+margin-top:20px;
+background:linear-gradient(135deg,#1B5FC2,#3479DC);
+color:white;
+font-size:14px;
+box-shadow:0 5px 16px rgba(0,0,0,.15);
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+transition:opacity .2s,transform .2s
+}
+
 .submit-btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
-.submit-btn.is-loading{background:linear-gradient(135deg,#D8B65D,#F1D68D)}
-.submit-spinner{width:19px;height:19px;border:3px solid rgba(23,37,84,.25);border-top-color:#172554;border-radius:50%;display:inline-block;animation:submitSpin .75s linear infinite;flex-shrink:0}
+.submit-btn.is-loading{background:#315F9E}
+
+.submit-spinner{
+width:19px;
+height:19px;
+border:3px solid rgba(255,255,255,.3);
+border-top-color:white;
+border-radius:50%;
+display:inline-block;
+animation:submitSpin .75s linear infinite;
+flex-shrink:0
+}
+
 @keyframes submitSpin{to{transform:rotate(360deg)}}
-.form-message{display:none;margin-top:15px;padding:13px;border-radius:9px;font-size:13px;line-height:1.5}
+
+.form-message{
+display:none;
+margin-top:15px;
+padding:13px;
+border-radius:9px;
+font-size:13px;
+line-height:1.5
+}
+
 .form-success{display:block;background:#DCFCE7;color:#166534}
 .form-error{display:block;background:#FEE2E2;color:#991B1B}
+
 .form-note{font-size:12px;color:#C5D7FF;line-height:1.6;margin-top:13px}
-@media(max-width:420px){.levels{grid-template-columns:1fr}.deposit-page{padding:14px}}
+
+@media(max-width:420px){
+.levels{grid-template-columns:1fr}
+.deposit-page{padding:14px}
+}
 </style>
 </head>
 
@@ -334,7 +544,6 @@ function showFormMessage(type,message){
 
 function setSubmitLoading(isLoading){
     const button=document.getElementById("submitDeposit");
-    const buttonText=document.getElementById("submitButtonText");
 
     button.disabled=isLoading;
     button.setAttribute("aria-busy",String(isLoading));
