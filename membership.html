@@ -4,277 +4,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102447">
 <title>VIP Membership | Blue Horizon AI</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 
-body{background:#F1F4FA;color:#102447}
+body{background:#F3F6FC;color:#102447;min-height:100vh}
 
 header{
-background:linear-gradient(135deg,#102447,#17345F);
-color:white;
-padding:27px 18px;
-text-align:center;
-border-bottom:1px solid rgba(255,255,255,.1)
+background:linear-gradient(135deg,#09182F,#102447 60%,#1B5FC2);
+color:white;padding:29px 18px;text-align:center;
+border-bottom:1px solid rgba(255,255,255,.12)
 }
+header h2{font-size:24px;letter-spacing:2px}
+header p{font-size:11px;margin-top:8px;letter-spacing:1.2px;color:#D5E3FF}
 
-header h2{font-size:24px;letter-spacing:1.5px}
-header p{font-size:12px;margin-top:7px;letter-spacing:1px}
-
-.container{max-width:850px;padding:22px 16px;margin:auto}
-.heading{margin-bottom:20px}
-.heading h2{font-size:23px;margin-bottom:7px;color:#102447}
-.heading p{color:#7B8798;font-size:14px;line-height:1.5}
+.container{max-width:850px;padding:24px 16px;margin:auto}
+.heading{margin-bottom:22px}
+.heading h2{font-size:24px;margin-bottom:8px;color:#102447}
+.heading p{color:#7B8798;font-size:13px;line-height:1.6}
 
 .current{
-background:linear-gradient(120deg,#102447,#1B5FC2);
-color:white;
-padding:25px;
-border-radius:17px;
-margin-bottom:28px;
-box-shadow:0 10px 25px rgba(16,36,71,.15)
+background:linear-gradient(120deg,#102447,#174B91,#1B5FC2);
+color:white;padding:26px;border-radius:19px;margin-bottom:30px;
+box-shadow:0 12px 28px rgba(16,36,71,.17);
+position:relative;overflow:hidden
 }
+.current:after{
+content:"";position:absolute;width:160px;height:160px;
+border:1px solid rgba(255,255,255,.13);border-radius:50%;
+right:-55px;top:-65px
+}
+.current h2{font-size:30px;margin:13px 0;letter-spacing:1px}
+.current p{font-size:12px;letter-spacing:.5px;color:#DCE8FA}
+.section-title{font-size:19px;margin-bottom:16px}
 
-.current h2{font-size:30px;margin:12px 0}
-.section-title{font-size:20px;margin-bottom:15px;color:#102447}
-
-.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
 
 .level{
-background:white;
-padding:20px 16px;
-border-radius:15px;
-border:1px solid #E2E8F0;
-box-shadow:0 5px 16px rgba(16,36,71,.05)
+background:white;padding:21px 17px;border-radius:16px;
+border:1px solid #E5EAF2;
+box-shadow:0 5px 18px rgba(16,36,71,.045);
+transition:transform .2s,box-shadow .2s
 }
-
-.level h3{color:#1B5FC2;font-size:21px;margin:12px 0}
+.level:active{transform:scale(.99)}
+.level h3{color:#1B5FC2;font-size:22px;margin:13px 0}
+.level>p{font-size:10px;letter-spacing:1.2px;color:#8A96A8;font-weight:bold}
 
 .detail{
-display:flex;
-justify-content:space-between;
-gap:8px;
-padding:10px 0;
-border-bottom:1px solid #EDF1F5;
-font-size:13px
+display:flex;justify-content:space-between;gap:8px;
+padding:11px 0;border-bottom:1px solid #EDF1F5;font-size:12px
 }
-
 .detail span:first-child{color:#7B8798}
 .detail strong{text-align:right;color:#102447}
 
 button{cursor:pointer;font-weight:bold;border:0}
 
 .purchase-btn{
-width:100%;
-padding:14px;
-border-radius:9px;
-margin-top:16px;
+width:100%;padding:14px;border-radius:10px;margin-top:17px;
 background:linear-gradient(135deg,#102447,#1B5FC2);
-color:white;
-box-shadow:0 5px 12px rgba(27,95,194,.18)
+color:white;box-shadow:0 5px 13px rgba(27,95,194,.2);
+font-size:12px;letter-spacing:.5px;transition:.2s
 }
-
 .purchase-btn:active,.submit-btn:active{transform:scale(.98)}
 
 .navigation{margin-top:28px;display:grid;gap:12px}
-
 .back{
-display:block;
-text-align:center;
-text-decoration:none;
-color:#1B5FC2;
-padding:14px;
-background:white;
-border:1px solid #E2E8F0;
-border-radius:9px;
-font-weight:bold
+display:block;text-align:center;text-decoration:none;color:#1B5FC2;
+padding:14px;background:white;border:1px solid #E2E8F0;
+border-radius:10px;font-weight:bold;font-size:13px
 }
-
-.logout{
-background:#102447;
-color:white;
-padding:14px;
-border-radius:9px;
-width:100%
-}
+.logout{background:#102447;color:white;padding:14px;border-radius:10px;width:100%}
 
 .notice{
-font-size:12px;
-color:#718096;
-line-height:1.6;
-margin-top:20px;
-padding:15px;
-background:white;
-border:1px solid #E2E8F0;
-border-radius:10px
+font-size:12px;color:#718096;line-height:1.7;margin-top:22px;
+padding:16px;background:white;border:1px solid #E2E8F0;border-radius:12px
 }
 
-footer{text-align:center;padding:25px 15px;color:#7B8798;font-size:12px}
+footer{text-align:center;padding:27px 15px;color:#8A96A8;font-size:11px}
 
-#loading{text-align:center;padding:80px 15px;color:#1B5FC2}
-#error{display:none;text-align:center;padding:40px 20px;color:#DC2626}
+#loading{text-align:center;padding:85px 15px;color:#1B5FC2;font-size:14px}
+#error{display:none;text-align:center;padding:45px 20px;color:#DC2626}
 
 .deposit-page{display:none;max-width:650px;margin:25px auto;padding:18px}
 
 .deposit-card{
-background:white;
-border-radius:16px;
-padding:22px;
-margin-bottom:16px;
-border:1px solid #E2E8F0;
-box-shadow:0 5px 18px rgba(16,36,71,.06)
+background:white;border-radius:16px;padding:22px;margin-bottom:15px;
+border:1px solid #E5EAF2;box-shadow:0 5px 18px rgba(16,36,71,.045)
 }
-
-.deposit-card h3{color:#1B5FC2;margin-bottom:14px}
-.deposit-card p{font-size:14px;margin:11px 0;color:#64748B;line-height:1.5}
+.deposit-card h3{color:#1B5FC2;margin-bottom:15px;font-size:17px}
+.deposit-card p{font-size:13px;margin:12px 0;color:#64748B;line-height:1.6}
 .deposit-card strong{color:#102447}
 
-.copy-btn{
-background:#EAF0FA;
-color:#1B5FC2;
-padding:10px 13px;
-border-radius:7px;
-margin-top:5px
+.bank-number{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;background:#F5F8FD;border:1px solid #E7EDF6;
+border-radius:10px;padding:12px;margin-top:10px
 }
+.bank-number strong{font-size:14px;letter-spacing:.4px;overflow-wrap:anywhere}
+.copy-btn{
+background:#E6EEFC;color:#1555A7;padding:10px 13px;
+border-radius:8px;font-size:11px;white-space:nowrap;
+transition:.2s
+}
+.copy-btn:active{transform:scale(.96)}
+.copy-btn.copied{background:#DCFCE7;color:#166534}
 
 .amount-box{
-background:linear-gradient(120deg,#102447,#1B5FC2);
-color:white;
-padding:22px;
-border-radius:16px;
-text-align:center;
-margin-bottom:18px;
-box-shadow:0 8px 20px rgba(16,36,71,.18)
+background:linear-gradient(125deg,#102447,#174B91,#1B5FC2);
+color:white;padding:25px;border-radius:18px;text-align:center;
+margin-bottom:19px;box-shadow:0 10px 25px rgba(16,36,71,.17)
 }
-
-.amount-box small{color:#DCE8FA}
-.amount-box h2{color:white;font-size:29px;margin:8px 0}
+.amount-box small{color:#DCE8FA;font-size:11px;letter-spacing:1px}
+.amount-box h2{color:white;font-size:29px;margin:9px 0}
 
 .back-btn{
-width:100%;
-padding:14px;
-background:#102447;
-color:white;
-border-radius:9px;
-margin-top:10px
+width:100%;padding:14px;background:#102447;color:white;
+border-radius:10px;margin-top:10px;font-size:13px
 }
-
 .telegram-btn{
-display:block;
-text-align:center;
-text-decoration:none;
-background:#1B5FC2;
-color:white;
-padding:14px;
-border-radius:9px;
-margin-top:12px;
-font-weight:bold
+display:block;text-align:center;text-decoration:none;
+background:linear-gradient(135deg,#1B5FC2,#3479DC);
+color:white;padding:14px;border-radius:10px;margin-top:12px;
+font-weight:bold;font-size:12px
 }
 
 .deposit-form{
 background:linear-gradient(145deg,#102447,#17345F 65%,#1B5FC2);
-color:white;
-border-radius:19px;
-padding:23px;
-margin:18px 0;
+color:white;border-radius:19px;padding:23px;margin:18px 0;
 box-shadow:0 12px 28px rgba(16,36,71,.2)
 }
-
 .form-label{
-display:block;
-font-size:13px;
-font-weight:bold;
-margin:18px 0 8px;
-color:#E5EDFF
+display:block;font-size:12px;font-weight:bold;
+margin:18px 0 8px;color:#E5EDFF;letter-spacing:.5px
 }
-
 .form-input{
-width:100%;
-padding:15px;
-border:1px solid #4967A6;
-border-radius:10px;
-background:#F8FAFF;
-color:#102447;
-font-size:15px;
-outline:none
+width:100%;padding:15px;border:1px solid #4967A6;
+border-radius:10px;background:#F8FAFF;color:#102447;
+font-size:14px;outline:none
 }
-
 .form-input:focus{border:2px solid #8DB5FF}
 
 .upload-area{
-display:block;
-margin-top:8px;
-padding:24px 14px;
-text-align:center;
-border:2px dashed #7898D8;
-border-radius:12px;
-background:rgba(255,255,255,.08);
-cursor:pointer
+display:block;margin-top:8px;padding:24px 14px;text-align:center;
+border:2px dashed #7898D8;border-radius:12px;
+background:rgba(255,255,255,.08);cursor:pointer
 }
-
 .upload-area strong{display:block;margin-bottom:7px;color:white}
 .upload-area span{font-size:12px;color:#D5E3FF;line-height:1.5}
 .upload-area input{display:none}
-
 #fileName{
-display:block;
-margin-top:12px;
-color:#C5DCFF;
-font-size:12px;
-overflow-wrap:anywhere
+display:block;margin-top:12px;color:#C5DCFF;
+font-size:12px;overflow-wrap:anywhere
 }
 
 .submit-btn{
-width:100%;
-padding:16px;
-border-radius:10px;
-margin-top:20px;
+width:100%;padding:16px;border-radius:10px;margin-top:20px;
 background:linear-gradient(135deg,#1B5FC2,#3479DC);
-color:white;
-font-size:14px;
+color:white;font-size:12px;letter-spacing:.4px;
 box-shadow:0 5px 16px rgba(0,0,0,.15);
-display:flex;
-align-items:center;
-justify-content:center;
-gap:10px;
-transition:opacity .2s,transform .2s
+display:flex;align-items:center;justify-content:center;
+gap:10px;transition:opacity .2s,transform .2s
 }
-
 .submit-btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
 .submit-btn.is-loading{background:#315F9E}
-
 .submit-spinner{
-width:19px;
-height:19px;
-border:3px solid rgba(255,255,255,.3);
-border-top-color:white;
-border-radius:50%;
-display:inline-block;
-animation:submitSpin .75s linear infinite;
+width:19px;height:19px;border:3px solid rgba(255,255,255,.3);
+border-top-color:white;border-radius:50%;
+display:inline-block;animation:submitSpin .75s linear infinite;
 flex-shrink:0
 }
-
 @keyframes submitSpin{to{transform:rotate(360deg)}}
 
 .form-message{
-display:none;
-margin-top:15px;
-padding:13px;
-border-radius:9px;
-font-size:13px;
-line-height:1.5
+display:none;margin-top:15px;padding:14px;border-radius:10px;
+font-size:12px;line-height:1.6
 }
-
 .form-success{display:block;background:#DCFCE7;color:#166534}
 .form-error{display:block;background:#FEE2E2;color:#991B1B}
+.form-note{font-size:11px;color:#C5D7FF;line-height:1.7;margin-top:13px}
 
-.form-note{font-size:12px;color:#C5D7FF;line-height:1.6;margin-top:13px}
+/* Premium copy notification */
+.toast{
+position:fixed;left:50%;bottom:25px;
+transform:translate(-50%,20px);
+background:#102447;color:white;
+padding:13px 19px;border-radius:12px;
+display:flex;align-items:center;gap:11px;
+box-shadow:0 12px 35px rgba(0,0,0,.22);
+font-size:13px;font-weight:bold;
+opacity:0;visibility:hidden;
+transition:all .3s ease;
+z-index:9999;width:max-content;max-width:90%;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.toast-icon{
+width:25px;height:25px;border-radius:50%;
+background:#DCFCE7;color:#166534;
+display:flex;align-items:center;justify-content:center;
+font-size:15px;flex-shrink:0
+}
+.toast.error .toast-icon{background:#FEE2E2;color:#991B1B}
 
 @media(max-width:420px){
 .levels{grid-template-columns:1fr}
 .deposit-page{padding:14px}
+.bank-number strong{font-size:12px}
+.copy-btn{padding:10px;font-size:10px}
 }
 </style>
 </head>
@@ -295,7 +233,7 @@ line-height:1.5
 
 <div class="heading">
 <h2>Membership Center</h2>
-<p>Choose your preferred membership level.</p>
+<p>Explore our available membership levels.</p>
 </div>
 
 <section class="current">
@@ -335,34 +273,43 @@ line-height:1.5
 <div class="deposit-card">
 <h3>Commercial Bank of Ethiopia</h3>
 <p>Account Name: <strong>Yohanis Kebede</strong></p>
-<p>Account Number: <strong>1000196762316</strong></p>
-<button class="copy-btn" onclick="copyText('1000196762316')">COPY ACCOUNT NUMBER</button>
+<p>Account Number:</p>
+<div class="bank-number">
+<strong>1000186762316</strong>
+<button class="copy-btn" onclick="copyText('1000186762316',this)">COPY</button>
+</div>
 </div>
 
 <div class="deposit-card">
 <h3>Bank of Abyssinia</h3>
-<p>Account Number: <strong>248106007</strong></p>
-<button class="copy-btn" onclick="copyText('248106007')">COPY ACCOUNT NUMBER</button>
+<p>Account Number:</p>
+<div class="bank-number">
+<strong>248106007</strong>
+<button class="copy-btn" onclick="copyText('248106007',this)">COPY</button>
+</div>
 </div>
 
 <div class="deposit-card">
 <h3>Telebirr</h3>
-<p>Account Number: <strong>0918902731</strong></p>
-<button class="copy-btn" onclick="copyText('0918902731')">COPY ACCOUNT NUMBER</button>
+<p>Account Number:</p>
+<div class="bank-number">
+<strong>0918902731</strong>
+<button class="copy-btn" onclick="copyText('0918902731',this)">COPY</button>
+</div>
 </div>
 
 <div class="deposit-card">
 <h3>Payment Instructions</h3>
-<p>1. Select one of the available payment methods.</p>
+<p>1. Select your preferred payment method.</p>
 <p>2. Deposit the exact membership activation amount.</p>
 <p>3. Keep your payment receipt or screenshot.</p>
-<p>4. Enter your FT transaction code below and upload your receipt.</p>
+<p>4. Enter your FT transaction code and upload your receipt below.</p>
 </div>
 
 <form id="depositForm" class="deposit-form">
-<h2 style="font-size:21px;letter-spacing:.5px">DEPOSIT CONFIRMATION</h2>
-<p style="font-size:13px;color:#D5E3FF;margin-top:8px;line-height:1.5">
-Submit your transaction information for account verification.
+<h2 style="font-size:20px;letter-spacing:.5px">DEPOSIT CONFIRMATION</h2>
+<p style="font-size:12px;color:#D5E3FF;margin-top:8px;line-height:1.6">
+Submit your transaction information for verification.
 </p>
 
 <label class="form-label" for="ftCode">FT TRANSACTION CODE</label>
@@ -371,7 +318,7 @@ Submit your transaction information for account verification.
 <label class="form-label">DEPOSIT SCREENSHOT</label>
 <label class="upload-area" for="depositScreenshot">
 <strong>＋ Upload Deposit Screenshot</strong>
-<span>Tap here to select your payment receipt image.<br>JPG, PNG or WEBP · Maximum 5 MB</span>
+<span>Tap to select your payment receipt.<br>JPG, PNG or WEBP · Maximum 5 MB</span>
 <input type="file" id="depositScreenshot" accept="image/jpeg,image/png,image/webp" required>
 <span id="fileName">No screenshot selected</span>
 </label>
@@ -403,6 +350,11 @@ CONTACT CUSTOMER SERVICE
 
 <div id="error">Unable to load your account. Please log in again.</div>
 
+<div id="copyToast" class="toast" role="status" aria-live="polite">
+<span class="toast-icon" id="toastIcon">✓</span>
+<span id="toastMessage">Account number copied successfully!</span>
+</div>
+
 <footer>© 2026 Blue Horizon AI Company. All rights reserved.</footer>
 
 <script>
@@ -427,6 +379,7 @@ const plans = {
 
 let currentUser = null;
 let selectedLevel = null;
+let toastTimer = null;
 
 async function loadMembership(){
     try{
@@ -483,7 +436,7 @@ function renderPlans(){
             <div class="detail"><span>Activation Payment</span><strong>${plan.payment.toLocaleString()} ETB</strong></div>
             <div class="detail"><span>Advertised Daily Income</span><strong>${plan.daily.toLocaleString()} ETB</strong></div>
             <div class="detail"><span>Duration</span><strong>${plan.days} Days</strong></div>
-            <button class="purchase-btn" onclick="purchaseLevel(${level})">PURCHASE</button>
+            <button class="purchase-btn" onclick="purchaseLevel(${level})">SELECT MEMBERSHIP</button>
         </div>`;
     }
 }
@@ -542,6 +495,56 @@ function showFormMessage(type,message){
     box.classList.add(type==="success" ? "form-success" : "form-error");
 }
 
+function showToast(message,isError=false){
+    const toast=document.getElementById("copyToast");
+    const icon=document.getElementById("toastIcon");
+
+    document.getElementById("toastMessage").textContent=message;
+    icon.textContent=isError ? "!" : "✓";
+
+    toast.classList.toggle("error",isError);
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>{
+        toast.classList.remove("show");
+    },2600);
+}
+
+async function copyText(value,button){
+    try{
+        if(navigator.clipboard && window.isSecureContext){
+            await navigator.clipboard.writeText(value);
+        }else{
+            const input=document.createElement("textarea");
+            input.value=value;
+            input.style.position="fixed";
+            input.style.opacity="0";
+            document.body.appendChild(input);
+            input.select();
+            const copied=document.execCommand("copy");
+            input.remove();
+
+            if(!copied) throw new Error("Copy unavailable");
+        }
+
+        const originalText=button.textContent;
+        button.textContent="COPIED ✓";
+        button.classList.add("copied");
+
+        showToast("Account number copied successfully!");
+
+        setTimeout(()=>{
+            button.textContent=originalText;
+            button.classList.remove("copied");
+        },2200);
+
+    }catch(error){
+        console.error("Copy error:",error);
+        showToast("Unable to copy. Please copy the number manually.",true);
+    }
+}
+
 function setSubmitLoading(isLoading){
     const button=document.getElementById("submitDeposit");
 
@@ -552,10 +555,10 @@ function setSubmitLoading(isLoading){
     if(isLoading){
         button.innerHTML =
             '<span class="submit-spinner" aria-hidden="true"></span>'+
-            '<span id="submitButtonText">SUBMITTING...</span>';
+            '<span>SUBMITTING...</span>';
     }else{
         button.innerHTML =
-            '<span id="submitButtonText">SUBMIT DEPOSIT FOR VERIFICATION</span>';
+            '<span>SUBMIT DEPOSIT FOR VERIFICATION</span>';
     }
 }
 
@@ -635,7 +638,7 @@ document.getElementById("depositForm").addEventListener("submit",async function(
 
         showFormMessage(
             "success",
-            "Your deposit confirmation has been submitted successfully. Status: PENDING VERIFICATION. Please wait for customer service to review your payment."
+            "Your deposit confirmation was submitted successfully. Your payment is now pending verification. Please wait for customer service to review it."
         );
 
         document.getElementById("depositForm").reset();
@@ -654,39 +657,13 @@ document.getElementById("depositForm").addEventListener("submit",async function(
     }
 });
 
-function copyText(value){
-    if(navigator.clipboard && window.isSecureContext){
-        navigator.clipboard.writeText(value)
-        .then(()=>alert("Account number copied: "+value))
-        .catch(()=>fallbackCopy(value));
-    }else{
-        fallbackCopy(value);
-    }
-}
-
-function fallbackCopy(value){
-    const input=document.createElement("textarea");
-    input.value=value;
-    document.body.appendChild(input);
-    input.select();
-
-    try{
-        document.execCommand("copy");
-        alert("Account number copied: "+value);
-    }catch(error){
-        alert("Please copy this account number: "+value);
-    }
-
-    input.remove();
-}
-
 async function logout(){
     if(!confirm("Are you sure you want to log out?")) return;
 
     const {error}=await supabaseClient.auth.signOut();
 
     if(error){
-        alert("Unable to log out. Please try again.");
+        showToast("Unable to log out. Please try again.",true);
         return;
     }
 
