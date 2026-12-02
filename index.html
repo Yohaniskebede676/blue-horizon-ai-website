@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -560,7 +559,7 @@ const SUPABASE_URL="https://rcgbrkiwjlgxtlejcjbm.supabase.co";
 const SUPABASE_KEY="sb_publishable_Zm3I2DcH_2JrVtNCMhVtcQ_8aCTRx0A";
 const TASK_BUCKET="task-screenshots";
 const MAX_TASK_IMAGE_SIZE=8*1024*1024;
-const REGISTRATION_URL="https://yohaniskebede676.github.io/blue-horizon-ai-website/index.html";
+const REGISTRATION_URL="http://bluehorizon";
 
 const WITHDRAWAL_FEE_RATE=0.15;
 const MIN_WITHDRAWAL=400;
@@ -773,9 +772,6 @@ function escapeHTML(value){
     return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 
-/* OWNER-CONTROLLED CEO TELEGRAM
-   Members can read this setting but cannot change it from the dashboard.
-   The owner changes the value in the Supabase app_settings table. */
 async function loadCEOTelegramSetting(){
     try{
         const {data,error}=await supabaseClient
@@ -944,7 +940,6 @@ async function submitTask(event,taskId){
     }
 }
 
-/* PAYMENT REQUESTS AND PAYMENT HISTORY */
 function formatETB(amount){
     return Number(amount||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" ETB";
 }
