@@ -1,480 +1,346 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blue Horizon AI | Admin Portal</title>
-
+<meta name="theme-color" content="#07172f">
+<title>Blue Horizon AI | Admin Command Center</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-    --navy: #07172f;
-    --navy2: #102b50;
-    --blue: #245bd5;
-    --blue-light: #edf3ff;
-    --gold: #d8b66a;
-    --white: #ffffff;
-    --text: #172b49;
-    --muted: #78869c;
-    --border: #e5ebf3;
-    --background: #f4f7fc;
-    --shadow: 0 8px 28px rgba(15,35,70,.06);
+:root{--navy:#07172f;--navy2:#102b50;--blue:#1769e0;--blue2:#3b82f6;--gold:#d8bd79;--bg:#f3f6fb;--ink:#1c2b42;--muted:#8190a5;--line:#e6ebf3;--white:#fff;--green:#13845b;--red:#c33c4b;--amber:#a87516;--shadow:0 12px 35px rgba(12,35,69,.07)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:260px;padding:24px 16px;background:linear-gradient(160deg,#06152c,#102b50 65%,#173e6b);color:#fff;display:flex;flex-direction:column;z-index:20;overflow:auto}
+.brand{padding:4px 10px 23px;border-bottom:1px solid #ffffff20;margin-bottom:24px}
+.brand-mark{height:42px;width:42px;border:1px solid #d8bd79;border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;letter-spacing:1px;margin-bottom:13px;background:#ffffff0b}
+.brand h1{font-size:16px;letter-spacing:1.1px}.brand p{font-size:9px;color:var(--gold);letter-spacing:2px;margin-top:7px}
+.nav-label{font-size:9px;color:#c6b27c;letter-spacing:1.8px;font-weight:800;padding:0 10px 10px}
+.nav{display:grid;gap:5px}
+.nav button{border:1px solid transparent;background:transparent;color:#d6e0ef;text-align:left;padding:12px 12px;border-radius:10px;font-size:12px;display:flex;align-items:center;gap:11px}
+.nav button:hover,.nav button.active{background:linear-gradient(100deg,#ffffff1b,#ffffff0b);border-color:#d8bd794a;color:#fff}
+.nav .ico{width:19px;text-align:center;font-size:15px;color:var(--gold)}
+.sidebar-bottom{margin-top:auto;padding-top:20px}
+.role-chip{border:1px solid #ffffff24;background:#ffffff0b;border-radius:12px;padding:12px;font-size:11px;color:#d9e4f4;line-height:1.7;margin-bottom:10px}
+.role-chip strong{color:var(--gold)}
+.logout{width:100%;border:1px solid #ffffff24;background:#ffffff0b;color:#ffcccc;padding:12px;border-radius:10px}
+.main{margin-left:260px;min-height:100vh;padding:25px 30px 40px;max-width:1800px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}
+.topbar h2{font-size:23px;color:var(--navy);letter-spacing:-.5px}.topbar p{font-size:12px;color:var(--muted);margin-top:6px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.admin-chip{display:flex;align-items:center;gap:9px;background:white;border:1px solid var(--line);padding:8px 13px;border-radius:12px;font-size:11px;box-shadow:0 3px 12px #10244708}
+.avatar{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#102b50,#1769e0);color:white;display:grid;place-items:center;font-weight:800}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;color:#29415f}
+.page{display:none;animation:fade .2s ease}.page.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;padding:27px 30px;border-radius:19px;color:white;background:linear-gradient(115deg,#07172f,#123866 65%,#1a5595);border:1px solid #d8bd7960;box-shadow:0 15px 35px #07172f1c;margin-bottom:22px}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #d8bd7938;border-radius:50%;right:-65px;top:-120px;box-shadow:0 0 0 25px #d8bd790b,0 0 0 55px #d8bd7908}
+.kicker{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:800}
+.hero h1{font-size:25px;margin:12px 0 7px;position:relative;z-index:1}.hero p{font-size:12px;color:#d4e1f2;line-height:1.7;max-width:650px;position:relative;z-index:1}
+.hero-foot{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:13px;border-top:1px solid #ffffff24;color:#d8bd79;font-size:9px;letter-spacing:1.3px;font-weight:800}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:5px 0 19px;flex-wrap:wrap}
+.page-head h1{font-size:21px;color:var(--navy)}.page-head p{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:19px}
+.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 4px 18px #10244706;min-width:0}
+.stat-top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.4px}
+.stat-icon{font-size:18px;color:#b69750}.stat-value{font-size:25px;font-weight:800;color:var(--navy);margin:15px 0 5px;overflow-wrap:anywhere}.stat-note{font-size:10px;color:#98a3b2}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:16px;box-shadow:0 4px 18px #10244705;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.panel h3{font-size:14px;color:var(--navy)}.sub{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quick{border:1px solid var(--line);background:#fbfcff;border-radius:11px;padding:14px;text-align:left;color:var(--ink);font-size:11px;font-weight:700}
+.quick:hover{border-color:#c8ad6c;background:#fffdf8}.quick span{display:block;font-size:19px;margin-bottom:8px}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+.field{display:grid;gap:6px;margin-bottom:12px;min-width:0}
+.field label{font-size:10px;font-weight:800;color:#52637b;letter-spacing:.4px}
+.field input,.field select,.field textarea,.search{width:100%;border:1px solid #dce4ef;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);outline:none;font-size:12px}
+.field textarea{min-height:85px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e014}
+.search{min-width:190px;max-width:340px}
+.btn{border:0;border-radius:9px;padding:10px 13px;background:linear-gradient(110deg,#102b50,#1769e0);color:white;font-size:10px;font-weight:800;letter-spacing:.3px}
+.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.secondary{background:#f1f5fb;color:#35506f;border:1px solid #dce5f0}.btn.gold{background:linear-gradient(110deg,#8b6b2f,#d4b66b);color:#fff}.btn.danger{background:#fff0f1;color:#b42332;border:1px solid #f5cbd0}.btn.success{background:#e8f7ef;color:#13734e;border:1px solid #c4ead5}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{background:#f7f9fc;color:#7b899c;text-align:left;font-size:9px;letter-spacing:.7px;padding:12px;font-weight:800;white-space:nowrap}
+td{padding:12px;border-top:1px solid #edf1f6;font-size:11px;color:#35465d;vertical-align:middle}
+td strong{color:#142b4b}td small{display:block;color:#93a0b1;margin-top:4px;font-size:10px}
+.status{display:inline-block;padding:5px 8px;border-radius:30px;font-size:9px;font-weight:800;background:#eef2f7;color:#66758a;white-space:nowrap}
+.status.pending,.status.in_review{background:#fff5dc;color:#986b10}.status.approved,.status.resolved,.status.active,.status.published{background:#e5f7ed;color:#14744d}.status.rejected,.status.closed,.status.banned{background:#fff0f1;color:#b42332}.status.draft,.status.suspended{background:#eef2f7;color:#66758a}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.actions .btn{padding:7px 9px;font-size:9px}
+.empty{padding:28px;text-align:center;color:#8492a5;font-size:12px;line-height:1.7}
+.notice{padding:12px 14px;border-radius:10px;background:#f1f6ff;border:1px solid #dce9ff;color:#526b8b;font-size:11px;line-height:1.65;margin:12px 0}
+.notice.warn{background:#fff8e8;border-color:#f2e1b6;color:#88641e}
+.feedback{font-size:11px;line-height:1.6;margin-top:10px;color:#526b8b;min-height:16px}
+.split-form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}
+.card-list{display:grid;gap:10px}
+.record{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.record-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.record h4{font-size:12px;color:var(--navy);margin-bottom:5px}.record p{font-size:11px;color:#64748b;line-height:1.65;margin-top:5px;overflow-wrap:anywhere}
+.record textarea{width:100%;margin:10px 0;border:1px solid #dce4ef;border-radius:8px;padding:10px;font-size:11px;min-height:55px}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#214b7b,#07172f 60%)}
+.login-card{width:min(440px,100%);background:white;border-radius:19px;padding:28px;box-shadow:0 25px 70px #0005}
+.login-card .brand-mark{background:linear-gradient(135deg,#102b50,#1769e0);color:#e5cf91}
+.login-card h2{font-size:20px;color:var(--navy);margin:15px 0 7px}.login-card p{font-size:12px;color:var(--muted);line-height:1.6}
+#loginError{color:#b42332;margin-top:10px;font-size:11px}
+.loading{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+.mobile-top{display:none}
+.footer{text-align:center;color:#9aa5b4;font-size:10px;padding:25px 0 5px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .sidebar{width:100%;height:auto;bottom:auto;right:0;padding:10px 12px;position:sticky;inset:0 0 auto;display:block}
+ .brand{display:flex;align-items:center;gap:10px;padding:0 3px 9px;margin-bottom:8px;border:0}.brand-mark{width:34px;height:34px;margin:0;border-radius:10px}.brand h1{font-size:13px}.brand p{font-size:8px;margin-top:3px}
+ .nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{white-space:nowrap;padding:9px 10px;font-size:10px;flex:0 0 auto}.nav .ico{width:auto}
+ .main{margin:0;padding:18px 13px 30px}.topbar{margin-bottom:17px}.topbar h2{font-size:19px}.topbar p{font-size:10px}.admin-chip{font-size:0;padding:5px}.admin-chip span{display:none}.avatar{width:30px;height:30px}
+ .hero{padding:21px 19px}.hero h1{font-size:21px}.hero-foot{font-size:8px}.grid{gap:9px}.stat{padding:13px}.stat-value{font-size:22px}.stat-top{font-size:9px}
+ .panel{padding:14px}.page-head h1{font-size:19px}.search{max-width:none;flex:1;min-width:100%}.toolbar .btn{flex:1}.split-form{grid-template-columns:1fr}.full{grid-column:auto}
 }
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
-}
-
-body {
-    background: var(--background);
-    color: var(--text);
-}
-
-header {
-    background: linear-gradient(120deg, #07172f, #12376b);
-    color: white;
-    padding: 25px 22px;
-    border-bottom: 3px solid var(--gold);
-}
-
-.header-inner {
-    max-width: 1100px;
-    margin: auto;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.logo {
-    width: 45px;
-    height: 45px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(216,182,106,.7);
-    border-radius: 13px;
-    color: var(--gold);
-    font-size: 21px;
-    font-weight: bold;
-}
-
-header h2 {
-    font-size: 19px;
-    letter-spacing: 1.5px;
-}
-
-header p {
-    font-size: 11px;
-    color: #c8d6ed;
-    margin-top: 5px;
-    letter-spacing: .7px;
-}
-
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 25px 18px;
-}
-
-.welcome {
-    margin-bottom: 22px;
-}
-
-.welcome h1 {
-    font-size: 25px;
-    color: var(--navy);
-    margin-bottom: 7px;
-}
-
-.welcome p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.section-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 14px;
-    color: var(--navy);
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-bottom: 25px;
-}
-
-.card {
-    background: var(--white);
-    padding: 20px;
-    border-radius: 15px;
-    margin-bottom: 16px;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-}
-
-.stat-card {
-    position: relative;
-    overflow: hidden;
-}
-
-.stat-card:after {
-    content: "";
-    position: absolute;
-    right: -22px;
-    top: -22px;
-    width: 75px;
-    height: 75px;
-    background: var(--blue-light);
-    border-radius: 50%;
-}
-
-.stat-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 17px;
-}
-
-.stat-icon {
-    width: 37px;
-    height: 37px;
-    border-radius: 11px;
-    background: var(--blue-light);
-    color: var(--blue);
-    display: grid;
-    place-items: center;
-    font-size: 17px;
-}
-
-.stat-card h4 {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 600;
-}
-
-.value {
-    font-size: 29px;
-    font-weight: 750;
-    color: var(--navy);
-}
-
-.menu {
-    padding: 22px;
-}
-
-.menu h3 {
-    font-size: 16px;
-    margin-bottom: 17px;
-    color: var(--navy);
-}
-
-.menu-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-}
-
-button {
-    cursor: pointer;
-    border: none;
-    transition: .2s ease;
-}
-
-.menu button {
-    text-align: left;
-    background: #f7f9fd;
-    color: var(--navy2);
-    border: 1px solid var(--border);
-    padding: 15px 13px;
-    border-radius: 11px;
-    font-size: 12px;
-    font-weight: 650;
-}
-
-.menu button:hover,
-.menu button.selected {
-    background: var(--blue-light);
-    border-color: #b9ccf7;
-    color: var(--blue);
-    transform: translateY(-2px);
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-    animation: appear .25s ease;
-}
-
-@keyframes appear {
-    from {opacity: 0; transform: translateY(8px);}
-    to {opacity: 1; transform: translateY(0);}
-}
-
-.card h3 {
-    font-size: 17px;
-    color: var(--navy);
-    margin-bottom: 17px;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    margin-top: 8px;
-    margin-bottom: 13px;
-    border: 1px solid #dce4f0;
-    border-radius: 9px;
-    background: #fbfcff;
-    color: var(--text);
-    outline: none;
-    font-size: 13px;
-}
-
-input:focus, select:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(36,91,213,.08);
-}
-
-.primary-btn {
-    background: linear-gradient(110deg, #245bd5, #173e9c);
-    color: white;
-    padding: 13px 17px;
-    border-radius: 9px;
-    width: 100%;
-    font-weight: 650;
-    font-size: 13px;
-    margin-top: 5px;
-}
-
-.primary-btn:hover {
-    opacity: .9;
-}
-
-.notice {
-    background: #f5f8ff;
-    border: 1px solid #dce7fb;
-    padding: 14px;
-    border-radius: 10px;
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.logout {
-    background: #fff0f0;
-    color: #bd3434;
-    border: 1px solid #f4dada;
-    padding: 14px;
-    border-radius: 10px;
-    width: 100%;
-    margin-top: 10px;
-    font-weight: 700;
-}
-
-.logout:hover {
-    background: #ffe5e5;
-}
-
-footer {
-    text-align: center;
-    padding: 24px 15px;
-    font-size: 11px;
-    color: #8995a8;
-}
-
-.gold-line {
-    width: 45px;
-    height: 3px;
-    background: var(--gold);
-    border-radius: 5px;
-    margin: 10px 0 18px;
-}
-
-@media (min-width: 700px) {
-    .grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
-    .menu-grid {
-        grid-template-columns: repeat(5, 1fr);
-    }
-}
-
-@media (max-width: 380px) {
-    .menu-grid {
-        grid-template-columns: 1fr;
-    }
-    .value {
-        font-size: 25px;
-    }
-}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.stat-value{font-size:19px}.hero-foot{letter-spacing:.5px}}
 </style>
 </head>
-
 <body>
+<div id="loginScreen" class="login-screen">
+ <div class="login-card">
+  <div class="brand-mark">BH</div><div class="kicker">BLUE HORIZON AI · SECURE ACCESS</div>
+  <h2>Administrator Sign In</h2><p>Sign in using your authorized Blue Horizon AI management account. Access is restricted to owner, supervisor, and admin roles.</p>
+  <form id="loginForm" style="margin-top:20px">
+   <div class="field"><label>EMAIL OR PHONE</label><input id="loginIdentity" autocomplete="username" required placeholder="Your account email or phone"></div>
+   <div class="field"><label>PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+   <button class="btn" id="loginButton" style="width:100%;padding:13px">SECURE SIGN IN →</button>
+  </form><div id="loginError" role="status"></div>
+ </div>
+</div>
+<div class="app" id="app" hidden>
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">BH</div><div><h1>BLUE HORIZON AI</h1><p>ADMIN COMMAND CENTER</p></div></div>
+ <div class="nav-label">MANAGEMENT WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="overview"><span class="ico">⌂</span>Overview</button>
+  <button data-page="members"><span class="ico">♙</span>Members</button>
+  <button data-page="membership"><span class="ico">♛</span>VIP Levels</button>
+  <button data-page="tasks"><span class="ico">✓</span>Tasks</button>
+  <button data-page="payments"><span class="ico">◇</span>Payments</button>
+  <button data-page="complaints"><span class="ico">✉</span>Complaints</button>
+  <button data-page="bank"><span class="ico">▤</span>Bank Changes</button>
+  <button data-page="photos"><span class="ico">▣</span>Member Photos</button>
+ </nav>
+ <div class="sidebar-bottom"><div class="role-chip">SIGNED IN AS<br><strong id="roleName">Management</strong><br><span id="adminEmail"></span></div><button class="logout" id="logoutButton">↪ Log Out</button></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><h2 id="topTitle">Administrator Overview</h2><p>Blue Horizon AI · Connecting Markets. Delivering Trust.</p></div><div class="top-actions"><button class="icon-btn" id="refreshAll">↻ Refresh</button><div class="admin-chip"><div class="avatar">BH</div><span>Authorized Admin</span></div></div></header>
 
-<header>
-    <div class="header-inner">
-        <div class="brand">
-            <div class="logo">BH</div>
-            <div>
-                <h2>BLUE HORIZON AI</h2>
-                <p>ADMINISTRATION PORTAL</p>
-                <p>CONNECTING MARKETS. DELIVERING TRUST.</p>
-            </div>
-        </div>
-    </div>
-</header>
+ <section class="page active" id="overview">
+  <div class="hero"><div class="kicker">✦ BLUE HORIZON AI · MANAGEMENT PORTAL</div><h1>Administration Command Center</h1><p>Monitor member accounts, review payment requests, manage VIP levels and tasks, and respond to member concerns from one secure workspace.</p><div class="hero-foot"><span>SECURE OPERATIONS</span><span>ACCOUNTABILITY · TRANSPARENCY</span></div></div>
+  <div class="grid">
+   <div class="stat"><div class="stat-top">TOTAL MEMBERS <span class="stat-icon">♙</span></div><div class="stat-value" id="statMembers">—</div><div class="stat-note">Live count from Members</div></div>
+   <div class="stat"><div class="stat-top">ACTIVE MEMBERS <span class="stat-icon">✓</span></div><div class="stat-value" id="statActive">—</div><div class="stat-note">Account status marked active</div></div>
+   <div class="stat"><div class="stat-top">PENDING PAYMENTS <span class="stat-icon">◇</span></div><div class="stat-value" id="statPayments">—</div><div class="stat-note">Requests awaiting review</div></div>
+   <div class="stat"><div class="stat-top">OPEN COMPLAINTS <span class="stat-icon">✉</span></div><div class="stat-value" id="statComplaints">—</div><div class="stat-note">Not yet resolved or closed</div></div>
+  </div>
+  <div class="two-col">
+   <div class="panel"><div class="panel-head"><div><h3>Management Snapshot</h3><p class="sub">Latest counts retrieved from your connected database.</p></div><span class="status active" id="connectionStatus">Checking connection</span></div><div id="overviewSnapshot" class="loading">Loading management summary...</div></div>
+   <div class="panel"><div class="panel-head"><div><h3>Quick Actions</h3><p class="sub">Jump directly to common administration tasks.</p></div></div><div class="quick-grid">
+    <button class="quick" data-jump="members"><span>♙</span>Search Members</button><button class="quick" data-jump="payments"><span>◇</span>Review Payments</button><button class="quick" data-jump="tasks"><span>✓</span>Create a Task</button><button class="quick" data-jump="complaints"><span>✉</span>Reply to Complaints</button>
+   </div></div>
+  </div>
+  <div class="panel"><div class="panel-head"><div><h3>Recent Payment Requests</h3><p class="sub">Newest submitted requests from members.</p></div><button class="btn secondary" data-jump="payments">VIEW ALL</button></div><div id="recentPayments" class="loading">Loading payment activity...</div></div>
+ </section>
 
-<main class="container">
+ <section class="page" id="members">
+  <div class="page-head"><div><h1>Member Management</h1><p>Search registered accounts and inspect member status and VIP level.</p></div><button class="btn secondary" id="reloadMembers">↻ REFRESH MEMBERS</button></div>
+  <div class="panel"><div class="toolbar"><input class="search" id="memberSearch" placeholder="Search by name or member ID"><select class="search" id="memberStatusFilter"><option value="">All account statuses</option><option>Active</option><option>Pending</option><option>Suspended</option><option>Banned</option></select></div><div id="membersTable" class="loading">Loading member records...</div></div>
+ </section>
 
-    <div class="welcome">
-        <h1>Administrator Dashboard</h1>
-        <p>Manage your platform and monitor administration activities.</p>
-        <div class="gold-line"></div>
-    </div>
+ <section class="page" id="membership">
+  <div class="page-head"><div><h1>VIP Membership Management</h1><p>Update a member's membership level using their registered member ID.</p></div></div>
+  <div class="panel"><h3>Update VIP Level</h3><p class="sub">Changes are written to the Members table. Verify the member identity before saving.</p><form id="vipForm" style="margin-top:17px">
+   <div class="field"><label>MEMBER ID</label><input id="vipMemberId" required placeholder="Paste the member UUID"></div>
+   <div class="field"><label>NEW VIP LEVEL</label><select id="vipLevel" required><option value="">Choose a level</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option></select></div>
+   <button class="btn">SAVE MEMBERSHIP LEVEL</button><div class="feedback" id="vipFeedback"></div>
+  </form></div>
+  <div class="notice warn">Only use this control after verifying that the member has met the company's published eligibility and payment requirements. This panel updates the membership level field only; it does not collect or verify deposits.</div>
+ </section>
 
-    <h3 class="section-title">Platform Overview</h3>
+ <section class="page" id="tasks">
+  <div class="page-head"><div><h1>Task Management</h1><p>Create and publish tasks for members. Existing tasks are listed below.</p></div><button class="btn secondary" id="reloadTasks">↻ REFRESH TASKS</button></div>
+  <div class="panel"><h3>Create New Task</h3><form id="taskForm" style="margin-top:15px">
+   <div class="split-form">
+    <div class="field"><label>TASK TITLE</label><input id="taskTitle" maxlength="150" required placeholder="Task title"></div>
+    <div class="field"><label>VIDEO / REFERENCE URL (OPTIONAL)</label><input id="taskVideo" type="url" placeholder="https://..."></div>
+    <div class="field full"><label>INSTRUCTIONS</label><textarea id="taskInstructions" maxlength="5000" required placeholder="Explain the task clearly..."></textarea></div>
+    <div class="field"><label>DEADLINE (OPTIONAL)</label><input id="taskDeadline" type="datetime-local"></div>
+    <div class="field"><label>PUBLICATION</label><select id="taskPublish"><option value="PUBLISHED">Publish immediately</option><option value="DRAFT">Save as draft</option></select></div>
+   </div><button class="btn">SAVE TASK</button><div class="feedback" id="taskFeedback"></div>
+  </form></div>
+  <div class="panel"><div class="panel-head"><h3>Existing Tasks</h3></div><div id="tasksList" class="loading">Loading tasks...</div></div>
+ </section>
 
-    <div class="grid">
-        <div class="card stat-card">
-            <div class="stat-top">
-                <h4>Total Members</h4>
-                <div class="stat-icon">♙</div>
-            </div>
-            <div class="value">0</div>
-        </div>
+ <section class="page" id="payments">
+  <div class="page-head"><div><h1>Payment Review Center</h1><p>Review deposits and withdrawals. Approve or reject requests with a written management note.</p></div><button class="btn secondary" id="reloadPayments">↻ REFRESH</button></div>
+  <div class="notice warn">Approval changes the request status in the database. It does not initiate a bank transfer. Verify the actual transfer independently before marking a withdrawal as approved.</div>
+  <div class="panel"><div class="toolbar"><input class="search" id="paymentSearch" placeholder="Search member ID or request type"><select class="search" id="paymentFilter"><option value="">All statuses</option><option>PENDING</option><option>APPROVED</option><option>REJECTED</option></select></div><div id="paymentsList" class="loading">Loading payment requests...</div></div>
+ </section>
 
-        <div class="card stat-card">
-            <div class="stat-top">
-                <h4>Active Members</h4>
-                <div class="stat-icon">✓</div>
-            </div>
-            <div class="value">0</div>
-        </div>
+ <section class="page" id="complaints">
+  <div class="page-head"><div><h1>Customer Support & Complaints</h1><p>Read member complaints, add a response, and update the case status.</p></div><button class="btn secondary" id="reloadComplaints">↻ REFRESH</button></div>
+  <div class="panel"><div class="toolbar"><input class="search" id="complaintSearch" placeholder="Search subject, category or member ID"><select class="search" id="complaintFilter"><option value="">All statuses</option><option>PENDING</option><option>IN_REVIEW</option><option>RESOLVED</option><option>CLOSED</option></select></div><div id="complaintsList" class="card-list"><div class="loading">Loading complaints...</div></div></div>
+ </section>
 
-        <div class="card stat-card">
-            <div class="stat-top">
-                <h4>Pending Tasks</h4>
-                <div class="stat-icon">▤</div>
-            </div>
-            <div class="value">0</div>
-        </div>
+ <section class="page" id="bank">
+  <div class="page-head"><div><h1>Bank Account Change Requests</h1><p>Review member requests to change saved bank account details.</p></div><button class="btn secondary" id="reloadBank">↻ REFRESH</button></div>
+  <div class="panel"><div id="bankRequestsList" class="card-list"><div class="loading">Loading bank change requests...</div></div></div>
+ </section>
 
-        <div class="card stat-card">
-            <div class="stat-top">
-                <h4>Support Requests</h4>
-                <div class="stat-icon">✉</div>
-            </div>
-            <div class="value">0</div>
-        </div>
-    </div>
-
-    <div class="card menu">
-        <h3>Administration Menu</h3>
-        <div class="menu-grid">
-            <button class="selected" onclick="showAdminPage('members',this)">♙ &nbsp; Members</button>
-            <button onclick="showAdminPage('membership',this)">✦ &nbsp; VIP Membership</button>
-            <button onclick="showAdminPage('tasks',this)">▤ &nbsp; Tasks</button>
-            <button onclick="showAdminPage('payments',this)">◈ &nbsp; Payments</button>
-            <button onclick="showAdminPage('support',this)">✉ &nbsp; Support</button>
-        </div>
-    </div>
-
-    <section id="members" class="page active">
-        <div class="card">
-            <h3>Member Management</h3>
-            <input type="text" placeholder="Search member ID or name">
-            <div class="notice">Member records are not connected yet. Connect your database to display member information.</div>
-        </div>
-    </section>
-
-    <section id="membership" class="page">
-        <div class="card">
-            <h3>VIP Membership Management</h3>
-            <select>
-                <option value="">Choose VIP Level</option>
-                <option>Level 1</option>
-                <option>Level 2</option>
-                <option>Level 3</option>
-                <option>Level 4</option>
-                <option>Level 5</option>
-                <option>Level 6</option>
-                <option>Level 7</option>
-                <option>Level 8</option>
-            </select>
-            <div class="notice">Membership records are not connected yet.</div>
-        </div>
-    </section>
-
-    <section id="tasks" class="page">
-        <div class="card">
-            <h3>Task Management</h3>
-            <input type="text" placeholder="Task title">
-            <input type="text" placeholder="Task description">
-            <button class="primary-btn" onclick="alert('Backend connection required to assign tasks.')">Assign Task</button>
-        </div>
-    </section>
-
-    <section id="payments" class="page">
-        <div class="card">
-            <h3>Payment Records</h3>
-            <div class="notice">No verified payment records connected yet.</div>
-        </div>
-    </section>
-
-    <section id="support" class="page">
-        <div class="card">
-            <h3>Customer Support</h3>
-            <div class="notice">Support messages are not connected yet.</div>
-        </div>
-    </section>
-
-    <button class="logout" onclick="logout()">Log Out</button>
-
+ <section class="page" id="photos">
+  <div class="page-head"><div><h1>Member Profile Photos</h1><p>View profile-photo records submitted by members.</p></div><button class="btn secondary" id="reloadPhotos">↻ REFRESH</button></div>
+  <div class="panel"><div id="photosList" class="card-list"><div class="loading">Loading profile photos...</div></div></div>
+ </section>
+ <div class="footer">© 2026 Blue Horizon AI Company · Secure Administration Workspace</div>
 </main>
-
-<footer>
-    © 2026 Blue Horizon AI Company. All Rights Reserved.
-</footer>
-
+</div>
+</div>
 <script>
-function showAdminPage(page, button) {
-    document.querySelectorAll(".page").forEach(section => {
-        section.classList.remove("active");
-    });
-
-    document.querySelectorAll(".menu button").forEach(btn => {
-        btn.classList.remove("selected");
-    });
-
-    const target = document.getElementById(page);
-
-    if (target) {
-        target.classList.add("active");
-        if (button) button.classList.add("selected");
-
-        target.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    }
+const SUPABASE_URL="https://rcgbrkiwjlgxtlejcjbm.supabase.co";
+const SUPABASE_KEY="sb_publishable_Zm3I2DcH_2JrVtNCMhVtcQ_8aCTRx0A";
+const PROFILE_PHOTO_BUCKET="member-profile-photos";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null, memberRows=[], paymentRows=[], complaintRows=[], taskRows=[], bankRows=[];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateFmt=v=>v?new Date(v).toLocaleString():"—";
+const money=v=>Number(v||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+" ETB";
+const roleOf=u=>String(u?.app_metadata?.role||"").toLowerCase();
+function feedback(id,msg){$(id).textContent=msg}
+function statusPill(s){return '<span class="status '+esc(String(s||"").toLowerCase())+'">'+esc(s||"UNKNOWN")+'</span>'}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));const titles={overview:"Administrator Overview",members:"Member Management",membership:"VIP Membership Management",tasks:"Task Management",payments:"Payment Review Center",complaints:"Customer Support",bank:"Bank Change Requests",photos:"Member Profile Photos"};$("topTitle").textContent=titles[id]||"Administration";if(id==="members")renderMembers();if(id==="payments")renderPayments();if(id==="complaints")renderComplaints();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.jump)));
+function requireManagement(){if(!currentUser||!["owner","supervisor","admin"].includes(roleOf(currentUser)))throw new Error("Your account is not authorized for administration.")}
+async function signIn(){
+ const identity=$("loginIdentity").value.trim(),password=$("loginPassword").value;
+ $("loginButton").disabled=true;$("loginButton").textContent="VERIFYING...";
+ try{
+  let result;
+  if(identity.includes("@")) result=await supabaseClient.auth.signInWithPassword({email:identity,password});
+  else result=await supabaseClient.auth.signInWithPassword({phone:identity,password});
+  if(result.error)throw result.error;
+  await checkSession();
+ }catch(e){feedback("loginError",e.message||"Sign-in failed.");}
+ finally{$("loginButton").disabled=false;$("loginButton").textContent="SECURE SIGN IN →"}
 }
-
-function logout() {
-    if (confirm("Are you sure you want to log out?")) {
-        window.location.href = "index.html";
-    }
+async function checkSession(){
+ const {data,error}=await supabaseClient.auth.getUser();
+ if(error||!data.user){$("loginScreen").hidden=false;$("app").hidden=true;return}
+ currentUser=data.user;
+ if(!["owner","supervisor","admin"].includes(roleOf(currentUser))){
+  await supabaseClient.auth.signOut();currentUser=null;feedback("loginError","Access denied. This account does not have an authorized management role.");$("loginScreen").hidden=false;$("app").hidden=true;return;
+ }
+ $("loginScreen").hidden=true;$("app").hidden=false;$("roleName").textContent=roleOf(currentUser).toUpperCase();$("adminEmail").textContent=currentUser.email||currentUser.phone||currentUser.id;
+ await refreshAll();
 }
+async function refreshAll(){
+ try{$("connectionStatus").textContent="Connecting...";await Promise.allSettled([loadMembers(),loadPayments(),loadComplaints(),loadTasks(),loadBankRequests(),loadPhotos()]);$("connectionStatus").textContent="Database connected";$("connectionStatus").className="status active";renderOverview();}
+ catch(e){$("connectionStatus").textContent="Connection issue";$("connectionStatus").className="status pending";console.error(e)}
+}
+async function loadMembers(){
+ const {data,error}=await supabaseClient.from("Members").select('id, "Full name", membership_level, account_status').order("id",{ascending:false}).limit(500);
+ if(error)throw error;memberRows=data||[];renderMembers();renderOverview();
+}
+function renderMembers(){
+ const q=($("memberSearch")?.value||"").toLowerCase(),f=$("memberStatusFilter")?.value||"";
+ const rows=memberRows.filter(m=>(!q||String(m["Full name"]||"").toLowerCase().includes(q)||String(m.id).toLowerCase().includes(q))&&(!f||String(m.account_status||"").toLowerCase()===f.toLowerCase()));
+ $("membersTable").innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>MEMBER ID</th><th>VIP LEVEL</th><th>ACCOUNT STATUS</th><th>ACTION</th></tr></thead><tbody>'+rows.map(m=>'<tr><td><strong>'+esc(m["Full name"]||"Member")+'</strong></td><td><small>'+esc(m.id)+'</small></td><td>Level '+esc(m.membership_level??"—")+'</td><td>'+statusPill(m.account_status)+'</td><td><button class="btn secondary" data-vipid="'+esc(m.id)+'">EDIT VIP</button></td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No matching member records were found.</div>';
+ document.querySelectorAll("[data-vipid]").forEach(b=>b.addEventListener("click",()=>{showPage("membership");$("vipMemberId").value=b.dataset.vipid}));
+}
+async function loadPayments(){
+ const {data,error}=await supabaseClient.from("payment_requests").select("id,user_id,request_type,amount,withdrawal_fee,net_amount,status,created_at,payment_method").order("created_at",{ascending:false}).limit(200);
+ if(error)throw error;paymentRows=data||[];renderPayments();renderOverview();
+}
+function renderPayments(){
+ const q=($("paymentSearch")?.value||"").toLowerCase(),f=$("paymentFilter")?.value||"";
+ const rows=paymentRows.filter(x=>(!q||String(x.user_id).toLowerCase().includes(q)||String(x.request_type).toLowerCase().includes(q))&&(!f||String(x.status).toUpperCase()===f));
+ $("paymentsList").innerHTML=rows.length?'<div class="card-list">'+rows.map(x=>'<article class="record"><div class="record-top"><div><h4>'+esc(x.request_type)+' · '+money(x.amount)+'</h4><p>Member ID: '+esc(x.user_id)+'</p><p>Method: '+esc(x.payment_method||"Registered bank account")+' · Fee: '+money(x.withdrawal_fee||0)+' · Net: '+money(x.net_amount??x.amount)+'</p><p>Submitted: '+dateFmt(x.created_at)+'</p></div>'+statusPill(x.status)+'</div><textarea id="paymentNote'+Number(x.id)+'" placeholder="Optional management note for the member"></textarea><div class="actions"><button class="btn success" data-payment="'+Number(x.id)+'" data-status="APPROVED">APPROVE</button><button class="btn danger" data-payment="'+Number(x.id)+'" data-status="REJECTED">REJECT</button></div></article>').join("")+'</div>':'<div class="empty">No payment requests match this filter.</div>';
+ document.querySelectorAll("[data-payment]").forEach(b=>b.addEventListener("click",()=>reviewPayment(Number(b.dataset.payment),b.dataset.status)));
+}
+async function reviewPayment(id,status){
+ requireManagement();const note=$("paymentNote"+id)?.value.trim()||"";
+ if(!confirm("Change payment request #"+id+" to "+status+"? Verify the transaction before approving."))return;
+ const {error}=await supabaseClient.from("payment_requests").update({status,management_note:note,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",id);
+ if(error){alert("Unable to update request: "+error.message);return}await loadPayments();alert("Payment request status updated.");
+}
+async function loadComplaints(){
+ const {data,error}=await supabaseClient.from("member_complaints").select("id,user_id,category,subject,message,status,management_note,created_at").order("created_at",{ascending:false}).limit(200);
+ if(error)throw error;complaintRows=data||[];renderComplaints();renderOverview();
+}
+function renderComplaints(){
+ const q=($("complaintSearch")?.value||"").toLowerCase(),f=$("complaintFilter")?.value||"";
+ const rows=complaintRows.filter(x=>(!q||[x.subject,x.category,x.user_id].join(" ").toLowerCase().includes(q))&&(!f||String(x.status).toUpperCase()===f));
+ $("complaintsList").innerHTML=rows.length?rows.map(x=>'<article class="record"><div class="record-top"><div><h4>'+esc(x.subject||"Member complaint")+'</h4><p>Category: '+esc(x.category||"—")+' · Member: '+esc(x.user_id)+'</p><p>Submitted: '+dateFmt(x.created_at)+'</p></div>'+statusPill(x.status)+'</div><p>'+esc(x.message)+'</p><textarea id="complaintNote'+Number(x.id)+'" placeholder="Write a response or internal note">'+esc(x.management_note||"")+'</textarea><div class="actions"><button class="btn success" data-complaint="'+Number(x.id)+'" data-status="RESOLVED">MARK RESOLVED</button><button class="btn secondary" data-complaint="'+Number(x.id)+'" data-status="IN_REVIEW">IN REVIEW</button><button class="btn danger" data-complaint="'+Number(x.id)+'" data-status="CLOSED">CLOSE</button></div></article>').join(""):'<div class="empty">No complaints match this filter.</div>';
+ document.querySelectorAll("[data-complaint]").forEach(b=>b.addEventListener("click",()=>reviewComplaint(Number(b.dataset.complaint),b.dataset.status)));
+}
+async function reviewComplaint(id,status){
+ requireManagement();const note=$("complaintNote"+id)?.value.trim()||"";
+ const {error}=await supabaseClient.from("member_complaints").update({status,management_note:note,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",id);
+ if(error){alert("Unable to update complaint: "+error.message);return}await loadComplaints();alert("Complaint updated.");
+}
+async function loadTasks(){
+ const {data,error}=await supabaseClient.from("tasks").select("id,title,video_url,instructions,deadline,status,created_at,published_at").order("created_at",{ascending:false}).limit(150);
+ if(error)throw error;taskRows=data||[];
+ $("tasksList").innerHTML=taskRows.length?'<div class="table-wrap"><table><thead><tr><th>TASK</th><th>DEADLINE</th><th>STATUS</th><th>CREATED</th></tr></thead><tbody>'+taskRows.map(t=>'<tr><td><strong>'+esc(t.title)+'</strong><small>'+esc(t.instructions||"")+'</small></td><td>'+dateFmt(t.deadline)+'</td><td>'+statusPill(t.status)+'</td><td>'+dateFmt(t.created_at)+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No tasks have been created.</div>';
+}
+async function createTask(e){
+ e.preventDefault();requireManagement();const status=$("taskPublish").value;
+ const payload={title:$("taskTitle").value.trim(),video_url:$("taskVideo").value.trim()||null,instructions:$("taskInstructions").value.trim(),deadline:$("taskDeadline").value?new Date($("taskDeadline").value).toISOString():null,status};
+ if(!payload.title||!payload.instructions)return;
+ const now=new Date().toISOString();if(status==="PUBLISHED")payload.published_at=now;
+ const {error}=await supabaseClient.from("tasks").insert(payload);
+ if(error){feedback("taskFeedback","Task could not be saved: "+error.message);return}
+ $("taskForm").reset();feedback("taskFeedback","Task saved successfully.");await loadTasks();
+}
+async function updateVIP(e){
+ e.preventDefault();requireManagement();const id=$("vipMemberId").value.trim(),level=Number($("vipLevel").value);
+ if(!id||!level)return;
+ if(!confirm("Set this member's VIP membership to Level "+level+"?"))return;
+ const {data,error}=await supabaseClient.from("Members").update({membership_level:level}).eq("id",id).select("id");
+ if(error){feedback("vipFeedback","Update failed: "+error.message);return}
+ if(!data?.length){feedback("vipFeedback","No member was updated. Check the member ID and permissions.");return}
+ feedback("vipFeedback","Membership level updated successfully.");await loadMembers();
+}
+async function loadBankRequests(){
+ const {data,error}=await supabaseClient.from("member_bank_change_requests").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error){$("bankRequestsList").innerHTML='<div class="empty">Could not load bank requests: '+esc(error.message)+'</div>';return}
+ bankRows=data||[];
+ $("bankRequestsList").innerHTML=bankRows.length?bankRows.map(x=>'<article class="record"><div class="record-top"><div><h4>'+esc(x.requested_bank_name||"Bank change request")+'</h4><p>Member ID: '+esc(x.user_id)+'</p><p>Account holder: '+esc(x.requested_account_holder||"—")+' · Account ending: '+esc(String(x.requested_account_number||"").slice(-4))+'</p><p>Submitted: '+dateFmt(x.created_at)+'</p><p>Reviewer note: '+esc(x.reviewer_note||"—")+'</p></div>'+statusPill(x.status)+'</div></article>').join(""):'<div class="empty">No bank account change requests found.</div>';
+}
+async function loadPhotos(){
+ const {data,error}=await supabaseClient.from("member_profile_photos").select("user_id,photo_path,updated_at").order("updated_at",{ascending:false}).limit(100);
+ if(error){$("photosList").innerHTML='<div class="empty">Could not load profile photos: '+esc(error.message)+'</div>';return}
+ const rows=data||[];
+ if(!rows.length){$("photosList").innerHTML='<div class="empty">No profile photos have been uploaded.</div>';return}
+ const cards=await Promise.all(rows.map(async x=>{const {data:signed,error:se}=await supabaseClient.storage.from(PROFILE_PHOTO_BUCKET).createSignedUrl(x.photo_path,600);const url=!se?signed?.signedUrl:"";return '<article class="record"><h4>Member: '+esc(x.user_id)+'</h4><p>Updated: '+dateFmt(x.updated_at)+'</p>'+(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener">Open private photo</a></p>':'<p>Photo preview unavailable or storage permission denied.</p>')+'</article>'}));
+ $("photosList").innerHTML=cards.join("");
+}
+function renderOverview(){
+ $("statMembers").textContent=memberRows.length?memberRows.length:"0";
+ $("statActive").textContent=memberRows.filter(m=>String(m.account_status||"").toLowerCase()==="active").length;
+ $("statPayments").textContent=paymentRows.filter(x=>String(x.status).toUpperCase()==="PENDING").length;
+ $("statComplaints").textContent=complaintRows.filter(x=>!["RESOLVED","CLOSED"].includes(String(x.status).toUpperCase())).length;
+ $("overviewSnapshot").innerHTML='<div class="info-row"><span>Members loaded</span><strong>'+memberRows.length+'</strong></div><div class="info-row"><span>Pending payment requests</span><strong>'+paymentRows.filter(x=>String(x.status).toUpperCase()==="PENDING").length+'</strong></div><div class="info-row"><span>Open complaints</span><strong>'+complaintRows.filter(x=>!["RESOLVED","CLOSED"].includes(String(x.status).toUpperCase())).length+'</strong></div><div class="info-row"><span>Tasks on record</span><strong>'+taskRows.length+'</strong></div>';
+ const recent=paymentRows.slice(0,5);
+ $("recentPayments").innerHTML=recent.length?'<div class="table-wrap"><table><thead><tr><th>TYPE</th><th>AMOUNT</th><th>MEMBER ID</th><th>STATUS</th><th>DATE</th></tr></thead><tbody>'+recent.map(x=>'<tr><td>'+esc(x.request_type)+'</td><td>'+money(x.amount)+'</td><td>'+esc(x.user_id)+'</td><td>'+statusPill(x.status)+'</td><td>'+dateFmt(x.created_at)+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No payment records available.</div>';
+}
+$("loginForm").addEventListener("submit",e=>{e.preventDefault();signIn()});
+$("logoutButton").addEventListener("click",async()=>{if(confirm("Sign out of the administration panel?")){await supabaseClient.auth.signOut();location.reload()}});
+$("refreshAll").addEventListener("click",refreshAll);
+$("reloadMembers").addEventListener("click",loadMembers);$("reloadTasks").addEventListener("click",loadTasks);$("reloadPayments").addEventListener("click",loadPayments);$("reloadComplaints").addEventListener("click",loadComplaints);$("reloadBank").addEventListener("click",loadBankRequests);$("reloadPhotos").addEventListener("click",loadPhotos);
+$("memberSearch").addEventListener("input",renderMembers);$("memberStatusFilter").addEventListener("change",renderMembers);
+$("paymentSearch").addEventListener("input",renderPayments);$("paymentFilter").addEventListener("change",renderPayments);
+$("complaintSearch").addEventListener("input",renderComplaints);$("complaintFilter").addEventListener("change",renderComplaints);
+$("taskForm").addEventListener("submit",createTask);$("vipForm").addEventListener("submit",updateVIP);
+supabaseClient.auth.onAuthStateChange((_event,session)=>{if(!session?.user){currentUser=null;$("app").hidden=true;$("loginScreen").hidden=false}});
+checkSession().catch(e=>{console.error(e);feedback("loginError",e.message||"Unable to verify session")});
 </script>
-
 </body>
-</html>
+      </html>
