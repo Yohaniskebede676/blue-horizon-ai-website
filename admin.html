@@ -4,814 +4,475 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blue Horizon AI | Join Us</title>
+<title>Blue Horizon AI | Admin Portal</title>
 
 <style>
+:root {
+    --navy: #07172f;
+    --navy2: #102b50;
+    --blue: #245bd5;
+    --blue-light: #edf3ff;
+    --gold: #d8b66a;
+    --white: #ffffff;
+    --text: #172b49;
+    --muted: #78869c;
+    --border: #e5ebf3;
+    --background: #f4f7fc;
+    --shadow: 0 8px 28px rgba(15,35,70,.06);
+}
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
 body {
-  min-height: 100vh;
-  background: linear-gradient(135deg,#071a36,#123d70,#087eb7);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px 15px;
+    background: var(--background);
+    color: var(--text);
 }
 
-.container {
-  width: 100%;
-  max-width: 430px;
-  background: white;
-  border-radius: 22px;
-  padding: 32px 25px;
-  box-shadow: 0 18px 55px rgba(0,0,0,.25);
+header {
+    background: linear-gradient(120deg, #07172f, #12376b);
+    color: white;
+    padding: 25px 22px;
+    border-bottom: 3px solid var(--gold);
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
 }
 
 .logo {
-  text-align: center;
-  margin-bottom: 25px;
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(216,182,106,.7);
+    border-radius: 13px;
+    color: var(--gold);
+    font-size: 21px;
+    font-weight: bold;
 }
 
-.logo-icon {
-  width: 65px;
-  height: 65px;
-  margin: auto;
-  background: linear-gradient(135deg,#087fc1,#123b70);
-  color: white;
-  border-radius: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  font-weight: bold;
+header h2 {
+    font-size: 19px;
+    letter-spacing: 1.5px;
 }
 
-.logo h2 {
-  color: #123b70;
-  margin-top: 13px;
-  font-size: 24px;
+header p {
+    font-size: 11px;
+    color: #c8d6ed;
+    margin-top: 5px;
+    letter-spacing: .7px;
 }
 
-.logo p {
-  color: #8290a3;
-  font-size: 12px;
-  margin-top: 6px;
-  letter-spacing: 1px;
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 18px;
 }
 
-h3 {
-  color: #17375e;
-  font-size: 23px;
-  margin-bottom: 8px;
+.welcome {
+    margin-bottom: 22px;
 }
 
-.subtitle {
-  color: #8793a3;
-  font-size: 13px;
-  margin-bottom: 25px;
+.welcome h1 {
+    font-size: 25px;
+    color: var(--navy);
+    margin-bottom: 7px;
 }
 
-.field {
-  margin-bottom: 17px;
+.welcome p {
+    color: var(--muted);
+    font-size: 13px;
 }
 
-label {
-  display: block;
-  font-size: 13px;
-  color: #344b68;
-  font-weight: bold;
-  margin-bottom: 8px;
+.section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--navy);
 }
 
-input {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #dce4ed;
-  border-radius: 10px;
-  outline: none;
-  font-size: 14px;
-  background: #f8fafd;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 25px;
 }
 
-input:focus {
-  border-color: #1687cb;
-  background: white;
+.card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
 }
 
-.phone-wrap {
-  display: flex;
-  align-items: center;
-  border: 1px solid #dce4ed;
-  border-radius: 10px;
-  background: #f8fafd;
-  overflow: hidden;
+.stat-card {
+    position: relative;
+    overflow: hidden;
 }
 
-.phone-wrap:focus-within {
-  border-color: #1687cb;
-  background: white;
+.stat-card:after {
+    content: "";
+    position: absolute;
+    right: -22px;
+    top: -22px;
+    width: 75px;
+    height: 75px;
+    background: var(--blue-light);
+    border-radius: 50%;
 }
 
-.phone-code {
-  padding: 0 12px;
-  color: #17375e;
-  font-size: 14px;
-  font-weight: bold;
-  white-space: nowrap;
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
 }
 
-.phone-wrap input {
-  border: none;
-  border-radius: 0;
-  min-width: 0;
+.stat-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    background: var(--blue-light);
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    font-size: 17px;
 }
 
-.password-wrap {
-  position: relative;
+.stat-card h4 {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
 }
 
-.password-wrap input {
-  padding-right: 65px;
+.value {
+    font-size: 29px;
+    font-weight: 750;
+    color: var(--navy);
 }
 
-.show-password {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  color: #087fc1;
-  font-weight: bold;
-  cursor: pointer;
+.menu {
+    padding: 22px;
 }
 
-.register-btn {
-  width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg,#087fc1,#123b70);
-  color: white;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
-  margin-top: 5px;
+.menu h3 {
+    font-size: 16px;
+    margin-bottom: 17px;
+    color: var(--navy);
 }
 
-.register-btn:disabled {
-  opacity: .7;
-  cursor: not-allowed;
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
 }
 
-.loader {
-  display: inline-block;
-  width: 19px;
-  height: 19px;
-  border: 3px solid rgba(255,255,255,.4);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin .7s linear infinite;
-  vertical-align: middle;
-  margin-left: 8px;
+button {
+    cursor: pointer;
+    border: none;
+    transition: .2s ease;
 }
 
-.loader[hidden] {
-  display: none;
+.menu button {
+    text-align: left;
+    background: #f7f9fd;
+    color: var(--navy2);
+    border: 1px solid var(--border);
+    padding: 15px 13px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 650;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+.menu button:hover,
+.menu button.selected {
+    background: var(--blue-light);
+    border-color: #b9ccf7;
+    color: var(--blue);
+    transform: translateY(-2px);
 }
 
-.message {
-  margin-top: 15px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #17375e;
-  text-align: center;
-  overflow-wrap: anywhere;
+.page {
+    display: none;
 }
 
-.notification {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-20px);
-  width: calc(100% - 30px);
-  max-width: 380px;
-  padding: 16px 20px;
-  border-radius: 12px;
-  background: #087443;
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  text-align: center;
-  box-shadow: 0 8px 25px rgba(0,0,0,.2);
-  opacity: 0;
-  visibility: hidden;
-  transition: .3s ease;
-  z-index: 9999;
+.page.active {
+    display: block;
+    animation: appear .25s ease;
 }
 
-.notification.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
+@keyframes appear {
+    from {opacity: 0; transform: translateY(8px);}
+    to {opacity: 1; transform: translateY(0);}
 }
 
-.footer {
-  text-align: center;
-  margin-top: 25px;
-  color: #8793a3;
-  font-size: 11px;
-  line-height: 1.8;
+.card h3 {
+    font-size: 17px;
+    color: var(--navy);
+    margin-bottom: 17px;
 }
 
-a {
-  color: #087fc1;
-  font-weight: bold;
-  text-decoration: none;
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    margin-bottom: 13px;
+    border: 1px solid #dce4f0;
+    border-radius: 9px;
+    background: #fbfcff;
+    color: var(--text);
+    outline: none;
+    font-size: 13px;
 }
 
-/* ABOUT BLUE HORIZON SECTION */
-
-.about-section {
-  margin-top: 28px;
-  border: 1px solid #e1eaf3;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #f8fafd;
+input:focus, select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(36,91,213,.08);
 }
 
-.about-section summary {
-  padding: 17px;
-  color: #123b70;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.primary-btn {
+    background: linear-gradient(110deg, #245bd5, #173e9c);
+    color: white;
+    padding: 13px 17px;
+    border-radius: 9px;
+    width: 100%;
+    font-weight: 650;
+    font-size: 13px;
+    margin-top: 5px;
 }
 
-.about-section summary::-webkit-details-marker {
-  display: none;
+.primary-btn:hover {
+    opacity: .9;
 }
 
-.about-section summary::after {
-  content: "+";
-  font-size: 22px;
-  color: #087fc1;
+.notice {
+    background: #f5f8ff;
+    border: 1px solid #dce7fb;
+    padding: 14px;
+    border-radius: 10px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
-.about-section[open] summary::after {
-  content: "−";
+.logout {
+    background: #fff0f0;
+    color: #bd3434;
+    border: 1px solid #f4dada;
+    padding: 14px;
+    border-radius: 10px;
+    width: 100%;
+    margin-top: 10px;
+    font-weight: 700;
 }
 
-.about-content {
-  padding: 0 17px 18px;
+.logout:hover {
+    background: #ffe5e5;
 }
 
-.about-intro {
-  background: linear-gradient(135deg,#0b2c55,#087fc1);
-  color: white;
-  padding: 20px;
-  border-radius: 12px;
-  margin-bottom: 18px;
+footer {
+    text-align: center;
+    padding: 24px 15px;
+    font-size: 11px;
+    color: #8995a8;
 }
 
-.about-intro h4 {
-  font-size: 19px;
-  margin-bottom: 8px;
+.gold-line {
+    width: 45px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 5px;
+    margin: 10px 0 18px;
 }
 
-.about-intro p {
-  font-size: 12px;
-  line-height: 1.7;
-  color: #e5f3ff;
+@media (min-width: 700px) {
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .menu-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
 }
 
-.about-item {
-  padding: 14px 0;
-  border-bottom: 1px solid #e4eaf1;
-}
-
-.about-item:last-child {
-  border-bottom: none;
-}
-
-.about-item h4 {
-  color: #123b70;
-  font-size: 14px;
-  margin-bottom: 7px;
-}
-
-.about-item p,
-.about-item li {
-  color: #64748b;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.about-item ul {
-  padding-left: 18px;
-}
-
-.about-note {
-  margin-top: 15px;
-  padding: 12px;
-  background: #edf5fc;
-  border-radius: 9px;
-  color: #425c78;
-  font-size: 11px;
-  line-height: 1.7;
+@media (max-width: 380px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+    .value {
+        font-size: 25px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div id="notification" class="notification" role="status"></div>
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="logo">BH</div>
+            <div>
+                <h2>BLUE HORIZON AI</h2>
+                <p>ADMINISTRATION PORTAL</p>
+                <p>CONNECTING MARKETS. DELIVERING TRUST.</p>
+            </div>
+        </div>
+    </div>
+</header>
 
-<div class="container">
+<main class="container">
 
-  <div class="logo">
-    <div class="logo-icon">BH</div>
-    <h2>BLUE HORIZON AI</h2>
-    <p>CONNECTING MARKETS. DELIVERING TRUST.</p>
-  </div>
-
-  <h3>Create Account</h3>
-  <p class="subtitle">Join Blue Horizon AI today.</p>
-
-  <form id="registerForm">
-
-    <div class="field">
-      <label for="fullName">Full Name</label>
-      <input type="text" id="fullName"
-        placeholder="Enter your full name"
-        autocomplete="name"
-        maxlength="100"
-        required>
+    <div class="welcome">
+        <h1>Administrator Dashboard</h1>
+        <p>Manage your platform and monitor administration activities.</p>
+        <div class="gold-line"></div>
     </div>
 
-    <div class="field">
-      <label for="phone">Phone Number</label>
-      <div class="phone-wrap">
-        <span class="phone-code">🇪🇹 +251</span>
-        <input type="tel" id="phone"
-          placeholder="9XXXXXXXX"
-          inputmode="numeric"
-          autocomplete="tel-national"
-          maxlength="12"
-          required>
-      </div>
+    <h3 class="section-title">Platform Overview</h3>
+
+    <div class="grid">
+        <div class="card stat-card">
+            <div class="stat-top">
+                <h4>Total Members</h4>
+                <div class="stat-icon">♙</div>
+            </div>
+            <div class="value">0</div>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-top">
+                <h4>Active Members</h4>
+                <div class="stat-icon">✓</div>
+            </div>
+            <div class="value">0</div>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-top">
+                <h4>Pending Tasks</h4>
+                <div class="stat-icon">▤</div>
+            </div>
+            <div class="value">0</div>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-top">
+                <h4>Support Requests</h4>
+                <div class="stat-icon">✉</div>
+            </div>
+            <div class="value">0</div>
+        </div>
     </div>
 
-    <div class="field">
-      <label for="password">Password</label>
-      <div class="password-wrap">
-        <input type="password" id="password"
-          placeholder="Create a password"
-          minlength="6"
-          autocomplete="new-password"
-          required>
-        <button type="button" class="show-password"
-          onclick="togglePassword('password', this)">SHOW</button>
-      </div>
+    <div class="card menu">
+        <h3>Administration Menu</h3>
+        <div class="menu-grid">
+            <button class="selected" onclick="showAdminPage('members',this)">♙ &nbsp; Members</button>
+            <button onclick="showAdminPage('membership',this)">✦ &nbsp; VIP Membership</button>
+            <button onclick="showAdminPage('tasks',this)">▤ &nbsp; Tasks</button>
+            <button onclick="showAdminPage('payments',this)">◈ &nbsp; Payments</button>
+            <button onclick="showAdminPage('support',this)">✉ &nbsp; Support</button>
+        </div>
     </div>
 
-    <div class="field">
-      <label for="confirmPassword">Confirm Password</label>
-      <div class="password-wrap">
-        <input type="password" id="confirmPassword"
-          placeholder="Enter your password again"
-          minlength="6"
-          autocomplete="new-password"
-          required>
-        <button type="button" class="show-password"
-          onclick="togglePassword('confirmPassword', this)">SHOW</button>
-      </div>
-    </div>
+    <section id="members" class="page active">
+        <div class="card">
+            <h3>Member Management</h3>
+            <input type="text" placeholder="Search member ID or name">
+            <div class="notice">Member records are not connected yet. Connect your database to display member information.</div>
+        </div>
+    </section>
 
-    <button class="register-btn" type="submit">
-      <span class="btn-text">REGISTER →</span>
-      <span class="loader" hidden></span>
-    </button>
+    <section id="membership" class="page">
+        <div class="card">
+            <h3>VIP Membership Management</h3>
+            <select>
+                <option value="">Choose VIP Level</option>
+                <option>Level 1</option>
+                <option>Level 2</option>
+                <option>Level 3</option>
+                <option>Level 4</option>
+                <option>Level 5</option>
+                <option>Level 6</option>
+                <option>Level 7</option>
+                <option>Level 8</option>
+            </select>
+            <div class="notice">Membership records are not connected yet.</div>
+        </div>
+    </section>
 
-    <p id="message" class="message" role="status"></p>
+    <section id="tasks" class="page">
+        <div class="card">
+            <h3>Task Management</h3>
+            <input type="text" placeholder="Task title">
+            <input type="text" placeholder="Task description">
+            <button class="primary-btn" onclick="alert('Backend connection required to assign tasks.')">Assign Task</button>
+        </div>
+    </section>
 
-    <p style="text-align:center;margin-top:20px;color:#64748b;font-size:14px;">
-      Already have an account?
-      <a href="#" onclick="showLogin(event)">Log In</a>
-    </p>
+    <section id="payments" class="page">
+        <div class="card">
+            <h3>Payment Records</h3>
+            <div class="notice">No verified payment records connected yet.</div>
+        </div>
+    </section>
 
-  </form>
+    <section id="support" class="page">
+        <div class="card">
+            <h3>Customer Support</h3>
+            <div class="notice">Support messages are not connected yet.</div>
+        </div>
+    </section>
 
-  <!-- ABOUT BLUE HORIZON AI -->
+    <button class="logout" onclick="logout()">Log Out</button>
 
-  <details class="about-section">
-    <summary>ABOUT BLUE HORIZON AI</summary>
+</main>
 
-    <div class="about-content">
-
-      <div class="about-intro">
-        <h4>Connecting Markets. Delivering Trust.</h4>
-        <p>
-          Blue Horizon AI is a business initiative focused on
-          digital participation, product visibility, marketing
-          activities, and structured online and offline work
-          opportunities.
-        </p>
-      </div>
-
-      <div class="about-item">
-        <h4>1. Company Overview</h4>
-        <p>
-          Our stated ambition is to contribute to economic
-          participation and support skills development in Ethiopia
-          through responsible commercial and digital activities.
-        </p>
-      </div>
-
-      <div class="about-item">
-        <h4>2. Our Vision</h4>
-        <p>
-          To contribute to a more connected and digitally capable
-          economy by supporting responsible commercial activity
-          and accessible opportunities.
-        </p>
-      </div>
-
-      <div class="about-item">
-        <h4>3. Our Mission</h4>
-        <p>
-          To develop structured digital and market-related
-          activities, communicate terms clearly, and encourage
-          members to participate responsibly and build relevant
-          skills.
-        </p>
-      </div>
-
-      <div class="about-item">
-        <h4>4. Our Objectives</h4>
-        <ul>
-          <li>Promote genuine products and services.</li>
-          <li>Support clearly described work opportunities.</li>
-          <li>Encourage digital skills and communication.</li>
-          <li>Explore responsible market connections.</li>
-          <li>Encourage informed economic participation.</li>
-        </ul>
-      </div>
-
-      <div class="about-item">
-        <h4>5. Business Activities</h4>
-        <ul>
-          <li>Product and service promotion.</li>
-          <li>Digital marketing and promotional services.</li>
-          <li>Digital content and eligible platform partnerships.</li>
-          <li>Documented commercial partnerships.</li>
-        </ul>
-        <p>
-          Activities and services are subject to actual business
-          arrangements, available resources, and applicable
-          requirements.
-        </p>
-      </div>
-
-      <div class="about-item">
-        <h4>6. Our Core Values</h4>
-        <ul>
-          <li><strong>Discipline:</strong> Consistent and reliable work.</li>
-          <li><strong>Transparency:</strong> Clear and accurate information.</li>
-          <li><strong>Education:</strong> Helping members understand procedures.</li>
-          <li><strong>Accountability:</strong> Taking responsibility for actions.</li>
-          <li><strong>Integrity:</strong> Honest communication and conduct.</li>
-          <li><strong>Respect:</strong> Fair treatment of everyone.</li>
-          <li><strong>Improvement:</strong> Learning and improving continuously.</li>
-        </ul>
-      </div>
-
-      <div class="about-item">
-        <h4>7. Member Responsibilities</h4>
-        <ul>
-          <li>Provide accurate registration information.</li>
-          <li>Protect account access and personal information.</li>
-          <li>Follow current published company policies.</li>
-          <li>Complete assigned work honestly and accurately.</li>
-          <li>Use authorized company communication channels.</li>
-          <li>Submit genuine task reports and evidence.</li>
-        </ul>
-      </div>
-
-      <div class="about-item">
-        <h4>8. Member Rights</h4>
-        <ul>
-          <li>Receive clear information about applicable terms.</li>
-          <li>Be treated fairly and respectfully.</li>
-          <li>Understand payment calculations and conditions.</li>
-          <li>Access relevant transaction records.</li>
-          <li>Ask questions and raise genuine complaints.</li>
-          <li>Have personal information handled securely.</li>
-          <li>Decide voluntarily whether to participate.</li>
-        </ul>
-      </div>
-
-      <div class="about-item">
-        <h4>9. Transparency and Accountability</h4>
-        <p>
-          Important announcements, task instructions, payment
-          conditions, and policy changes should be communicated
-          clearly. Transactions and records should be accurate
-          and verifiable.
-        </p>
-      </div>
-
-      <div class="about-item">
-        <h4>10. Customer Support</h4>
-        <p>
-          Members should use the company's authorized support
-          channels for questions, account concerns, transaction
-          issues, and complaints.
-        </p>
-      </div>
-
-      <div class="about-note">
-        <strong>Important information:</strong>
-        This profile describes Blue Horizon AI's stated goals
-        and operating principles. Specific services, eligibility,
-        deposits, withdrawals, rewards, and payment conditions
-        must be checked against current official written policies.
-        No income is guaranteed. Members should understand the
-        terms and verify information before making financial
-        decisions.
-      </div>
-
-    </div>
-  </details>
-
-  <div class="footer">
-    By joining, you agree to our terms and conditions.<br>
-    <strong>Blue Horizon AI Company</strong><br>
-    © 2026 All Rights Reserved.
-  </div>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer>
+    © 2026 Blue Horizon AI Company. All Rights Reserved.
+</footer>
 
 <script>
-const SUPABASE_URL =
-  "https://rcgbrkiwjlgxtlejcjbm.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_Zm3I2DcH_2JrVtNCMhVtcQ_8aCTRx0A";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const form = document.getElementById("registerForm");
-
-function normalizeEthiopianPhone(value) {
-  let digits = value.replace(/\D/g, "");
-
-  if (digits.startsWith("251")) {
-    digits = digits.slice(3);
-  } else if (digits.startsWith("0")) {
-    digits = digits.slice(1);
-  }
-
-  if (!/^\d{9}$/.test(digits)) {
-    throw new Error(
-      "Enter a valid Ethiopian phone number with 9 digits."
-    );
-  }
-
-  return "+251" + digits;
-}
-
-function togglePassword(id, button) {
-  const password = document.getElementById(id);
-
-  password.type =
-    password.type === "password" ? "text" : "password";
-
-  button.textContent =
-    password.type === "password" ? "SHOW" : "HIDE";
-}
-
-// SAVE MEMBER DETAILS
-async function createMemberRecord(user, fullName) {
-  const { data: sessionData, error: sessionError } =
-    await supabaseClient.auth.getSession();
-
-  if (sessionError) throw sessionError;
-
-  const session = sessionData.session;
-
-  if (!session || session.user.id !== user.id) {
-    throw new Error("User session is missing or does not match.");
-  }
-
-  const { error } = await supabaseClient
-    .from("Members")
-    .insert({
-      id: session.user.id,
-      "Full name": fullName,
-      phone: session.user.phone,
-      membership_level: 0,
-      account_status: "pending"
+function showAdminPage(page, button) {
+    document.querySelectorAll(".page").forEach(section => {
+        section.classList.remove("active");
     });
 
-  if (error) {
-    console.error("Member profile error:", error);
-    throw new Error(error.message);
-  }
+    document.querySelectorAll(".menu button").forEach(btn => {
+        btn.classList.remove("selected");
+    });
 
-  return true;
-}
+    const target = document.getElementById(page);
 
-function setLoading(button, loading, text) {
-  button.disabled = loading;
-  button.querySelector(".btn-text").textContent = text;
-  button.querySelector(".loader").hidden = !loading;
-}
+    if (target) {
+        target.classList.add("active");
+        if (button) button.classList.add("selected");
 
-function showMessage(text, isError = false) {
-  const message = document.getElementById("message");
-  message.textContent = text;
-  message.style.color = isError ? "#dc2626" : "#087443";
-}
-
-function showNotification(text) {
-  const notification = document.getElementById("notification");
-  notification.textContent = text;
-  notification.classList.add("show");
-}
-
-// REGISTRATION
-form.onsubmit = async function(event) {
-  event.preventDefault();
-
-  const button = form.querySelector(".register-btn");
-  setLoading(button, true, "Creating Account...");
-
-  try {
-    const fullName =
-      document.getElementById("fullName").value.trim();
-
-    if (fullName.length < 2) {
-      throw new Error("Please enter your full name.");
-    }
-
-    const password =
-      document.getElementById("password").value;
-
-    const confirmPassword =
-      document.getElementById("confirmPassword").value;
-
-    if (password !== confirmPassword) {
-      throw new Error("Passwords do not match.");
-    }
-
-    if (password.length < 6) {
-      throw new Error("Password must contain at least 6 characters.");
-    }
-
-    const phone = normalizeEthiopianPhone(
-      document.getElementById("phone").value
-    );
-
-    const { data, error } =
-      await supabaseClient.auth.signUp({
-        phone: phone,
-        password: password
-      });
-
-    if (error) throw error;
-
-    if (!data.user) {
-      throw new Error("Account creation could not be confirmed.");
-    }
-
-    if (!data.session) {
-      throw new Error(
-        "Phone confirmation is still enabled in Supabase. Please disable Confirm phone in Auth settings."
-      );
-    }
-
-    await createMemberRecord(data.user, fullName);
-
-    showNotification("ACCOUNT REGISTERED SUCCESSFULLY!");
-
-    setTimeout(function() {
-      window.location.href = "dashboard.html";
-    }, 1800);
-
-  } catch (error) {
-    showMessage(
-      error.message || "Registration failed. Please try again.",
-      true
-    );
-  } finally {
-    setLoading(button, false, "REGISTER →");
-  }
-};
-
-// PHONE LOGIN
-function showLogin(event) {
-  event.preventDefault();
-
-  document.querySelector("h3").textContent = "Welcome Back";
-  document.querySelector(".subtitle").textContent =
-    "Log in to your Blue Horizon AI account.";
-
-  form.innerHTML = `
-    <div class="field">
-      <label for="loginPhone">Phone Number</label>
-      <div class="phone-wrap">
-        <span class="phone-code">🇪🇹 +251</span>
-        <input type="tel" id="loginPhone"
-          placeholder="9XXXXXXXX"
-          inputmode="numeric"
-          maxlength="12"
-          required>
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="loginPassword">Password</label>
-      <div class="password-wrap">
-        <input type="password" id="loginPassword"
-          placeholder="Enter your password"
-          autocomplete="current-password"
-          required>
-        <button type="button" class="show-password"
-          onclick="togglePassword('loginPassword', this)">SHOW</button>
-      </div>
-    </div>
-
-    <button class="register-btn" type="submit">
-      <span class="btn-text">LOG IN →</span>
-      <span class="loader" hidden></span>
-    </button>
-
-    <p id="loginMessage" class="message" role="status"></p>
-
-    <p style="text-align:center;margin-top:20px;">
-      New member?
-      <a href="#" onclick="location.reload()">Create Account</a>
-    </p>
-  `;
-
-  form.onsubmit = async function(event) {
-    event.preventDefault();
-
-    const button = form.querySelector(".register-btn");
-    setLoading(button, true, "Logging in...");
-
-    try {
-      const phone = normalizeEthiopianPhone(
-        document.getElementById("loginPhone").value
-      );
-
-      const password =
-        document.getElementById("loginPassword").value;
-
-      const { error } =
-        await supabaseClient.auth.signInWithPassword({
-          phone: phone,
-          password: password
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
         });
-
-      if (error) throw error;
-
-      showNotification("ACCOUNT LOGGED IN SUCCESSFULLY!");
-
-      setTimeout(function() {
-        window.location.href = "dashboard.html";
-      }, 1800);
-
-    } catch (error) {
-      const loginMessage =
-        document.getElementById("loginMessage");
-
-      loginMessage.textContent =
-        error.message || "Login failed. Please try again.";
-
-      loginMessage.style.color = "#dc2626";
-      setLoading(button, false, "LOG IN →");
     }
-  };
+}
+
+function logout() {
+    if (confirm("Are you sure you want to log out?")) {
+        window.location.href = "index.html";
+    }
 }
 </script>
 
