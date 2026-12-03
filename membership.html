@@ -203,7 +203,7 @@ header p:last-child{display:inline-block;margin-top:13px;padding:7px 13px;border
 <button class="submit-btn" id="submitDeposit" type="submit" aria-busy="false"><span id="submitButtonText">SUBMIT DEPOSIT FOR VERIFICATION</span></button><div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
 <p class="form-note">Your screenshot and FT code will be submitted securely for review. Your membership is not activated automatically. Please wait for verification.</p>
 </form>
-<div class="deposit-card"><h3>Need Assistance?</h3><p>Contact our customer service team if you need help with your deposit submission.</p><a class="telegram-btn" id="confirmTelegram" href="https://t.me/Blue_Horizon_Service1" target="_blank" rel="noopener">CONTACT CUSTOMER SERVICE</a></div>
+<div class="deposit-card"><h3>Need Assistance?</h3><p>Contact our customer service team if you need help with your deposit submission.</p><a class="telegram-btn" id="confirmTelegram" href="dashboard.html#support">CONTACT CUSTOMER SERVICE</a></div>
 <button class="back-btn" onclick="backToMembership()">BACK TO MEMBERSHIP</button><button class="back-btn" onclick="logout()">LOG OUT</button>
 </div>
 
@@ -334,7 +334,7 @@ function purchaseLevel(level){
  document.getElementById("depositLevel").textContent="LEVEL "+level;document.getElementById("depositAmount").textContent=plan.payment.toLocaleString()+" ETB";
  document.getElementById("depositForm").reset();document.getElementById("fileName").textContent="No screenshot selected";showFormMessage("","");
  const message="Hello Customer Service. I am "+(currentUser.phone||"a member")+". I have selected VIP Level "+level+" with an activation payment of "+plan.payment+" ETB. Please assist me with payment confirmation.";
- document.getElementById("confirmTelegram").href="https://t.me/Blue_Horizon_Service1?text="+encodeURIComponent(message);window.scrollTo(0,0);
+ window.scrollTo(0,0);
 }
 function backToMembership(){document.getElementById("depositPage").style.display="none";document.getElementById("page").style.display="block";window.scrollTo(0,0)}
 function openComplaintCenter(){
