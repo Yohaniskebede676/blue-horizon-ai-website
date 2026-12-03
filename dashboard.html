@@ -390,6 +390,55 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 .announcement-feed-file{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 13px;border-radius:9px;background:#edf4ff;color:#174d91;font-size:12px;font-weight:700;text-decoration:none}
 .announcement-feed-empty{padding:22px;border:1px dashed #cbd6e5;border-radius:13px;text-align:center;color:#7b8798;font-size:13px;background:#fbfcff}
 
+
+/* Complaint Box premium presentation — scoped only to the complaint page */
+#complaints{--complaint-blue:#1769e0;--complaint-violet:#7653d6;--complaint-teal:#0d9b91}
+#complaints .page-title{color:#102b55}
+#complaints .complaint-hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#071a3b 0%,#174c9a 55%,#286fe0 100%);border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 34px rgba(22,74,151,.2);padding:25px}
+#complaints .complaint-hero:after{content:"✦";position:absolute;right:20px;top:14px;font-size:78px;line-height:1;color:rgba(255,255,255,.12);pointer-events:none}
+#complaints .complaint-hero small{display:inline-block;color:#ffe39a;font-weight:900;letter-spacing:1.8px;font-size:10px}
+#complaints .complaint-hero h3{font-size:23px;margin:10px 0}
+#complaints .premium-form{border:1px solid #dce7fa;box-shadow:0 12px 32px rgba(30,76,145,.09);background:linear-gradient(155deg,#fff 0%,#f7faff 100%);padding:22px}
+#complaints .premium-form label{color:#173c73;font-size:11px;letter-spacing:.75px;font-weight:900;margin:2px 0 9px}
+#complaints .premium-form input,#complaints .premium-form textarea{border:1px solid #d9e4f4;background:#fff;border-radius:12px;box-shadow:inset 0 1px 2px rgba(16,36,71,.025);transition:border-color .2s,box-shadow .2s}
+#complaints .premium-form input:focus,#complaints .premium-form textarea:focus{outline:none;border-color:#4a83e8;box-shadow:0 0 0 4px rgba(54,119,224,.12)}
+#complaints #complaintSubmit{width:100%;min-height:52px;border-radius:13px;background:linear-gradient(110deg,#123b82,#1769e0 58%,#7653d6);box-shadow:0 8px 19px rgba(35,93,190,.22);letter-spacing:.45px}
+#complaints .management-panel{border:1px solid #dce7f6;box-shadow:0 10px 26px rgba(30,76,145,.07)}
+#complaints .management-panel h3{color:#173c73}
+#complaints .complaint-category-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:0;bottom:0}
+#complaints .complaint-category-picker{position:relative;width:100%;margin-bottom:16px}
+#complaints .complaint-category-trigger{width:100%;min-height:76px;padding:13px 15px;border:1px solid #cbdaf0;border-radius:15px;background:linear-gradient(120deg,#eef5ff,#f6f0ff 55%,#edfffc);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer;box-shadow:0 7px 18px rgba(39,82,155,.09);transition:transform .18s,border-color .18s,box-shadow .18s}
+#complaints .complaint-category-trigger:focus,#complaints .complaint-category-picker.open .complaint-category-trigger{outline:none;border-color:#5487e8;box-shadow:0 0 0 4px rgba(70,123,224,.14),0 9px 22px rgba(39,82,155,.12)}
+#complaints .complaint-category-trigger:active{transform:scale(.992)}
+#complaints .complaint-category-main{display:flex;align-items:center;gap:12px;min-width:0}
+#complaints .complaint-category-symbol{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#1d62cb,#7653d6);color:#fff;font-size:21px;box-shadow:0 5px 12px rgba(52,93,186,.2)}
+#complaints .complaint-category-title{display:block;color:#142f5a;font-size:14px;font-weight:900;line-height:1.35}
+#complaints .complaint-category-subtitle{display:block;color:#70819c;font-size:11px;margin-top:4px;line-height:1.4}
+#complaints .complaint-category-chevron{color:#4b65b5;font-size:22px;transition:transform .2s}
+#complaints .complaint-category-picker.open .complaint-category-chevron{transform:rotate(180deg)}
+#complaints .complaint-category-menu{display:none;position:absolute;z-index:80;top:calc(100% + 9px);left:0;right:0;padding:8px;border:1px solid #d9e4f5;border-radius:17px;background:rgba(255,255,255,.98);box-shadow:0 20px 45px rgba(9,31,70,.2);max-height: min(55vh,390px);overflow-y:auto}
+#complaints .complaint-category-picker.open .complaint-category-menu{display:block;animation:complaintMenuIn .18s ease both}
+@keyframes complaintMenuIn{from{opacity:0;transform:translateY(-6px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+#complaints .complaint-category-option{width:100%;display:flex;align-items:center;gap:11px;padding:11px 10px;margin:2px 0;border:1px solid transparent;border-radius:12px;background:#fff;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+#complaints .complaint-category-option:hover{background:#f1f6ff;border-color:#dbe7fa}
+#complaints .complaint-category-option.selected{background:linear-gradient(100deg,#eaf2ff,#f4efff);border-color:#c9d8f5}
+#complaints .complaint-category-option:active{transform:scale(.99)}
+#complaints .complaint-option-icon{width:39px;height:39px;flex:0 0 39px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:18px}
+#complaints .complaint-category-option:nth-child(1) .complaint-option-icon{background:linear-gradient(135deg,#2366d1,#4d91ef)}
+#complaints .complaint-category-option:nth-child(2) .complaint-option-icon{background:linear-gradient(135deg,#079b91,#38c4a5)}
+#complaints .complaint-category-option:nth-child(3) .complaint-option-icon{background:linear-gradient(135deg,#db8a18,#f2bd4d)}
+#complaints .complaint-category-option:nth-child(4) .complaint-option-icon{background:linear-gradient(135deg,#7653d6,#a17bea)}
+#complaints .complaint-category-option:nth-child(5) .complaint-option-icon{background:linear-gradient(135deg,#087fba,#35b5d8)}
+#complaints .complaint-category-option:nth-child(6) .complaint-option-icon{background:linear-gradient(135deg,#d34c83,#f18ab0)}
+#complaints .complaint-category-option:nth-child(7) .complaint-option-icon{background:linear-gradient(135deg,#b64b37,#ec8062)}
+#complaints .complaint-category-option:nth-child(8) .complaint-option-icon{background:linear-gradient(135deg,#53657e,#8799b3)}
+#complaints .complaint-option-copy{min-width:0;flex:1}
+#complaints .complaint-option-copy strong{display:block;color:#18345f;font-size:12px;line-height:1.35}
+#complaints .complaint-option-copy small{display:block;color:#8190a6;font-size:10px;line-height:1.4;margin-top:3px}
+#complaints .complaint-option-check{color:#2467cf;font-size:17px;font-weight:900}
+#complaints .management-panel{padding:18px}
+@media(max-width:560px){#complaints .premium-form{padding:16px}#complaints .complaint-hero{padding:21px}#complaints .complaint-category-menu{max-height:52vh}}
+
 </style>
 </head>
 <body>
@@ -650,7 +699,17 @@ body{background:var(--light);color:var(--text);min-height:100vh}
   <h2 class="page-title">Complaint & Feedback Center</h2><p class="page-description">Send a private message to the Blue Horizon AI management team and follow its review status.</p>
   <div class="complaint-hero"><small>BLUE HORIZON AI · MEMBER CARE</small><h3>Your voice matters.</h3><p>Describe your concern clearly. Your submission will be recorded privately for authorized management review.</p></div>
   <form class="premium-form" id="complaintForm">
-    <label for="complaintCategory">COMPLAINT CATEGORY</label><select id="complaintCategory" required><option value="">Choose a category</option><option>Account and Registration</option><option>Deposit</option><option>Withdrawal</option><option>Tasks and Submission</option><option>Membership</option><option>Referral and Invitation</option><option>Staff or Member Conduct</option><option>Other</option></select>
+    <label for="complaintCategory">COMPLAINT CATEGORY</label>
+    <div class="complaint-category-picker" id="complaintCategoryPicker">
+      <select id="complaintCategory" class="complaint-category-native" required aria-hidden="true" tabindex="-1">
+        <option value="">Choose a category</option><option>Account and Registration</option><option>Deposit</option><option>Withdrawal</option><option>Tasks and Submission</option><option>Membership</option><option>Referral and Invitation</option><option>Staff or Member Conduct</option><option>Other</option>
+      </select>
+      <button type="button" class="complaint-category-trigger" id="complaintCategoryTrigger" aria-haspopup="listbox" aria-expanded="false">
+        <span class="complaint-category-main"><span class="complaint-category-symbol" id="complaintCategorySymbol">▦</span><span><span class="complaint-category-title" id="complaintCategoryTitle">Choose a category</span><span class="complaint-category-subtitle" id="complaintCategorySubtitle">Select the topic that best matches your concern</span></span></span>
+        <span class="complaint-category-chevron">⌄</span>
+      </button>
+      <div class="complaint-category-menu" id="complaintCategoryMenu" role="listbox" aria-label="Complaint categories"></div>
+    </div>
     <label for="complaintSubject">SUBJECT</label><input id="complaintSubject" maxlength="120" placeholder="Briefly describe your concern" required>
     <label for="complaintMessage">YOUR MESSAGE</label><textarea id="complaintMessage" maxlength="4000" placeholder="Explain what happened and include relevant dates or reference details. Do not include your password." required></textarea>
     <button type="submit" id="complaintSubmit">SUBMIT PRIVATE COMPLAINT →</button><div class="premium-feedback" id="complaintFeedback" role="status"></div>
@@ -792,6 +851,74 @@ function showPage(pageId,button){
     if(pageId==="management")loadManagementConsole();
     if(pageId==="community")loadCommunityFeed();
 }
+
+function initializeComplaintCategoryPicker(){
+    const wrap=document.getElementById("complaintCategoryPicker");
+    const select=document.getElementById("complaintCategory");
+    const trigger=document.getElementById("complaintCategoryTrigger");
+    const menu=document.getElementById("complaintCategoryMenu");
+    if(!wrap||!select||!trigger||!menu||wrap.dataset.initialized==="true")return;
+    wrap.dataset.initialized="true";
+    const icons=["▦","♙","💳","💸","✓","♛","✧","⚖","✦"];
+    const descriptions=[
+      "Select a category",
+      "Login, account access or registration concerns",
+      "Deposit receipts, confirmation or payment issues",
+      "Withdrawal requests, delays or payment concerns",
+      "Task availability, completion or submission",
+      "Membership plans, levels or activation",
+      "Referral links, rewards or team questions",
+      "Conduct or communication concerns",
+      "Anything not listed above"
+    ];
+    const options=Array.from(select.options).slice(1);
+    const symbol=document.getElementById("complaintCategorySymbol");
+    const title=document.getElementById("complaintCategoryTitle");
+    const subtitle=document.getElementById("complaintCategorySubtitle");
+    function sync(){
+      const index=select.selectedIndex;
+      const chosen=index>0?select.options[index]:null;
+      symbol.textContent=chosen?icons[index]:"▦";
+      title.textContent=chosen?chosen.textContent:"Choose a category";
+      subtitle.textContent=chosen?descriptions[index]:"Select the topic that best matches your concern";
+      menu.querySelectorAll(".complaint-category-option").forEach((item,i)=>{
+        const active=!!chosen&&options[i]===chosen;
+        item.classList.toggle("selected",active);
+        item.setAttribute("aria-selected",String(active));
+        item.querySelector(".complaint-option-check").textContent=active?"✓":"";
+      });
+    }
+    options.forEach((option,index)=>{
+      const item=document.createElement("button");
+      item.type="button";item.className="complaint-category-option";item.setAttribute("role","option");item.setAttribute("aria-selected","false");
+      const icon=document.createElement("span");icon.className="complaint-option-icon";icon.textContent=icons[index+1];
+      const copy=document.createElement("span");copy.className="complaint-option-copy";
+      const name=document.createElement("strong");name.textContent=option.textContent;
+      const detail=document.createElement("small");detail.textContent=descriptions[index+1];
+      copy.append(name,detail);
+      const check=document.createElement("span");check.className="complaint-option-check";
+      item.append(icon,copy,check);
+      item.addEventListener("click",()=>{
+        select.value=option.value;
+        select.dispatchEvent(new Event("change",{bubbles:true}));
+        wrap.classList.remove("open");trigger.setAttribute("aria-expanded","false");trigger.focus();
+      });
+      menu.appendChild(item);
+    });
+    trigger.addEventListener("click",()=>{
+      const opened=wrap.classList.toggle("open");
+      trigger.setAttribute("aria-expanded",String(opened));
+    });
+    select.addEventListener("change",sync);
+    document.addEventListener("click",event=>{
+      if(!wrap.contains(event.target)){wrap.classList.remove("open");trigger.setAttribute("aria-expanded","false");}
+    });
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape"){wrap.classList.remove("open");trigger.setAttribute("aria-expanded","false");}
+    });
+    sync();
+}
+
 function openProgramModal(){document.getElementById("programModal").style.display="flex"}
 function closeProgramModal(){document.getElementById("programModal").style.display="none"}
 
@@ -1868,6 +1995,7 @@ document.addEventListener("keydown",function(event){
     }
 });
 
+initializeComplaintCategoryPicker();
 initializePremiumBankSelector("bankName");
 initializePremiumBankSelector("changeBankName");
 loadDashboard();
