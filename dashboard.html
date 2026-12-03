@@ -355,34 +355,7 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 .payment-method-option{width:100%;border:0;background:#fff;border-radius:10px;display:flex;align-items:center;gap:12px;padding:12px;text-align:left;cursor:pointer}.payment-method-option:hover,.payment-method-option.selected{background:#f2f6fc}.payment-method-option .payment-method-symbol{width:40px;height:40px}.payment-method-option strong{display:block;color:#102447;font-size:13px}.payment-method-option small{display:block;color:#8793a5;font-size:10px;margin-top:4px}.payment-method-check{margin-left:auto;color:#1769e0;font-size:18px;opacity:0}.payment-method-option.selected .payment-method-check{opacity:1}
 
 /* Premium company rules, complaints, bonus and management console */
-.rules-grid{display:grid;grid-template-columns:1fr;gap:12px}.rule-item{display:flex;gap:13px;background:#fff;border:1px solid #e8edf5;border-radius:13px;padding:16px;box-shadow:0 4px 14px rgba(16,36,71,.035)}.rule-number{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:#102447;color:#e1c47e;display:grid;place-items:center;font-weight:bold;font-size:12px}.rule-copy{font-size:13px;line-height:1.7;color:#43536b}.rule-copy strong{color:#102447}.complaint-hero,.bonus-hero{background:linear-gradient(125deg,#07172f,#123d78,#1769e0);color:#fff;border:1px solid rgba(212,182,107,.35);border-radius:17px;padding:22px;margin-bottom:17px}.complaint-hero h3,.bonus-hero h3{color:#fff;font-size:19px;margin:8px 0}.complaint-hero p,.bonus-hero p{color:#d8e6ff;font-size:12px;line-height:1.7}.premium-form{background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:22px;box-shadow:0 5px 22px rgba(16,36,71,.05)}.premium-form label{display:block;color:#26354b;font-weight:bold;font-size:12px;margin:0 0 8px}.premium-form input,.premium-form select,.premium-form textarea{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:13px;font:inherit;font-size:13px;margin-bottom:15px;background:#fbfcff;color:#26354b}.premium-form textarea{min-height:130px;resize:vertical;line-height:1.6}.premium-form button,.management-action{border:0;border-radius:10px;padding:13px 17px;background:linear-gradient(120deg,#102447,#1769e0);color:white;font-size:12px;font-weight:bold;cursor:pointer}.premium-form button:disabled,.management-action:disabled{opacity:.55;cursor:wait}.premium-feedback{font-size:12px;line-height:1.6;margin-top:12px;color:#53647a}
-/* Premium complaint category selector */
-.category-select-wrap{position:relative;margin-bottom:15px}
-.category-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
-.category-trigger{width:100%;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border:1px solid #d9e3f0;border-radius:13px;background:linear-gradient(135deg,#fff,#f4f8ff);color:#102447;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
-.category-trigger:hover,.category-select-wrap.open .category-trigger{border-color:#1769e0;box-shadow:0 0 0 4px rgba(23,105,224,.09),0 10px 25px rgba(16,36,71,.07)}
-.category-trigger:active{transform:scale(.995)}
-.category-trigger-main{display:flex;align-items:center;gap:12px;min-width:0}
-.category-trigger-icon{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#102447,#1769e0);color:#f4d98e;font-size:18px}
-.category-trigger-title{display:block;font-size:13px;font-weight:800}
-.category-trigger-caption{display:block;font-size:10px;color:#8290a3;margin-top:4px}
-.category-trigger-arrow{font-size:20px;color:#1769e0;transition:transform .22s}
-.category-select-wrap.open .category-trigger-arrow{transform:rotate(180deg)}
-.category-dropdown{position:absolute;top:calc(100% + 9px);left:0;right:0;z-index:150;background:rgba(255,255,255,.98);border:1px solid #e1e9f4;border-radius:16px;padding:10px;box-shadow:0 22px 55px rgba(7,23,47,.2);max-height: min(390px,60vh);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.985);transition:opacity .2s,transform .24s,visibility .2s;backdrop-filter:blur(12px)}
-.category-select-wrap.open .category-dropdown{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
-.category-option{width:100%;display:flex;align-items:center;gap:12px;padding:11px;border:0;border-radius:11px;background:transparent;color:#26354b;text-align:left;cursor:pointer;transition:background .16s}
-.category-option:hover,.category-option.selected{background:#edf4ff}
-.category-option-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#e8f0ff;color:#174b91;font-size:17px}
-.category-option-copy{flex:1;min-width:0}
-.category-option-copy strong{display:block;font-size:12px}
-.category-option-copy small{display:block;color:#8793a5;font-size:10px;margin-top:4px}
-.category-option-check{color:#1769e0;font-weight:900}
-.withdrawal-timing-note{display:none;margin:-2px 0 16px;padding:14px 15px;border:1px solid #d9e7fb;border-left:4px solid #1769e0;border-radius:12px;background:linear-gradient(120deg,#f1f6ff,#fbfdff);color:#435875;font-size:12px;line-height:1.65}
-.withdrawal-timing-note.show{display:block;animation:categoryNoteIn .25s ease}
-.withdrawal-timing-note strong{display:block;color:#102447;font-size:11px;letter-spacing:.6px;margin-bottom:5px}
-@keyframes categoryNoteIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:520px){.category-dropdown{max-height:55vh}.category-trigger{min-height:58px}}
-.bonus-amount{font-size:32px;font-weight:800;color:#f4d98e;margin:8px 0}.management-panel{background:#fff;border:1px solid #e7edf5;border-radius:15px;padding:18px;margin:16px 0;box-shadow:0 5px 20px rgba(16,36,71,.04)}.management-panel h3{color:#102447;margin-bottom:8px}.management-panel>p{color:#7b8798;font-size:12px;line-height:1.6;margin-bottom:12px}.management-card{border:1px solid #e8edf5;border-radius:12px;padding:14px;margin:10px 0;background:#fbfcff}.management-card p{font-size:12px;line-height:1.65;color:#53647a;margin:5px 0;overflow-wrap:anywhere}.management-card strong{color:#102447}.management-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.management-action.approve{background:linear-gradient(120deg,#11633c,#15945b)}.management-action.decline{background:linear-gradient(120deg,#8c2430,#c43b4b)}.management-action.secondary{background:#eaf0f8;color:#17365f}.management-note{width:100%;min-height:65px;padding:10px;border:1px solid #dce3ed;border-radius:9px;margin-top:8px;font:inherit;font-size:12px}.history-section-title{font-size:14px;color:#102447;margin:22px 0 10px}.history-section-title:first-child{margin-top:0}.status-pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:bold;background:#fff4d6;color:#8a641b}.status-pill.approved{background:#dcfce7;color:#166534}.status-pill.declined,.status-pill.rejected{background:#fee2e2;color:#991b1b}.status-pill.in_review{background:#e0edff;color:#174b91}
+.rules-grid{display:grid;grid-template-columns:1fr;gap:12px}.rule-item{display:flex;gap:13px;background:#fff;border:1px solid #e8edf5;border-radius:13px;padding:16px;box-shadow:0 4px 14px rgba(16,36,71,.035)}.rule-number{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:#102447;color:#e1c47e;display:grid;place-items:center;font-weight:bold;font-size:12px}.rule-copy{font-size:13px;line-height:1.7;color:#43536b}.rule-copy strong{color:#102447}.complaint-hero,.bonus-hero{background:linear-gradient(125deg,#07172f,#123d78,#1769e0);color:#fff;border:1px solid rgba(212,182,107,.35);border-radius:17px;padding:22px;margin-bottom:17px}.complaint-hero h3,.bonus-hero h3{color:#fff;font-size:19px;margin:8px 0}.complaint-hero p,.bonus-hero p{color:#d8e6ff;font-size:12px;line-height:1.7}.premium-form{background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:22px;box-shadow:0 5px 22px rgba(16,36,71,.05)}.premium-form label{display:block;color:#26354b;font-weight:bold;font-size:12px;margin:0 0 8px}.premium-form input,.premium-form select,.premium-form textarea{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:13px;font:inherit;font-size:13px;margin-bottom:15px;background:#fbfcff;color:#26354b}.premium-form textarea{min-height:130px;resize:vertical;line-height:1.6}.premium-form button,.management-action{border:0;border-radius:10px;padding:13px 17px;background:linear-gradient(120deg,#102447,#1769e0);color:white;font-size:12px;font-weight:bold;cursor:pointer}.premium-form button:disabled,.management-action:disabled{opacity:.55;cursor:wait}.premium-feedback{font-size:12px;line-height:1.6;margin-top:12px;color:#53647a}.bonus-amount{font-size:32px;font-weight:800;color:#f4d98e;margin:8px 0}.management-panel{background:#fff;border:1px solid #e7edf5;border-radius:15px;padding:18px;margin:16px 0;box-shadow:0 5px 20px rgba(16,36,71,.04)}.management-panel h3{color:#102447;margin-bottom:8px}.management-panel>p{color:#7b8798;font-size:12px;line-height:1.6;margin-bottom:12px}.management-card{border:1px solid #e8edf5;border-radius:12px;padding:14px;margin:10px 0;background:#fbfcff}.management-card p{font-size:12px;line-height:1.65;color:#53647a;margin:5px 0;overflow-wrap:anywhere}.management-card strong{color:#102447}.management-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.management-action.approve{background:linear-gradient(120deg,#11633c,#15945b)}.management-action.decline{background:linear-gradient(120deg,#8c2430,#c43b4b)}.management-action.secondary{background:#eaf0f8;color:#17365f}.management-note{width:100%;min-height:65px;padding:10px;border:1px solid #dce3ed;border-radius:9px;margin-top:8px;font:inherit;font-size:12px}.history-section-title{font-size:14px;color:#102447;margin:22px 0 10px}.history-section-title:first-child{margin-top:0}.status-pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:bold;background:#fff4d6;color:#8a641b}.status-pill.approved{background:#dcfce7;color:#166534}.status-pill.declined,.status-pill.rejected{background:#fee2e2;color:#991b1b}.status-pill.in_review{background:#e0edff;color:#174b91}
 @media(max-width:700px){.management-panel,.premium-form{padding:16px}.rule-item{padding:13px}}
 
 
@@ -403,32 +376,19 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 @media(max-width:700px){.sidebar{width:100%;position:relative;min-height:auto;max-height:none;padding:19px 14px}.layout{display:block}.main{margin-left:0;width:100%;padding:22px 16px}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.nav-button{font-size:11px;padding:10px 8px}.brand{margin-bottom:15px;padding-bottom:15px}.nav-title{display:block}.team-level-grid{gap:7px}.team-level{padding:13px 6px}.team-level strong{font-size:22px}}
 
 
-/* Blue Horizon AI login announcement */
-.announcement-overlay{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,14,31,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.announcement-overlay.show{display:flex;animation:announcementFade .24s ease}
-.announcement-dialog{width:min(720px,100%);max-height:min(88vh,900px);overflow:auto;background:#fff;border:1px solid rgba(212,182,107,.55);border-radius:22px;box-shadow:0 25px 90px rgba(0,0,0,.35);animation:announcementRise .3s ease}
-.announcement-header{position:relative;overflow:hidden;padding:25px 26px 22px;background:linear-gradient(125deg,#07172f,#102d56 62%,#1c477d);color:#fff}
-.announcement-header:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(225,196,126,.22);border-radius:50%;right:-55px;top:-105px;box-shadow:0 0 0 22px rgba(225,196,126,.05),0 0 0 45px rgba(225,196,126,.035)}
-.announcement-kicker{position:relative;z-index:1;color:#e1c47e;font-size:10px;font-weight:800;letter-spacing:2px}
-.announcement-header h2{position:relative;z-index:1;font-size:23px;line-height:1.3;margin:10px 0 7px;color:#fff}
-.announcement-header p{position:relative;z-index:1;color:#d5e1f2;font-size:12px;line-height:1.6;max-width:560px}
-.announcement-body{padding:20px 24px 22px}
-.announcement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.announcement-item{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #e8edf5;border-radius:14px;background:linear-gradient(145deg,#fff,#f8faff);min-width:0}
-.announcement-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#eef4ff;font-size:19px}
-.announcement-item h3{font-size:12px;color:#102447;margin:1px 0 6px}
-.announcement-item p{font-size:11px;line-height:1.6;color:#627188;overflow-wrap:anywhere}
-.announcement-commitment{margin-top:12px;padding:14px 15px;border:1px solid #eadbb6;border-radius:13px;background:#fbf7ec}
-.announcement-commitment h3{font-size:12px;color:#765a21;margin-bottom:5px}
-.announcement-commitment p{font-size:11px;line-height:1.65;color:#6d624b}
-.announcement-disclaimer{font-size:10px;line-height:1.6;color:#8793a5;margin:12px 2px 0}
-.announcement-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px}
-.announcement-footer span{font-size:10px;color:#8793a5;line-height:1.5}
-.announcement-continue{border:0;border-radius:10px;padding:13px 19px;background:linear-gradient(120deg,#123d85,#1769e0);color:#fff;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(23,105,224,.2)}
-.announcement-continue:hover{filter:brightness(1.07);transform:translateY(-1px)}
-@keyframes announcementFade{from{opacity:0}to{opacity:1}}
-@keyframes announcementRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:560px){.announcement-overlay{padding:10px}.announcement-dialog{max-height:92vh;border-radius:17px}.announcement-header{padding:21px 19px}.announcement-header h2{font-size:20px}.announcement-body{padding:15px}.announcement-grid{grid-template-columns:1fr;gap:9px}.announcement-item{padding:12px}.announcement-footer{align-items:stretch;flex-direction:column-reverse}.announcement-continue{width:100%;padding:14px}}
+/* Owner-to-member announcements */
+.announcement-compose{border:1px solid #e2eaf5;border-radius:15px;padding:17px;background:#f8faff;margin:12px 0 18px}
+.announcement-compose label{display:block;font-size:10px;font-weight:800;letter-spacing:.7px;color:#53647a;margin:12px 0 6px}
+.announcement-compose input,.announcement-compose textarea{width:100%;padding:12px;border:1px solid #dce4ef;border-radius:10px;background:#fff;color:#172b49;font:inherit;font-size:13px}
+.announcement-compose textarea{min-height:120px;resize:vertical;line-height:1.6}
+.announcement-compose input[type=file]{padding:9px}
+.announcement-feed-card{background:#fff;border:1px solid #e5ebf3;border-radius:15px;padding:17px;margin:13px 0;box-shadow:0 5px 18px rgba(16,36,71,.04)}
+.announcement-feed-card h3{color:#102447;font-size:16px;margin:0 0 8px}
+.announcement-feed-card p{font-size:13px;color:#52627a;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.announcement-feed-meta{font-size:10px;color:#8a96a7;margin-bottom:8px}
+.announcement-feed-attachment{display:block;max-width:100%;max-height:420px;object-fit:contain;border-radius:10px;border:1px solid #e6ebf2;margin-top:12px;background:#f7f9fc}
+.announcement-feed-file{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 13px;border-radius:9px;background:#edf4ff;color:#174d91;font-size:12px;font-weight:700;text-decoration:none}
+.announcement-feed-empty{padding:22px;border:1px dashed #cbd6e5;border-radius:13px;text-align:center;color:#7b8798;font-size:13px;background:#fbfcff}
 
 </style>
 </head>
@@ -690,10 +650,7 @@ body{background:var(--light);color:var(--text);min-height:100vh}
   <h2 class="page-title">Complaint & Feedback Center</h2><p class="page-description">Send a private message to the Blue Horizon AI management team and follow its review status.</p>
   <div class="complaint-hero"><small>BLUE HORIZON AI · MEMBER CARE</small><h3>Your voice matters.</h3><p>Describe your concern clearly. Your submission will be recorded privately for authorized management review.</p></div>
   <form class="premium-form" id="complaintForm">
-    <label for="complaintCategory">COMPLAINT CATEGORY</label><div class="category-select-wrap" id="categorySelectWrap"><select id="complaintCategory" class="category-native" required><option value="">Choose a category</option><option>Account and Registration</option><option>Deposit</option><option>Withdrawal</option><option>Tasks and Submission</option><option>Membership</option><option>Referral and Invitation</option><option>Staff or Member Conduct</option><option>Other</option></select>
-    <button type="button" class="category-trigger" id="categoryTrigger" aria-haspopup="listbox" aria-expanded="false"><span class="category-trigger-main"><span class="category-trigger-icon" id="categoryTriggerIcon">▦</span><span><span class="category-trigger-title" id="categoryTriggerTitle">Choose a category</span><span class="category-trigger-caption" id="categoryTriggerCaption">Select the topic that best matches your concern</span></span></span><span class="category-trigger-arrow">⌄</span></button>
-    <div class="category-dropdown" id="categoryDropdown" role="listbox" aria-label="Complaint categories"></div></div>
-    <div class="withdrawal-timing-note" id="withdrawalTimingNote"><strong>WITHDRAWAL PROCESSING TIME</strong>After submitting your withdrawal request, please allow between <b>30 minutes and 24 hours</b> for the funds to arrive in your registered bank account. Processing times may vary depending on verification and banking procedures.</div>
+    <label for="complaintCategory">COMPLAINT CATEGORY</label><select id="complaintCategory" required><option value="">Choose a category</option><option>Account and Registration</option><option>Deposit</option><option>Withdrawal</option><option>Tasks and Submission</option><option>Membership</option><option>Referral and Invitation</option><option>Staff or Member Conduct</option><option>Other</option></select>
     <label for="complaintSubject">SUBJECT</label><input id="complaintSubject" maxlength="120" placeholder="Briefly describe your concern" required>
     <label for="complaintMessage">YOUR MESSAGE</label><textarea id="complaintMessage" maxlength="4000" placeholder="Explain what happened and include relevant dates or reference details. Do not include your password." required></textarea>
     <button type="submit" id="complaintSubmit">SUBMIT PRIVATE COMPLAINT →</button><div class="premium-feedback" id="complaintFeedback" role="status"></div>
@@ -719,6 +676,15 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 <article class="rule-item"><span class="rule-number">14</span><div class="rule-copy">Any member who seriously violates the company's rules, including insulting company staff or other members, will have their account permanently banned. All registration fees, activation payments, and deposits are strictly non-refundable in cases of rule violations. By registering and making a payment, every member confirms that they have read, understood, and agreed to these terms and conditions. Any member found engaging in the above violations will be subject to disciplinary action, which may include suspension, termination, and permanent disqualification from the job. Anyone who fails to comply with these rules should not ask why their account was blocked or banned. This is not gambling, and earnings do not come without effort simply by making a deposit. There are rules that everyone must follow. Please comply with the rules, maintain good manners, complete your tasks properly, and submit a genuine and valid screenshot as required. As long as you follow these rules and fulfill your responsibilities, there is no reason for your account to be banned or for you to be removed from Blue Horizon Trading Company.</div></article></div>
   <div class="notice" style="margin-top:16px">Please contact Customer Service if you need clarification about any rule or procedure.</div>
 </section>
+
+<section class="page" id="notifications">
+  <h2 class="page-title">Notifications</h2>
+  <p class="page-description">Official announcements and updates sent by Blue Horizon AI management.</p>
+  <div id="memberAnnouncementFeed"><div class="announcement-feed-empty">Loading announcements...</div></div>
+  <button type="button" class="management-action secondary" onclick="loadMemberAnnouncements()">↻ REFRESH ANNOUNCEMENTS</button>
+  <div class="premium-feedback" id="memberAnnouncementFeedback" role="status"></div>
+</section>
+
 <section class="page" id="community">
   <h2 class="page-title">Blue Horizon Community</h2><p class="page-description">Share updates, helpful posts and withdrawal-payment confirmations with fellow members.</p>
   <div class="community-warning"><strong>Privacy reminder</strong><br>Before sharing a receipt, hide your full bank account number, transaction reference and other private details. Share only a receipt that you are comfortable showing to other signed-in members.</div>
@@ -729,6 +695,24 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 
 <section class="page" id="management">
   <h2 class="page-title">Management Review Center</h2><p class="page-description">Authorized owner and supervisor workspace for member requests and feedback.</p>
+
+  <div class="management-panel">
+    <h3>📢 Send Announcement to Members</h3>
+    <p>Create an official announcement for all members. You can optionally attach an image or document.</p>
+    <div class="announcement-compose">
+      <label for="announcementTitleInput">ANNOUNCEMENT TITLE</label>
+      <input id="announcementTitleInput" type="text" maxlength="140" placeholder="Enter announcement title">
+      <label for="announcementBodyInput">MESSAGE</label>
+      <textarea id="announcementBodyInput" maxlength="5000" placeholder="Write the announcement for members..."></textarea>
+      <label for="announcementAttachmentInput">ATTACH IMAGE OR FILE (OPTIONAL)</label>
+      <input id="announcementAttachmentInput" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt">
+      <button type="button" class="management-action" id="sendAnnouncementButton" onclick="sendMemberAnnouncement()">SEND TO ALL MEMBERS →</button>
+      <div class="premium-feedback" id="announcementComposeFeedback" role="status"></div>
+    </div>
+    <h3>Previously Sent Announcements</h3>
+    <div id="adminAnnouncementHistory"><div class="announcement-feed-empty">Loading announcements...</div></div>
+  </div>
+
   <div class="management-panel"><h3>Deposit & Withdrawal Requests</h3><p>Approve or decline member requests. Add a note so the member can understand the decision.</p><div id="adminPaymentRequests">Loading payment requests...</div></div>
   <div class="management-panel"><h3>Bank Account Change Requests</h3><p>When a request is approved, the member's saved bank account will be updated automatically by the database.</p><div id="adminBankRequests">Loading bank change requests...</div></div>
   <div class="management-panel"><h3>Member Complaints</h3><p>Review private complaints and update their status.</p><div id="adminComplaints">Loading complaints...</div></div>
@@ -769,30 +753,6 @@ body{background:var(--light);color:var(--text);min-height:100vh}
     </div>
 </div>
 
-
-<div class="announcement-overlay" id="programAnnouncement" role="dialog" aria-modal="true" aria-labelledby="announcementTitle">
-  <section class="announcement-dialog">
-    <header class="announcement-header">
-      <div class="announcement-kicker">📢 MEMBER ANNOUNCEMENT</div>
-      <h2 id="announcementTitle">BLUE HORIZON AI – PROGRAM HIGHLIGHTS</h2>
-      <p>Welcome to Blue Horizon AI. Please review these program highlights and the applicable terms before participating.</p>
-    </header>
-    <div class="announcement-body">
-      <div class="announcement-grid">
-        <article class="announcement-item"><span class="announcement-icon">🎁</span><div><h3>15% Invitation Reward</h3><p>Members may qualify for a 15% invitation reward by referring new members through the official referral system, subject to the company's reward policy.</p></div></article>
-        <article class="announcement-item"><span class="announcement-icon">💰</span><div><h3>Flexible Withdrawals</h3><p>Eligible members can request withdrawals according to the company's withdrawal policy and payment processing schedule.</p></div></article>
-        <article class="announcement-item"><span class="announcement-icon">✅</span><div><h3>Minimum Deposit: 500 ETB</h3><p>The minimum deposit to participate in the program is 500 ETB, subject to the applicable membership terms.</p></div></article>
-        <article class="announcement-item"><span class="announcement-icon">💵</span><div><h3>Minimum Withdrawal: 22 ETB</h3><p>Members can request withdrawals starting from 22 ETB, subject to account verification and withdrawal requirements.</p></div></article>
-        <article class="announcement-item"><span class="announcement-icon">🧾</span><div><h3>15% of Withdrawal Fees</h3><p>The program advertises a 15% withdrawal-fee rate. Please review the official fee policy for the applicable calculation and conditions.</p></div></article>
-        <article class="announcement-item"><span class="announcement-icon">🏦</span><div><h3>Withdrawal Processing Time</h3><p>After submitting a withdrawal request, please allow between 30 minutes and 24 hours for the funds to arrive in your registered bank account. Processing times may vary depending on verification and banking procedures.</p></div></article>
-      </div>
-      <div class="announcement-commitment"><h3>🌟 Our Commitment</h3><p>Blue Horizon AI aims to provide clear program terms, transparent procedures, and accessible customer support so members can understand the program before participating.</p></div>
-      <p class="announcement-disclaimer"><strong>Important:</strong> Members should review all deposit, withdrawal, and referral conditions before making financial commitments. All advertised rates and fees should match the company's actual, verifiable policies.</p>
-      <div class="announcement-footer"><span>Please read the information carefully before continuing to your dashboard.</span><button class="announcement-continue" type="button" onclick="closeProgramAnnouncement()">I UNDERSTAND — CONTINUE</button></div>
-    </div>
-  </section>
-</div>
-
 <script>
 const SUPABASE_URL="https://rcgbrkiwjlgxtlejcjbm.supabase.co";
 const SUPABASE_KEY="sb_publishable_Zm3I2DcH_2JrVtNCMhVtcQ_8aCTRx0A";
@@ -810,7 +770,6 @@ const MIN_DEPOSIT=500;
 const DEFAULT_CEO_TELEGRAM_URL="https://t.me/AlexanderBHCEO";
 
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-initializeComplaintCategorySelector();
 let currentUser=null;
 let currentReferralCode="";
 let currentReferralLink="";
@@ -829,6 +788,7 @@ function showPage(pageId,button){
     if(pageId==="tasks")loadTasks();
     if(pageId==="payments")loadPaymentHistory();
     if(pageId==="complaints")loadMyComplaints();
+    if(pageId==="notifications")loadMemberAnnouncements();
     if(pageId==="management")loadManagementConsole();
     if(pageId==="community")loadCommunityFeed();
 }
@@ -1015,55 +975,6 @@ function initializePremiumBankSelector(selectId="bankName"){
     updateTrigger();
 }
 
-
-function initializeComplaintCategorySelector(){
-    const select=document.getElementById("complaintCategory");
-    const wrap=document.getElementById("categorySelectWrap");
-    const trigger=document.getElementById("categoryTrigger");
-    const dropdown=document.getElementById("categoryDropdown");
-    const title=document.getElementById("categoryTriggerTitle");
-    const icon=document.getElementById("categoryTriggerIcon");
-    const caption=document.getElementById("categoryTriggerCaption");
-    const timing=document.getElementById("withdrawalTimingNote");
-    if(!select||!wrap||!trigger||!dropdown||wrap.dataset.ready)return;
-    wrap.dataset.ready="true";
-    const icons=["▦","👤","💳","🏦","✓","👥","🔗","🤝","✦"];
-    const descriptions=["Select the topic that best matches your concern","Questions about your account details or registration","Deposits, payments or payment confirmation","Withdrawal requests, timing or payment arrival","Tasks, submissions or task review","Membership status or membership questions","Referral links, invitations or rewards","Conduct or behavior concerns","Anything not listed above"];
-    const options=Array.from(select.options).filter(option=>option.value);
-    function sync(){
-        const selected=select.selectedIndex>0?select.options[select.selectedIndex]:null;
-        const index=selected?options.indexOf(selected):-1;
-        title.textContent=selected?selected.textContent:"Choose a category";
-        icon.textContent=index>=0?icons[index]||"✦":"▦";
-        caption.textContent=selected?(descriptions[index+1]||"Selected category"):"Select the topic that best matches your concern";
-        timing.classList.toggle("show",!!selected&&selected.textContent.trim()==="Withdrawal");
-        dropdown.querySelectorAll(".category-option").forEach((item,i)=>{
-            const active=!!selected&&options[i]===selected;
-            item.classList.toggle("selected",active);
-            item.setAttribute("aria-selected",String(active));
-            const check=item.querySelector(".category-option-check");
-            if(check)check.textContent=active?"✓":"";
-        });
-    }
-    options.forEach((option,index)=>{
-        const item=document.createElement("button");
-        item.type="button";item.className="category-option";item.setAttribute("role","option");item.setAttribute("aria-selected","false");
-        const symbol=document.createElement("span");symbol.className="category-option-icon";symbol.textContent=icons[index+1]||"✦";
-        const copy=document.createElement("span");copy.className="category-option-copy";
-        const name=document.createElement("strong");name.textContent=option.textContent;
-        const detail=document.createElement("small");detail.textContent=descriptions[index+1]||"Choose this category";
-        copy.append(name,detail);
-        const check=document.createElement("span");check.className="category-option-check";
-        item.append(symbol,copy,check);
-        item.addEventListener("click",()=>{select.value=option.value;select.dispatchEvent(new Event("change",{bubbles:true}));wrap.classList.remove("open");trigger.setAttribute("aria-expanded","false");trigger.focus();});
-        dropdown.appendChild(item);
-    });
-    trigger.addEventListener("click",()=>{const open=wrap.classList.toggle("open");trigger.setAttribute("aria-expanded",String(open));});
-    select.addEventListener("change",sync);
-    document.addEventListener("click",event=>{if(!wrap.contains(event.target)){wrap.classList.remove("open");trigger.setAttribute("aria-expanded","false");}});
-    document.addEventListener("keydown",event=>{if(event.key==="Escape"){wrap.classList.remove("open");trigger.setAttribute("aria-expanded","false");}});
-    sync();
-}
 function escapeHTML(value){
     return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
@@ -1420,22 +1331,6 @@ function initializePremiumPaymentSelector(){
     select.addEventListener("change",renderTrigger);
 }
 
-
-function closeProgramAnnouncement(){
-    const modal=document.getElementById("programAnnouncement");
-    if(!modal)return;
-    modal.classList.remove("show");
-    modal.setAttribute("aria-hidden","true");
-    document.body.style.overflow="";
-}
-function showProgramAnnouncement(){
-    const modal=document.getElementById("programAnnouncement");
-    if(!modal)return;
-    modal.setAttribute("aria-hidden","false");
-    modal.classList.add("show");
-    document.body.style.overflow="hidden";
-}
-
 async function loadDashboard(){
     try{
         const {data:authData,error:authError}=await supabaseClient.auth.getUser();
@@ -1474,7 +1369,6 @@ async function loadDashboard(){
         // Reveal the dashboard immediately; load secondary panels in parallel.
         document.getElementById("loading").style.display="none";
         document.getElementById("dashboardContent").style.display="block";
-        showProgramAnnouncement();
         Promise.allSettled([loadCEOTelegramSetting(),loadBankAccount(),loadInvitationCenter(),loadTasks(),loadPaymentHistory(),loadProfilePhoto(),loadWelcomeBonus()]).then(results=>{
             results.forEach((result,index)=>{if(result.status==="rejected")console.warn("Background dashboard section failed",index,result.reason)});
         });
@@ -1750,8 +1644,99 @@ function isManagementUser(){return ["owner","supervisor","admin"].includes(Strin
 async function loadManagementConsole(){
     if(!currentUser||!isManagementUser()){setFeedback("managementFeedback","This area is restricted to authorized owners and supervisors.");return}
     setFeedback("managementFeedback","Refreshing management records...");
-    await Promise.allSettled([loadAdminPaymentRequests(),loadAdminBankRequests(),loadAdminComplaints(),loadAdminProfilePhotos()]);setFeedback("managementFeedback","Management records refreshed.");
+    await Promise.allSettled([loadAdminPaymentRequests(),loadAdminBankRequests(),loadAdminComplaints(),loadAdminProfilePhotos(),loadAdminAnnouncementHistory()]);setFeedback("managementFeedback","Management records refreshed.");
 }
+
+const ANNOUNCEMENT_BUCKET="member-announcements";
+const MAX_ANNOUNCEMENT_ATTACHMENT_SIZE=10*1024*1024;
+
+function announcementDate(value){
+    try{return new Date(value).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"})}
+    catch(_){return ""}
+}
+function renderAnnouncementCard(item,ownerView=false){
+    const title=escapeHTML(item.title||"Announcement");
+    const body=escapeHTML(item.body||"");
+    const date=escapeHTML(announcementDate(item.created_at));
+    let attachment="";
+    if(item.attachment_url){
+        const url=String(item.attachment_url);
+        const name=escapeHTML(item.attachment_name||"Open attachment");
+        const isImage=/\.(png|jpe?g|gif|webp|avif)(\?|$)/i.test(url)||/^image\//i.test(item.attachment_type||"");
+        attachment=isImage
+          ? '<a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer"><img class="announcement-feed-attachment" src="'+escapeHTML(url)+'" alt="'+name+'"></a>'
+          : '<a class="announcement-feed-file" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">📎 '+name+' · OPEN FILE</a>';
+    }
+    return '<article class="announcement-feed-card"><div class="announcement-feed-meta">📢 BLUE HORIZON AI MANAGEMENT · '+date+'</div><h3>'+title+'</h3><p>'+body+'</p>'+attachment+(ownerView?'<div class="announcement-feed-meta">Sent to all members</div>':'')+'</article>';
+}
+async function loadMemberAnnouncements(){
+    const box=document.getElementById("memberAnnouncementFeed");
+    if(!box)return;
+    box.innerHTML='<div class="announcement-feed-empty">Loading announcements...</div>';
+    try{
+        const {data,error}=await supabaseClient.from("member_announcements")
+          .select("id,title,body,attachment_url,attachment_name,attachment_type,created_at")
+          .order("created_at",{ascending:false}).limit(100);
+        if(error)throw error;
+        box.innerHTML=data&&data.length?data.map(item=>renderAnnouncementCard(item,false)).join("")
+          :'<div class="announcement-feed-empty">There are no announcements yet. New updates from management will appear here.</div>';
+        setFeedback("memberAnnouncementFeedback","");
+    }catch(error){
+        box.innerHTML='<div class="announcement-feed-empty">Unable to load announcements. Please try again later.</div>';
+        setFeedback("memberAnnouncementFeedback",error.message||"Could not load announcements.");
+    }
+}
+async function sendMemberAnnouncement(){
+    const feedback=document.getElementById("announcementComposeFeedback");
+    const button=document.getElementById("sendAnnouncementButton");
+    if(!currentUser||!isManagementUser()){setFeedback("announcementComposeFeedback","Only authorized management accounts can send announcements.");return}
+    const title=document.getElementById("announcementTitleInput").value.trim();
+    const body=document.getElementById("announcementBodyInput").value.trim();
+    const file=document.getElementById("announcementAttachmentInput").files[0];
+    if(!title||!body){setFeedback("announcementComposeFeedback","Please enter both an announcement title and message.");return}
+    if(file&&file.size>MAX_ANNOUNCEMENT_ATTACHMENT_SIZE){setFeedback("announcementComposeFeedback","The attachment must be 10 MB or smaller.");return}
+    button.disabled=true;button.textContent="SENDING ANNOUNCEMENT...";
+    try{
+        let attachmentUrl=null,attachmentName=null,attachmentType=null;
+        if(file){
+            const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+            const path=currentUser.id+"/"+Date.now()+"_"+safeName;
+            const {error:uploadError}=await supabaseClient.storage.from(ANNOUNCEMENT_BUCKET).upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});
+            if(uploadError)throw uploadError;
+            const {data:urlData}=supabaseClient.storage.from(ANNOUNCEMENT_BUCKET).getPublicUrl(path);
+            attachmentUrl=urlData.publicUrl;attachmentName=file.name;attachmentType=file.type||"application/octet-stream";
+        }
+        const {error}=await supabaseClient.from("member_announcements").insert({
+            title,body,attachment_url:attachmentUrl,attachment_name:attachmentName,
+            attachment_type:attachmentType,created_by:currentUser.id
+        });
+        if(error)throw error;
+        document.getElementById("announcementTitleInput").value="";
+        document.getElementById("announcementBodyInput").value="";
+        document.getElementById("announcementAttachmentInput").value="";
+        setFeedback("announcementComposeFeedback","Announcement sent successfully to all members.");
+        await loadAdminAnnouncementHistory();
+    }catch(error){
+        setFeedback("announcementComposeFeedback","Announcement could not be sent: "+(error.message||"Please check the database and attachment settings."));
+    }finally{
+        button.disabled=false;button.textContent="SEND TO ALL MEMBERS →";
+    }
+}
+async function loadAdminAnnouncementHistory(){
+    const box=document.getElementById("adminAnnouncementHistory");
+    if(!box)return;
+    if(!currentUser||!isManagementUser()){box.textContent="Management access required.";return}
+    box.innerHTML='<div class="announcement-feed-empty">Loading sent announcements...</div>';
+    try{
+        const {data,error}=await supabaseClient.from("member_announcements")
+          .select("id,title,body,attachment_url,attachment_name,attachment_type,created_at")
+          .order("created_at",{ascending:false}).limit(50);
+        if(error)throw error;
+        box.innerHTML=data&&data.length?data.map(item=>renderAnnouncementCard(item,true)).join("")
+          :'<div class="announcement-feed-empty">No announcements have been sent yet.</div>';
+    }catch(error){box.textContent="Unable to load sent announcements: "+(error.message||"Check database permissions.")}
+}
+
 async function loadAdminPaymentRequests(){
     const box=document.getElementById("adminPaymentRequests");if(!box)return;box.textContent="Loading...";
     try{const {data,error}=await supabaseClient.from("payment_requests").select("id,user_id,request_type,amount,withdrawal_fee,net_amount,status,created_at,payment_method").order("created_at",{ascending:false}).limit(100);if(error)throw error;
@@ -1873,10 +1858,6 @@ async function confirmLogout(){
         button.textContent="YES, LOG OUT";
     }
 }
-
-document.getElementById("programAnnouncement").addEventListener("click",function(event){
-    if(event.target===this)closeProgramAnnouncement();
-});
 document.getElementById("logoutModal").addEventListener("click",function(event){
     if(event.target===this)closeLogoutModal();
 });
