@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Discover Blue Horizon AI, explore membership information, and connect with our member support platform.">
+<title>Blue Horizon AI | Connecting Markets. Delivering Trust.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#071426;--navy-2:#0b1e35;--navy-3:#123252;
+  --gold:#d9b66b;--gold-light:#f1dba8;--gold-dark:#a77d35;
+  --ink:#17263b;--muted:#6f7e91;--paper:#fff;--soft:#f5f7fa;
+  --line:#e7ebf0;--shadow:0 24px 70px rgba(6,20,39,.12);
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body.menu-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:#e9d3a4;color:var(--navy)}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:999;background:#fff;color:#071426;padding:12px 16px;border-radius:4px}
+.skip-link:focus{top:12px}
+.topbar{min-height:34px;padding:9px 18px;background:#040c17;color:#c9d2de;text-align:center;font-size:9px;font-weight:700;letter-spacing:2.1px;text-transform:uppercase}
+.topbar span{color:var(--gold)}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(7,20,38,.96);border-bottom:1px solid rgba(217,182,107,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav{max-width:1240px;min-height:78px;margin:auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:inline-flex;align-items:center;gap:12px;color:#fff;white-space:nowrap}
+.brand-mark{position:relative;width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(217,182,107,.7);color:var(--gold-light);font-family:var(--serif);font-size:18px}
+.brand-mark:after{content:"";position:absolute;inset:4px;border:1px solid rgba(217,182,107,.24)}
+.brand-name{font-size:15px;font-weight:800;letter-spacing:1.3px}
+.brand-name span{color:var(--gold)}
+.navlinks{display:flex;align-items:center;gap:clamp(14px,2.2vw,28px)}
+.navlinks a{position:relative;color:#d3dce7;font-size:11px;font-weight:600;transition:color .2s}
+.navlinks a:not(.nav-join):after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:var(--gold);transition:right .25s}
+.navlinks a:hover{color:var(--gold-light)}
+.navlinks a:hover:after{right:0}
+.navlinks .nav-join{padding:12px 17px;border:1px solid var(--gold);color:var(--navy);background:linear-gradient(135deg,var(--gold-light),#c69b4e);font-size:10px;font-weight:800;letter-spacing:1px}
+.nav-toggle{display:none;width:42px;height:42px;border:1px solid rgba(217,182,107,.45);background:transparent;color:#fff;border-radius:2px;font-size:20px;cursor:pointer}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:680px;display:flex;align-items:center;background:radial-gradient(ellipse at 78% 24%,rgba(60,117,163,.24),transparent 36%),radial-gradient(ellipse at 12% 90%,rgba(217,182,107,.10),transparent 38%),linear-gradient(118deg,#061222 0%,#0c2340 57%,#08182b 100%)}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(217,182,107,.17);border-radius:50%;pointer-events:none}
+.hero:before{width:620px;height:620px;right:-205px;top:20px;box-shadow:0 0 0 55px rgba(217,182,107,.025),0 0 0 110px rgba(217,182,107,.018)}
+.hero:after{width:420px;height:420px;right:-105px;top:120px;border-color:rgba(217,182,107,.10)}
+.hero-inner{width:100%;max-width:1240px;margin:auto;padding:112px 34px 100px}
+.hero-copy{max-width:780px}
+.eyebrow,.section-label{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:3.2px;text-transform:uppercase}
+.eyebrow:before,.section-label:before{content:"";width:28px;height:1px;background:currentColor}
+.hero h1{max-width:800px;margin:26px 0 24px;color:#fff;font-family:var(--serif);font-size:clamp(47px,7.2vw,88px);font-weight:600;line-height:1.06;letter-spacing:-1.8px}
+.hero h1 span{color:var(--gold-light);font-style:italic}
+.hero-description{max-width:590px;color:#c1cddd;font-size:15px;line-height:1.95}
+.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border:1px solid transparent;border-radius:2px;font-size:10px;font-weight:800;letter-spacing:1px;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.btn-gold{color:#101b2b;background:linear-gradient(135deg,#f1dba8,#c69b4e)}
+.btn-outline{color:#fff;border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.025)}
+.btn-outline:hover{border-color:var(--gold);background:rgba(217,182,107,.08)}
+.hero-note{margin-top:66px;color:#91a3b8;font-size:9px;font-weight:700;letter-spacing:2.3px}
+.hero-note span{padding:0 8px;color:var(--gold)}
+.hero-scroll{position:absolute;right:35px;bottom:34px;display:flex;align-items:center;gap:12px;color:#aab8ca;font-size:8px;letter-spacing:2px;text-transform:uppercase;writing-mode:vertical-rl}
+.hero-scroll:after{content:"";height:44px;width:1px;background:var(--gold)}
+section{padding:104px 26px}
+.container{max-width:1160px;margin:auto}
+.section-label{color:var(--gold-dark);margin-bottom:18px}
+.section-heading{max-width:720px;color:var(--navy);font-family:var(--serif);font-size:clamp(32px,4.2vw,49px);font-weight:600;line-height:1.18;letter-spacing:-.5px}
+.section-text{max-width:650px;margin-top:18px;color:var(--muted);font-size:14px;line-height:1.95}
+.center{text-align:center}
+.center .section-label{justify-content:center}
+.center .section-heading,.center .section-text{margin-left:auto;margin-right:auto}
+.about-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:80px;align-items:center}
+.about-copy{padding:12px 0}
+.about-panel{position:relative;overflow:hidden;padding:52px 48px;color:#fff;background:linear-gradient(145deg,#091a30,#143657);border-left:2px solid var(--gold);box-shadow:var(--shadow)}
+.about-panel:after{content:"BH";position:absolute;right:10px;bottom:-45px;color:rgba(255,255,255,.035);font-family:var(--serif);font-size:180px;line-height:1}
+.about-panel h3{position:relative;z-index:1;margin-bottom:18px;color:var(--gold-light);font-family:var(--serif);font-size:30px;font-weight:600}
+.about-panel p{position:relative;z-index:1;color:#c4d0df;font-size:13px;line-height:2}
+.panel-rule{width:44px;height:2px;margin:25px 0 0;background:var(--gold)}
+.features{background:linear-gradient(180deg,#f7f8fa,#f1f4f8)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.feature{position:relative;min-height:245px;padding:32px 28px;background:#fff;border:1px solid #e7ebf0;transition:transform .25s,box-shadow .25s,border-color .25s}
+.feature:hover{transform:translateY(-6px);border-color:#d6bd8a;box-shadow:0 18px 45px rgba(12,32,55,.09)}
+.feature-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.feature-number{color:#b28b49;font-family:var(--serif);font-size:27px}
+.feature-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #e9dfca;color:#9d7839;font-size:16px}
+.feature h3{margin-bottom:12px;color:#112a47;font-family:var(--serif);font-size:20px;font-weight:600}
+.feature p{color:#758397;font-size:12px;line-height:1.9}
+.membership{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(217,182,107,.11),transparent 30%),linear-gradient(120deg,#071426,#102d4c)}
+.membership .section-heading{color:#fff}
+.membership .section-text{color:#bac8d8}
+.membership-box{position:relative;max-width:850px;margin:42px auto 0;padding:40px 28px;border:1px solid rgba(217,182,107,.38);background:rgba(255,255,255,.035);text-align:center}
+.membership-box:before,.membership-box:after{content:"";position:absolute;width:10px;height:10px;border:1px solid var(--gold);background:#0d2743}
+.membership-box:before{left:-5px;top:-5px}.membership-box:after{right:-5px;bottom:-5px}
+.membership-box h3{margin-bottom:13px;color:var(--gold-light);font-family:var(--serif);font-size:27px;font-weight:600}
+.membership-box p{max-width:570px;margin:0 auto;color:#c4d0de;font-size:13px;line-height:1.9}
+.membership-box .btn{margin-top:24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:52px}
+.step{padding:26px 22px 10px;border-top:1px solid #c8a86a}
+.step strong{display:block;margin-bottom:20px;color:#a77d35;font-size:9px;letter-spacing:2px}
+.step h3{margin-bottom:12px;color:#112a47;font-family:var(--serif);font-size:21px;font-weight:600}
+.step p{color:#758397;font-size:12px;line-height:1.9}
+.cta{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 15%,rgba(217,182,107,.13),transparent 28%),#091b31;text-align:center}
+.cta .section-label{justify-content:center}
+.cta h2{max-width:750px;margin:0 auto;color:#fff;font-family:var(--serif);font-size:clamp(34px,5vw,54px);font-weight:600;line-height:1.15}
+.cta p{max-width:620px;margin:19px auto 28px;color:#c0ccda;font-size:13px;line-height:1.9}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:42px}
+.contact-card{padding:34px;background:#f6f8fa;border:1px solid #e6ebf1;transition:border-color .2s,transform .2s}
+.contact-card:hover{transform:translateY(-4px);border-color:#d3b879}
+.contact-card h3{margin-bottom:12px;color:#102844;font-family:var(--serif);font-size:22px;font-weight:600}
+.contact-card p{max-width:430px;margin-bottom:20px;color:#718096;font-size:12px;line-height:1.9}
+.contact-card .btn{min-height:43px;padding:12px 17px}
+footer{padding:58px 26px 24px;background:#040d19;color:#aab8ca}
+.footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
+.footer-brand{margin-bottom:14px;color:#fff;font-size:16px;font-weight:800;letter-spacing:1.2px}
+.footer-brand span{color:var(--gold)}
+.footer-copy{max-width:340px;color:#91a0b2;font-size:11px;line-height:1.9}
+.footer-links{display:flex;gap:17px 23px;flex-wrap:wrap;max-width:520px}
+.footer-links a{color:#c3cfdd;font-size:10px;transition:color .2s}
+.footer-links a:hover{color:var(--gold-light)}
+.footer-bottom{max-width:1160px;margin:38px auto 0;padding-top:19px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#75869b;font-size:9px}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:50;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(217,182,107,.55);background:#0b2039;color:var(--gold-light);font-size:18px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
+.back-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+:focus-visible{outline:2px solid #d9b66b;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+@media(max-width:900px){
+ .nav{min-height:72px;padding:12px 22px}.nav-toggle{display:block}
+ .navlinks{position:fixed;top:72px;left:0;right:0;display:none;align-items:stretch;gap:0;padding:12px 22px 22px;background:#071426;border-bottom:1px solid rgba(217,182,107,.25);box-shadow:0 20px 30px #06122255}
+ .navlinks.open{display:flex;flex-direction:column}
+ .navlinks a{padding:13px 5px;border-bottom:1px solid rgba(255,255,255,.07)}
+ .navlinks a:after{display:none}.navlinks .nav-join{margin-top:12px;text-align:center}
+ .about-grid{gap:42px}.hero{min-height:630px}
+}
+@media(max-width:680px){
+ .topbar{font-size:8px;letter-spacing:1.2px}
+ .hero{min-height:600px}.hero-inner{padding:82px 23px 85px}.hero h1{font-size:clamp(45px,12vw,66px);letter-spacing:-1px}
+ .hero-description{font-size:13px}.hero-note{margin-top:48px;font-size:8px;letter-spacing:1.5px}
+ section{padding:76px 20px}.about-grid{grid-template-columns:1fr;gap:30px}
+ .about-panel{padding:34px 28px}.feature-grid,.steps,.contact-grid{grid-template-columns:1fr}
+ .feature{min-height:0;padding:27px 24px}.feature-top{margin-bottom:20px}
+ .membership-box{padding:32px 20px}.footer-inner{flex-direction:column}.footer-links{gap:16px 20px}
+ .hero-scroll{right:17px;bottom:22px}
+}
+@media(max-width:380px){.brand-name{font-size:12px}.brand-mark{width:35px;height:35px}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar">BLUE HORIZON AI COMPANY <span>•</span> CONNECTING MARKETS. DELIVERING TRUST.</div>
+
+<header class="site-header">
+  <div class="nav">
+    <a href="#home" class="brand" aria-label="Blue Horizon AI home">
+      <span class="brand-mark" aria-hidden="true">BH</span>
+      <span class="brand-name">BLUE HORIZON <span>AI</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="navlinks" id="navLinks" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Our Platform</a>
+      <a href="#membership">Membership</a>
+      <a href="#contact">Support</a>
+      <a href="./register.html" class="nav-join">JOIN US&nbsp; ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">A New Horizon of Digital Connection</div>
+      <h1>Connecting Markets.<br><span>Delivering Trust.</span></h1>
+      <p class="hero-description">Welcome to Blue Horizon AI Company. Discover our platform, explore membership information, connect with our community, and access dedicated customer support.</p>
+      <div class="actions">
+        <a href="./register.html" class="btn btn-gold">EXPLORE MEMBERSHIP <span aria-hidden="true">→</span></a>
+        <a href="#about" class="btn btn-outline">DISCOVER OUR COMPANY</a>
+      </div>
+      <div class="hero-note">INNOVATION <span>•</span> CONNECTION <span>•</span> TRUST</div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">SCROLL TO EXPLORE</div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-copy reveal">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-heading">A Vision Built Around Connection and Opportunity.</h2>
+      <p class="section-text">Blue Horizon AI Company is committed to creating an organized digital experience for its members. We focus on accessible information, clear communication, and responsive support.</p>
+    </div>
+    <div class="about-panel reveal">
+      <h3>Our Commitment</h3>
+      <p>We believe that trust begins with transparency, communication, and clear processes. Our goal is to make every interaction with our platform straightforward and professional.</p>
+      <div class="panel-rule"></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="services">
+  <div class="container">
+    <div class="center reveal">
+      <div class="section-label">Our Platform</div>
+      <h2 class="section-heading">Designed for a Connected Experience</h2>
+      <p class="section-text">Access essential platform information and member resources in one place.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature reveal"><div class="feature-top"><span class="feature-number">01</span><span class="feature-icon" aria-hidden="true">◇</span></div><h3>Member Registration</h3><p>Access the registration portal and follow the provided membership process.</p></article>
+      <article class="feature reveal"><div class="feature-top"><span class="feature-number">02</span><span class="feature-icon" aria-hidden="true">✧</span></div><h3>Member Information</h3><p>Find membership guidance, important announcements, and platform updates.</p></article>
+      <article class="feature reveal"><div class="feature-top"><span class="feature-number">03</span><span class="feature-icon" aria-hidden="true">◎</span></div><h3>Customer Support</h3><p>Get assistance with platform questions and member-related procedures.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="membership" id="membership">
+  <div class="container center reveal">
+    <div class="section-label">Membership</div>
+    <h2 class="section-heading">Explore Your Membership Options</h2>
+    <p class="section-text">Learn about the available membership levels, requirements, and procedures through our member platform.</p>
+    <div class="membership-box">
+      <h3>Your Next Step Begins Here</h3>
+      <p>Visit our registration portal to explore membership information and follow the official registration process.</p>
+      <a href="./register.html" class="btn btn-gold">VIEW MEMBERSHIP <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="center reveal"><div class="section-label">Getting Started</div><h2 class="section-heading">Your Journey Starts Here</h2></div>
+    <div class="steps">
+      <article class="step reveal"><strong>STEP 01</strong><h3>Explore</h3><p>Discover our company and understand the information available on the platform.</p></article>
+      <article class="step reveal"><strong>STEP 02</strong><h3>Register</h3><p>Visit the registration portal and provide the requested information.</p></article>
+      <article class="step reveal"><strong>STEP 03</strong><h3>Get Support</h3><p>Contact customer service if you need assistance or clarification.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container reveal">
+    <div class="section-label">Join Our Community</div>
+    <h2>Discover a New Horizon.</h2>
+    <p>Take the next step. Explore the Blue Horizon AI platform and learn more about becoming a member.</p>
+    <a href="./register.html" class="btn btn-gold">JOIN BLUE HORIZON AI <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="center reveal">
+      <div class="section-label">We're Here to Help</div>
+      <h2 class="section-heading">Customer Service</h2>
+      <p class="section-text">Need help? Access our existing member platform for assistance.</p>
+    </div>
+    <div class="contact-grid">
+      <article class="contact-card reveal"><h3>Member Assistance</h3><p>For registration, membership, and account-related questions.</p><a href="./register.html" class="btn btn-gold">GET ASSISTANCE <span aria-hidden="true">→</span></a></article>
+      <article class="contact-card reveal"><h3>Platform Access</h3><p>Already a member? Visit the registration portal.</p><a href="./register.html" class="btn btn-gold">MEMBER PORTAL <span aria-hidden="true">→</span></a></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="footer-brand">BLUE HORIZON <span>AI</span></div><p class="footer-copy">Connecting Markets. Delivering Trust.<br>A connected digital experience.</p></div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Platform</a><a href="#membership">Membership</a><a href="#contact">Customer Service</a><a href="./register.html">Join Us</a>
+    </nav>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Blue Horizon AI Company. All rights reserved.</span><span>INNOVATION&nbsp; • &nbsp;CONNECTION&nbsp; • &nbsp;TRUST</span></div>
+</footer>
+
+<a class="back-top" id="backTop" href="#home" aria-label="Back to top">↑</a>
+
+<script>
+(() => {
+  const toggle = document.getElementById("navToggle");
+  const nav = document.getElementById("navLinks");
+  const backTop = document.getElementById("backTop");
+
+  function closeMenu() {
+    nav.classList.remove("open");
+    document.body.classList.remove("menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation menu");
+    toggle.textContent = "☰";
+  }
+
+  toggle.addEventListener("click", () => {
+    const opening = !nav.classList.contains("open");
+    nav.classList.toggle("open", opening);
+    document.body.classList.toggle("menu-open", opening);
+    toggle.setAttribute("aria-expanded", String(opening));
+    toggle.setAttribute("aria-label", opening ? "Close navigation menu" : "Open navigation menu");
+    toggle.textContent = opening ? "×" : "☰";
+  });
+
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900) closeMenu();
+  });
+
+  const revealItems = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    revealItems.forEach(item => observer.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add("in-view"));
+  }
+
+  window.addEventListener("scroll", () => {
+    backTop.classList.toggle("visible", window.scrollY > 500);
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
