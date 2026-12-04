@@ -266,16 +266,26 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 .payment-support{display:block;text-align:center;margin-top:13px;padding:14px;border-radius:10px;background:#e9f5ff;color:#1769e0;font-size:12px;font-weight:bold;text-decoration:none}
 .payment-support:hover{background:#d9edff}
 .payment-disclaimer{font-size:11px;color:#7b8798;line-height:1.7;margin-top:16px;padding:13px;background:#f5f7fa;border-radius:9px}
-.payment-history-table-wrap{width:100%;overflow-x:auto;margin-top:15px}
-.payment-history-table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}
-.payment-history-table th{background:#f3f6fb;color:#52627a;text-align:left;padding:13px 11px;font-size:10px;letter-spacing:.5px}
-.payment-history-table td{padding:13px 11px;border-bottom:1px solid #edf0f5;color:#35445a}
-.payment-history-table tr:last-child td{border-bottom:none}
-.payment-status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:bold}
+.payment-history-section{margin-top:22px;padding:16px;border:1px solid #e7edf6;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#f8fbff 100%);box-shadow:0 8px 24px rgba(16,36,71,.055)}
+.payment-history-section:first-child{margin-top:14px}
+.payment-history-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.payment-history-section-title{margin:0;color:#102447;font-size:13px;font-weight:800;letter-spacing:.65px}
+.payment-history-count{padding:5px 9px;border-radius:20px;background:#edf4ff;color:#1769e0;font-size:10px;font-weight:800}
+.payment-transaction{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 14px;padding:14px;margin-top:10px;border:1px solid #e8eef7;border-radius:12px;background:#fff}
+.payment-transaction:first-of-type{margin-top:0}
+.payment-transaction-main{min-width:0}
+.payment-transaction-amount{font-size:17px;font-weight:800;color:#102447;line-height:1.3}
+.payment-transaction-date{margin-top:5px;color:#8793a5;font-size:10px;line-height:1.5}
+.payment-transaction-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px 15px;padding-top:9px;border-top:1px solid #eef2f7;color:#66758a;font-size:10px}
+.payment-transaction-meta strong{color:#34445c;font-weight:700}
+.payment-status{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap;letter-spacing:.25px}
+.payment-status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .payment-status.pending{background:#fff4d6;color:#986500}
 .payment-status.approved{background:#dcfce7;color:#166534}
 .payment-status.rejected{background:#fee2e2;color:#991b1b}
-.payment-history-empty{text-align:center;padding:25px 12px;color:#8793a5;font-size:12px;background:#f8faff;border-radius:10px}
+.payment-review-note{grid-column:1/-1;padding:9px 11px;border-radius:9px;background:#f5f8fc;color:#66758a;font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.payment-history-empty{text-align:center;padding:22px 12px;color:#8793a5;font-size:12px;background:#f8faff;border:1px dashed #dce5f1;border-radius:11px}
+@media(max-width:480px){.payment-history-section{padding:12px}.payment-transaction{padding:12px}.payment-transaction-amount{font-size:15px}}
 .payment-refresh{border:1px solid #dce7f7;background:#f4f8ff;color:#1769e0;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:bold;cursor:pointer}
 .payment-refresh:disabled{opacity:.6;cursor:not-allowed}
 .logout-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(4,15,34,.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:18px}
@@ -438,6 +448,18 @@ body{background:var(--light);color:var(--text);min-height:100vh}
 #complaints .complaint-option-check{color:#2467cf;font-size:17px;font-weight:900}
 #complaints .management-panel{padding:18px}
 @media(max-width:560px){#complaints .premium-form{padding:16px}#complaints .complaint-hero{padding:21px}#complaints .complaint-category-menu{max-height:52vh}}
+
+
+/* Member-facing administrator replies in complaint history */
+.member-complaint-card{padding:17px;margin:12px 0;border:1px solid #dfe8f5;background:#fff}
+.member-complaint-message{margin-top:12px;padding:13px;border-radius:10px;background:#f6f8fc;border:1px solid #e8edf5}
+.member-complaint-message strong{display:block;color:#52627a;font-size:11px;margin-bottom:7px}
+.member-complaint-message p{white-space:pre-wrap;overflow-wrap:anywhere;color:#43536b}
+.member-admin-reply{margin-top:13px;padding:15px;border-radius:11px;background:linear-gradient(135deg,#eef6ff,#f4f0ff);border:1px solid #cfdcf4}
+.member-admin-reply-heading{font-size:10px;font-weight:900;letter-spacing:1px;color:#174b91;margin-bottom:8px}
+.member-admin-reply p{white-space:pre-wrap;overflow-wrap:anywhere;color:#263f67;font-size:13px;line-height:1.7}
+.member-admin-reply small{display:block;margin-top:9px;color:#71819a;font-size:10px}
+.member-admin-no-reply{margin-top:13px;padding:13px;border-radius:10px;background:#fff8e8;border:1px solid #efdfb9;color:#80652b;font-size:12px;line-height:1.6}
 
 </style>
 </head>
@@ -830,6 +852,7 @@ const DEFAULT_CEO_TELEGRAM_URL="https://t.me/AlexanderBHCEO";
 
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null;
+let memberAnnouncementReadIds=new Set();
 let currentReferralCode="";
 let currentReferralLink="";
 let taskListCache=[];
@@ -1395,23 +1418,24 @@ async function loadPaymentHistory(){
     const history=document.getElementById("paymentHistory"),refresh=document.getElementById("paymentHistoryRefresh");
     if(!history)return;if(!currentUser){history.textContent="Please sign in again to view your payment history.";return}
     if(refresh){refresh.disabled=true;refresh.textContent="LOADING..."}
-    history.innerHTML='<div class="payment-history-empty">Loading transaction history...</div>';
+    history.innerHTML='<div class="payment-history-empty">Loading your transactions...</div>';
     try{
         const {data,error}=await supabaseClient.from("payment_requests").select("id,request_type,amount,withdrawal_fee,net_amount,status,created_at,payment_method,reviewer_note").eq("user_id",currentUser.id).order("created_at",{ascending:false});
         if(error)throw error;const items=data||[];
-        const makeTable=(type)=>{
+        const makeSection=(type,icon)=>{
             const selected=items.filter(x=>String(x.request_type||"").toLowerCase()===type.toLowerCase());
-            if(!selected.length)return '<div class="payment-history-empty">No '+type.toLowerCase()+' requests yet.</div>';
-            const rows=selected.map(item=>{
-                const raw=String(item.status||"PENDING").toUpperCase();const status=["PENDING","APPROVED","DECLINED","REJECTED"].includes(raw)?(raw==="PENDING"?"PROCESSING":(raw==="REJECTED"?"DECLINED":raw)): "PROCESSING";
-                const cls=status.toLowerCase();const method=type==="Deposit"?escapeHTML(item.payment_method||"—"):"Registered bank account";
-                const fee=type==="Withdrawal"?formatETB(item.withdrawal_fee||0):formatETB(0);
+            const cards=selected.length?selected.map(item=>{
+                const raw=String(item.status||"PENDING").toUpperCase();
+                const status=raw==="PENDING"?"PROCESSING":(raw==="REJECTED"?"DECLINED":(raw==="APPROVED"?"APPROVED":(raw==="DECLINED"?"DECLINED":"PROCESSING")));
+                const fee=type==="Withdrawal"?formatETB(item.withdrawal_fee||0):"—";
                 const net=type==="Withdrawal"?formatETB(item.net_amount??item.amount):formatETB(item.amount);
-                return '<tr><td>'+escapeHTML(formatPaymentDate(item.created_at))+'</td><td>'+escapeHTML(formatETB(item.amount))+'</td><td>'+escapeHTML(fee)+'</td><td>'+escapeHTML(net)+'</td><td>'+method+'</td><td><span class="payment-status '+paymentStatusClass(status)+'">'+escapeHTML(status)+'</span></td><td>'+escapeHTML(item.reviewer_note||"—")+'</td></tr>';
-            }).join("");
-            return '<div class="payment-history-table-wrap"><table class="payment-history-table"><thead><tr><th>DATE</th><th>AMOUNT</th><th>FEE</th><th>NET</th><th>DESTINATION</th><th>STATUS</th><th>MANAGEMENT NOTE</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+                const method=type==="Deposit"?(item.payment_method||"Payment method not specified"):"Registered bank account";
+                const note=item.reviewer_note?'<div class="payment-review-note"><strong>Management update:</strong> '+escapeHTML(item.reviewer_note)+'</div>':'';
+                return '<article class="payment-transaction"><div class="payment-transaction-main"><div class="payment-transaction-amount">'+escapeHTML(formatETB(item.amount))+'</div><div class="payment-transaction-date">'+escapeHTML(formatPaymentDate(item.created_at))+'</div></div><span class="payment-status '+paymentStatusClass(status)+'">'+escapeHTML(status)+'</span><div class="payment-transaction-meta"><span><strong>Net:</strong> '+escapeHTML(net)+'</span><span><strong>Fee:</strong> '+escapeHTML(fee)+'</span><span><strong>Method:</strong> '+escapeHTML(method)+'</span></div>'+note+'</article>';
+            }).join(""):'<div class="payment-history-empty">No '+type.toLowerCase()+' requests yet. Your submitted requests will appear here.</div>';
+            return '<section class="payment-history-section"><div class="payment-history-section-head"><h4 class="payment-history-section-title">'+icon+' '+type.toUpperCase()+' HISTORY</h4><span class="payment-history-count">'+selected.length+' '+(selected.length===1?'REQUEST':'REQUESTS')+'</span></div>'+cards+'</section>';
         };
-        history.innerHTML='<h4 class="history-section-title">DEPOSIT HISTORY</h4>'+makeTable("Deposit")+'<h4 class="history-section-title">WITHDRAWAL HISTORY</h4>'+makeTable("Withdrawal");
+        history.innerHTML=makeSection("Deposit","↓")+makeSection("Withdrawal","↑");
     }catch(error){console.error("Payment history error:",error);history.innerHTML='<div class="payment-history-empty">'+escapeHTML(error.message||"Unable to load transaction history.")+'</div>'}
     finally{if(refresh){refresh.disabled=false;refresh.textContent="↻ REFRESH HISTORY"}}
 }
@@ -1752,11 +1776,39 @@ document.getElementById("complaintForm").addEventListener("submit",async functio
     finally{button.disabled=false;button.textContent="SUBMIT PRIVATE COMPLAINT →"}
 });
 async function loadMyComplaints(){
-    const box=document.getElementById("myComplaintHistory");if(!box||!currentUser)return;box.textContent="Loading your complaints...";
-    try{const {data,error}=await supabaseClient.from("member_complaints").select("id,category,subject,status,created_at,management_note").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);if(error)throw error;
-        if(!data||!data.length){box.textContent="You have not submitted any complaints.";return}
-        box.innerHTML=data.map(x=>'<div class="management-card"><p><strong>'+escapeHTML(x.subject)+'</strong></p><p>'+escapeHTML(x.category)+' · '+escapeHTML(formatPaymentDate(x.created_at))+'</p><p>Status: <span class="status-pill '+escapeHTML(String(x.status||"OPEN").toLowerCase())+'">'+escapeHTML(x.status||"OPEN")+'</span></p><p>Management response: '+escapeHTML(x.management_note||"No response yet")+'</p></div>').join("");
-    }catch(error){box.textContent="Unable to load complaints: "+(error.message||"Please try again.")}
+    const box=document.getElementById("myComplaintHistory");
+    if(!box||!currentUser)return;
+    box.textContent="Loading your complaints...";
+    try{
+        const {data,error}=await supabaseClient.from("member_complaints")
+            .select("id,category,subject,message,status,created_at,management_note,reviewed_at")
+            .eq("user_id",currentUser.id)
+            .order("created_at",{ascending:false})
+            .limit(30);
+        if(error)throw error;
+        if(!data||!data.length){
+            box.textContent="You have not submitted any complaints.";
+            return;
+        }
+        box.innerHTML=data.map(x=>{
+            const status=String(x.status||"OPEN").toUpperCase();
+            const statusClass=status==="RESOLVED"?"approved":
+                (status==="CLOSED"?"declined":(status==="IN_REVIEW"?"in_review":""));
+            const reply=String(x.management_note||"").trim();
+            const replyPanel=reply
+                ? '<div class="member-admin-reply"><div class="member-admin-reply-heading">ADMINISTRATOR REPLY</div><p>'+escapeHTML(reply)+'</p>'+(x.reviewed_at?'<small>Responded: '+escapeHTML(formatPaymentDate(x.reviewed_at))+'</small>':'')+'</div>'
+                : '<div class="member-admin-no-reply">No administrator reply yet. Your complaint is recorded and awaiting a response.</div>';
+            return '<article class="management-card member-complaint-card">'+
+                '<p><strong>'+escapeHTML(x.subject||"Complaint")+'</strong></p>'+
+                '<p>'+escapeHTML(x.category||"")+' · Submitted '+escapeHTML(formatPaymentDate(x.created_at))+'</p>'+
+                '<p>Status: <span class="status-pill '+statusClass+'">'+escapeHTML(status.replaceAll("_"," "))+'</span></p>'+
+                (x.message?'<div class="member-complaint-message"><strong>Your complaint</strong><p>'+escapeHTML(x.message)+'</p></div>':'')+
+                replyPanel+
+                '</article>';
+        }).join("");
+    }catch(error){
+        box.textContent="Unable to load complaints: "+(error.message||"Please try again.");
+    }
 }
 async function loadBankChangeHistory(){
     const box=document.getElementById("bankChangeHistory");if(!box||!currentUser)return;box.textContent="Loading account-change history...";
@@ -1794,7 +1846,18 @@ function renderAnnouncementCard(item,ownerView=false){
           ? '<a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer"><img class="announcement-feed-attachment" src="'+escapeHTML(url)+'" alt="'+name+'"></a>'
           : '<a class="announcement-feed-file" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">📎 '+name+' · OPEN FILE</a>';
     }
-    return '<article class="announcement-feed-card"><div class="announcement-feed-meta">📢 BLUE HORIZON AI MANAGEMENT · '+date+'</div><h3>'+title+'</h3><p>'+body+'</p>'+attachment+(ownerView?'<div class="announcement-feed-meta">Sent to all members</div>':'')+'</article>';
+    const isRead=memberAnnouncementReadIds.has(item.id);
+    const readControl=ownerView?'':'<div class="announcement-feed-meta" style="display:flex;align-items:center;gap:10px;margin-top:12px"><strong style="color:'+(isRead?'#16834a':'#b7791f')+'">'+(isRead?'✓ READ':'● UNREAD')+'</strong>'+(isRead?'':'<button type="button" class="management-action secondary" onclick="markMemberAnnouncementRead(\''+item.id+'\')">MARK AS READ</button>')+'</div>';
+    return '<article class="announcement-feed-card"><div class="announcement-feed-meta">📢 BLUE HORIZON AI MANAGEMENT · '+date+'</div><h3>'+title+'</h3><p>'+body+'</p>'+attachment+readControl+(ownerView?'<div class="announcement-feed-meta">Sent to all members</div>':'')+'</article>';
+}
+async function markMemberAnnouncementRead(announcementId){
+    if(!currentUser||memberAnnouncementReadIds.has(announcementId))return;
+    try{
+        const {error}=await supabaseClient.from("member_announcement_reads").insert({announcement_id:announcementId,member_id:currentUser.id});
+        if(error&&error.code!=="23505")throw error;
+        memberAnnouncementReadIds.add(announcementId);
+        await loadMemberAnnouncements();
+    }catch(error){setFeedback("memberAnnouncementFeedback",error.message||"Could not update read status.");}
 }
 async function loadMemberAnnouncements(){
     const box=document.getElementById("memberAnnouncementFeed");
@@ -1805,6 +1868,9 @@ async function loadMemberAnnouncements(){
           .select("id,title,body,attachment_url,attachment_name,attachment_type,created_at")
           .order("created_at",{ascending:false}).limit(100);
         if(error)throw error;
+        const {data:readRows,error:readError}=await supabaseClient.from("member_announcement_reads").select("announcement_id").eq("member_id",currentUser.id);
+        if(readError)throw readError;
+        memberAnnouncementReadIds=new Set((readRows||[]).map(row=>row.announcement_id));
         box.innerHTML=data&&data.length?data.map(item=>renderAnnouncementCard(item,false)).join("")
           :'<div class="announcement-feed-empty">There are no announcements yet. New updates from management will appear here.</div>';
         setFeedback("memberAnnouncementFeedback","");
