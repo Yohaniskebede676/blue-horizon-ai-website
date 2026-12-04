@@ -846,7 +846,7 @@ const MAX_TASK_IMAGE_SIZE=8*1024*1024;
 const REGISTRATION_URL="https://bluehorizon-ai.github.io/blue-horizon-ai-website/register.html";
 
 const WITHDRAWAL_FEE_RATE=0.15;
-const MIN_WITHDRAWAL=400;
+const MIN_WITHDRAWAL=22;
 const MIN_DEPOSIT=500;
 const DEFAULT_CEO_TELEGRAM_URL="https://t.me/AlexanderBHCEO";
 
@@ -1376,14 +1376,17 @@ async function submitPaymentRequest(){
     const net=Number((amount-fee).toFixed(2));
     button.disabled=true;button.textContent="SUBMITTING REQUEST...";
     let receiptPath=null;
+    let paymentStage="request";
     try{
         if(type==="Deposit"){
             const filename=receipt.name.replace(/[^a-zA-Z0-9._-]/g,"_");
             receiptPath=currentUser.id+"/"+Date.now()+"_"+filename;
+            paymentStage="receipt upload";
             const {error}=await supabaseClient.storage.from("deposit-receipts").upload(receiptPath,receipt,{contentType:receipt.type,upsert:false});
             if(error)throw error;
         }
-        const request={user_id:currentUser.id,request_type:type,amount,withdrawal_fee:fee,net_amount:net,status:"PENDING"};
+        paymentStage="request insert";
+        const request={member_id:currentUser.id,user_id:currentUser.id,request_type:type,amount,withdrawal_fee:fee,net_amount:net,status:"PENDING"};
         if(type==="Deposit"){request.payment_method=method;request.receipt_path=receiptPath}
         const {error}=await supabaseClient.from("payment_requests").insert(request);
         if(error)throw error;
@@ -1397,7 +1400,7 @@ async function submitPaymentRequest(){
         if(receiptPath){try{await supabaseClient.storage.from("deposit-receipts").remove([receiptPath])}catch(cleanupError){console.warn(cleanupError)}}
         let message="Your payment request could not be saved. Please try again.";
         if(error.code==="42P01"||error.code==="PGRST205")message="The payment_requests table is not configured in Supabase.";
-        else if(error.code==="42501")message="Supabase denied this action. Check the payment and storage access policies.";
+        else if(error.code==="42501")message="Supabase denied the "+paymentStage+" step (42501): "+(error.message||"permission denied")+". Check the matching Supabase policy.";
         else if(error.message)message="Payment request was not saved: "+error.message;
         showPaymentMessage("error",message);
     }finally{button.disabled=false;button.textContent="SUBMIT PAYMENT REQUEST →"}
@@ -1420,7 +1423,7 @@ async function loadPaymentHistory(){
     if(refresh){refresh.disabled=true;refresh.textContent="LOADING..."}
     history.innerHTML='<div class="payment-history-empty">Loading your transactions...</div>';
     try{
-        const {data,error}=await supabaseClient.from("payment_requests").select("id,request_type,amount,withdrawal_fee,net_amount,status,created_at,payment_method,reviewer_note").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+        const {data,error}=await supabaseClient.from("payment_requests").select("id,request_type,amount,withdrawal_fee,net_amount,status,created_at,payment_method,reviewer_note").or("member_id.eq."+currentUser.id+",user_id.eq."+currentUser.id).order("created_at",{ascending:false});
         if(error)throw error;const items=data||[];
         const makeSection=(type,icon)=>{
             const selected=items.filter(x=>String(x.request_type||"").toLowerCase()===type.toLowerCase());
@@ -1932,9 +1935,9 @@ async function loadAdminAnnouncementHistory(){
 
 async function loadAdminPaymentRequests(){
     const box=document.getElementById("adminPaymentRequests");if(!box)return;box.textContent="Loading...";
-    try{const {data,error}=await supabaseClient.from("payment_requests").select("id,user_id,request_type,amount,withdrawal_fee,net_amount,status,created_at,payment_method").order("created_at",{ascending:false}).limit(100);if(error)throw error;
+    try{const {data,error}=await supabaseClient.from("payment_requests").select("id,member_id,request_type,amount,withdrawal_fee,net_amount,status,created_at,payment_method,receipt_path").order("created_at",{ascending:false}).limit(100);if(error)throw error;
         if(!data||!data.length){box.textContent="No payment requests.";return}
-        box.innerHTML=data.map(x=>'<article class="management-card"><p><strong>'+escapeHTML(x.request_type)+' · '+escapeHTML(formatETB(x.amount))+'</strong> · '+escapeHTML(x.status)+'</p><p>Member: '+escapeHTML(x.user_id)+' · '+escapeHTML(formatPaymentDate(x.created_at))+'</p><p>Method: '+escapeHTML(x.payment_method||"Registered bank account")+' · Fee: '+escapeHTML(formatETB(x.withdrawal_fee||0))+' · Net: '+escapeHTML(formatETB(x.net_amount??x.amount))+'</p><textarea class="management-note" id="paynote-'+Number(x.id)+'" placeholder="Optional management feedback"></textarea><div class="management-actions"><button class="management-action approve" onclick="reviewPaymentRequest('+Number(x.id)+',\'APPROVED\')">APPROVE</button><button class="management-action decline" onclick="reviewPaymentRequest('+Number(x.id)+',\'REJECTED\')">DECLINE</button></div></article>').join("");
+        box.innerHTML=data.map(x=>'<article class="management-card"><p><strong>'+escapeHTML(x.request_type)+' · '+escapeHTML(formatETB(x.amount))+'</strong> · '+escapeHTML(x.status)+'</p><p>Member: '+escapeHTML(x.member_id)+' · '+escapeHTML(formatPaymentDate(x.created_at))+'</p><p>Method: '+escapeHTML(x.payment_method||"Registered bank account")+' · Fee: '+escapeHTML(formatETB(x.withdrawal_fee||0))+' · Net: '+escapeHTML(formatETB(x.net_amount??x.amount))+'</p><textarea class="management-note" id="paynote-'+Number(x.id)+'" placeholder="Optional management feedback"></textarea><div class="management-actions"><button class="management-action approve" onclick="reviewPaymentRequest('+Number(x.id)+',\'APPROVED\')">APPROVE</button><button class="management-action decline" onclick="reviewPaymentRequest('+Number(x.id)+',\'REJECTED\')">DECLINE</button></div></article>').join("");
     }catch(error){box.textContent="Unable to load payment requests: "+(error.message||"Check Supabase permissions.")}
 }
 async function reviewPaymentRequest(id,status){
