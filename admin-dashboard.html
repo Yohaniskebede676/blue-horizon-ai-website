@@ -217,9 +217,9 @@ const TABLES = {
   deposits: "deposit_submissions",
   vipPlans: "vip_plans",
   vipMembers: "vip_memberships",
-  payments: "payments",
+  payments: "payment_requests",
   tasks: "tasks",
-  complaints: "support_requests",
+  complaints: "member_complaints",
   notifications: "notifications"
 };
 // These table names are the expected integration names for the added modules.
@@ -362,7 +362,7 @@ function navigate(page) {
   if(page==="members") renderDataPage("members","Members","Browse and search registered member accounts",TABLES.members,{kicker:"People",panelSubtitle:"Member records from the Members table"});
   if(page==="vip") renderVip();
   if(page==="deposits") renderDeposits();
-  if(page==="payments") renderDataPage("payments","Payments & Transactions","Review payment records and transaction history",TABLES.payments,{kicker:"Finance",panelSubtitle:"Payment history from the payments table"});
+  if(page==="payments") renderDataPage("payments","Payments & Transactions","Review deposits and withdrawals submitted by members",TABLES.payments,{kicker:"Finance",panelSubtitle:"Member deposit and withdrawal requests",actions:paymentRequestActions});
   if(page==="tasks") renderTasks();
   if(page==="complaints") renderComplaints();
   if(page==="notifications") renderDataPage("notifications","Notifications","Review administrator and platform alerts",TABLES.notifications,{kicker:"Inbox",panelSubtitle:"Notification records from the notifications table"});
@@ -383,8 +383,59 @@ async function loadOverview() {
     recent.forEach(r=>{const tr=document.createElement("tr");const first=Object.entries(r).find(([k])=>/name|email|username/i.test(k));const id=r.id||r.user_id||"—";tr.append(makeCell(first?first[1]:"Member"),makeCell(id));body.appendChild(tr);});
   }catch(e){toast("Overview could not load all data: "+e.message);}
 }
+function reviewActions(table,row,container,msg,reload,extraFields={}){
+  const id=row.id;
+  const status=String(row.status||"").toLowerCase();
+  if(id===null || id===undefined || id===""){
+    const tag=document.createElement("span");
+    tag.className="badge rejected";
+    tag.textContent="Missing record ID";
+    tag.title="This request cannot be safely approved or rejected until its database ID is repaired.";
+    container.appendChild(tag);
+    return;
+  }
+  if(!["pending","processing"].includes(status)){
+    const tag=document.createElement("span");
+    tag.className="badge "+(status||"unknown");
+    tag.textContent=status ? status.replaceAll("_"," ") : "No status";
+    container.appendChild(tag);
+    return;
+  }
+  for(const decision of ["approved","rejected"]){
+    const button=document.createElement("button");
+    button.className="btn "+(decision==="approved"?"btn-success":"btn-danger");
+    button.textContent=decision==="approved"?"Approve":"Reject";
+    button.onclick=async()=>{
+      const note=window.prompt("Optional administrator note:",row.reviewer_note||"");
+      if(note===null)return;
+      button.disabled=true;
+      const update={status:decision,...extraFields(note)};
+      try{
+        const {error}=await db.from(table).update(update).eq("id",id);
+        if(error)throw error;
+        toast("Request "+decision+".");
+        reload();
+      }catch(e){
+        button.disabled=false;
+        setMessage(msg,"Could not "+decision+" this request: "+e.message,"error");
+      }
+    };
+    container.appendChild(button);
+  }
+}
+function paymentRequestActions(row,container,msg,reload){
+  reviewActions(TABLES.payments,row,container,msg,reload,note=>({
+    reviewer_note:note||null,
+    reviewed_by:currentUser?.id||null,
+    reviewed_at:new Date().toISOString()
+  }));
+}
 function renderDeposits(){
-  renderDataPage("deposits","Deposit submissions","Review deposit submissions and their current status",TABLES.deposits,{kicker:"Finance",panelSubtitle:"Existing deposit submissions"});
+  renderDataPage("deposits","VIP deposit submissions","Review membership payment proofs and approve or reject submissions",TABLES.deposits,{
+    kicker:"Finance",
+    panelSubtitle:"VIP membership deposits awaiting administrator review",
+    actions:(row,container,msg,reload)=>reviewActions(TABLES.deposits,row,container,msg,reload)
+  });
 }
 function renderVip(){
   const root=$("page-vip");root.replaceChildren(pageHead("Membership","VIP membership management","Review VIP plans and member subscriptions."));
