@@ -3,266 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102447">
+<meta name="theme-color" content="#07172f">
 <title>VIP Membership | Blue Horizon AI</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#F3F6FC;color:#102447;min-height:100vh}
-header{background:linear-gradient(135deg,#09182F,#102447 60%,#1B5FC2);color:white;padding:29px 18px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12)}
-header h2{font-size:24px;letter-spacing:2px}
-header p{font-size:11px;margin-top:8px;letter-spacing:1.2px;color:#D5E3FF}
-.container{max-width:850px;padding:24px 16px;margin:auto}
-.heading{margin-bottom:22px}
-.heading h2{font-size:24px;margin-bottom:8px;color:#102447}
-.heading p{color:#7B8798;font-size:13px;line-height:1.6}
-.current{background:linear-gradient(120deg,#102447,#174B91,#1B5FC2);color:white;padding:26px;border-radius:19px;margin-bottom:30px;box-shadow:0 12px 28px rgba(16,36,71,.17);position:relative;overflow:hidden}
-.current:after{content:"";position:absolute;width:160px;height:160px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-55px;top:-65px}
-.current h2{font-size:30px;margin:13px 0;letter-spacing:1px}
-.current p{font-size:12px;letter-spacing:.5px;color:#DCE8FA}
-.section-title{font-size:19px;margin-bottom:16px}
-.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.level{background:white;padding:21px 17px;border-radius:16px;border:1px solid #E5EAF2;box-shadow:0 5px 18px rgba(16,36,71,.045);transition:transform .2s,box-shadow .2s}
-.level:active{transform:scale(.99)}
-.level h3{color:#1B5FC2;font-size:22px;margin:13px 0}
-.level>p{font-size:10px;letter-spacing:1.2px;color:#8A96A8;font-weight:bold}
-.detail{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #EDF1F5;font-size:12px}
-.detail span:first-child{color:#7B8798}
-.detail strong{text-align:right;color:#102447}
-button{cursor:pointer;font-weight:bold;border:0}
-.purchase-btn{width:100%;padding:14px;border-radius:10px;margin-top:17px;background:linear-gradient(135deg,#102447,#1B5FC2);color:white;box-shadow:0 5px 13px rgba(27,95,194,.2);font-size:12px;letter-spacing:.5px;transition:.2s}
-.purchase-btn:active,.submit-btn:active{transform:scale(.98)}
-.navigation{margin-top:28px;display:grid;gap:12px}
-.back{display:block;text-align:center;text-decoration:none;color:#1B5FC2;padding:14px;background:white;border:1px solid #E2E8F0;border-radius:10px;font-weight:bold;font-size:13px}
-.logout{background:#102447;color:white;padding:14px;border-radius:10px;width:100%}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+:root{--navy:#07172f;--navy-mid:#102b50;--blue:#1769e0;--blue-light:#3b82f6;--gold:#d8bd79;--gold-soft:#f3dc9b;--surface:#ffffff;--bg:#f3f6fb;--text:#102447;--muted:#6b7c93;--border:#e2e8f2;--green:#13845b;--red:#c33c4b}
+body{background:radial-gradient(circle at 12% 0%,rgba(23,105,224,.12),transparent 34%),linear-gradient(180deg,#f6f9fd 0%,#eef3fa 100%);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+header{padding:34px 18px 30px;text-align:center;color:#fff;background:radial-gradient(circle at 86% 0%,rgba(216,189,121,.22),transparent 34%),linear-gradient(125deg,#051226 0%,#0b2242 55%,#164b8e 100%);box-shadow:0 12px 32px rgba(7,23,47,.16);border-bottom:1px solid rgba(216,189,121,.28)}
+header h2{font-size:25px;font-weight:800;letter-spacing:2.4px}
+header p.tagline{font-size:11px;margin-top:8px;letter-spacing:1.3px;color:#d6e4f7}
+header p.badge{display:inline-block;margin-top:13px;padding:7px 14px;border:1px solid rgba(216,189,121,.45);border-radius:30px;background:rgba(216,189,121,.12);font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--gold-soft)}
+.container{max-width:920px;padding:30px 16px 38px;margin:auto}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.heading h2{font-size:27px;letter-spacing:-.5px;margin-bottom:7px;color:var(--navy)}
+.heading p{color:var(--muted);font-size:13px;line-height:1.6;max-width:620px}
+.live-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff8e6;border:1px solid #ead49a;color:#8c6518;font-size:10px;font-weight:800;letter-spacing:.9px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#13845b}
 
-.logout-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,15,32,.72);backdrop-filter:blur(8px)}
-.logout-modal.show{display:flex}
-.logout-dialog{width:100%;max-width:390px;background:#fff;border:1px solid rgba(255,255,255,.55);border-radius:22px;padding:27px 23px 22px;box-shadow:0 24px 70px rgba(0,0,0,.3);text-align:center;animation:logoutPop .22s ease-out}
-@keyframes logoutPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-.logout-mark{width:58px;height:58px;margin:0 auto 16px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#e8efff,#d7e5ff);color:#174b91;font-size:27px}
-.logout-dialog h3{font-size:20px;color:#102447;margin-bottom:9px}
-.logout-dialog p{font-size:13px;line-height:1.65;color:#718096;margin-bottom:22px}
-.logout-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.logout-cancel,.logout-confirm{padding:14px 10px;border-radius:11px;font-size:12px;letter-spacing:.35px}
-.logout-cancel{background:#eef2f7;color:#334155}
-.logout-confirm{background:linear-gradient(135deg,#102447,#1b5fc2);color:white;box-shadow:0 6px 15px rgba(27,95,194,.22)}
-.logout-confirm:disabled{opacity:.65;cursor:wait}
+.current{background:linear-gradient(120deg,#07172f,#11325e 58%,#195296);color:#fff;padding:28px 26px;border-radius:20px;margin-bottom:26px;box-shadow:0 18px 40px rgba(7,23,47,.2);border:1px solid rgba(216,189,121,.42);position:relative;overflow:hidden}
+.current:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(216,189,121,.22);border-radius:50%;right:-60px;top:-75px;box-shadow:0 0 0 28px rgba(216,189,121,.05)}
+.current-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.current-kicker{display:inline-block;font-size:9px;font-weight:800;letter-spacing:1.5px;color:var(--gold-soft);border:1px solid rgba(243,220,155,.45);border-radius:30px;padding:7px 12px;background:rgba(255,255,255,.07)}
+.refresh-btn{border:1px solid rgba(216,189,121,.45);background:rgba(255,255,255,.09);color:var(--gold-soft);padding:7px 12px;border-radius:10px;font-size:10px;font-weight:800;letter-spacing:.7px;cursor:pointer;transition:.18s}
+.refresh-btn:hover{background:rgba(216,189,121,.2)}
+.current h2{font-size:34px;margin:14px 0 7px;letter-spacing:.8px;position:relative;z-index:1}
+.current p.sub{font-size:12px;letter-spacing:.3px;color:#dce8fa;margin-bottom:16px;position:relative;z-index:1}
+.balance-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding-top:15px;border-top:1px solid rgba(255,255,255,.16);position:relative;z-index:1}
+.bal-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:11px 14px}
+.bal-box span{display:block;font-size:9px;font-weight:800;letter-spacing:1px;color:#c9d9ee}
+.bal-box strong{display:block;font-size:18px;color:var(--gold-soft);margin-top:4px;overflow-wrap:anywhere}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.section-title{font-size:20px;letter-spacing:-.3px;color:var(--navy)}
+.section-note{font-size:11px;color:var(--muted)}
+
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.level{position:relative;overflow:hidden;background:var(--surface);padding:22px 20px;border-radius:18px;border:1px solid #dfe7f2;box-shadow:0 8px 24px rgba(16,36,71,.055);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;display:flex;flex-direction:column}
+.level:before{content:"";position:absolute;left:0;top:0;width:100%;height:3.5px;background:linear-gradient(90deg,var(--navy),var(--blue-light),var(--gold))}
+.level:hover{transform:translateY(-3px);box-shadow:0 15px 32px rgba(16,36,71,.1);border-color:#b9cde8}
+.level.active-tier{border-color:#13845b;background:linear-gradient(180deg,#ffffff 0%,#f4fbf7 100%)}
+.level-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.level-tag{font-size:10px;letter-spacing:1.2px;color:#7c8ca3;font-weight:800}
+.roi-badge{font-size:10px;font-weight:800;color:#8c6518;background:#fff7e0;border:1px solid #ebd18e;padding:4px 9px;border-radius:999px}
+.level h3{color:#123d7a;font-size:24px;margin:10px 0 14px;font-weight:800}
+.detail{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #edf1f6;font-size:12px}
+.detail:last-of-type{border-bottom:none}
+.detail span:first-child{color:var(--muted)}
+.detail strong{text-align:right;color:var(--navy)}
+.shortfall-note{margin-top:10px;padding:8px 10px;border-radius:9px;background:#fff5f6;border:1px solid #f7cfd4;color:#a82433;font-size:11px;font-weight:700}
+.shortfall-note.ok{background:#edf9f2;border-color:#bfe8d1;color:#11744c}
+.level-spacer{flex:1}
+button{cursor:pointer;font-weight:800;border:0}
+.purchase-btn{width:100%;padding:14px;border-radius:11px;margin-top:15px;background:linear-gradient(125deg,var(--navy),var(--blue));color:#fff;box-shadow:0 6px 14px rgba(23,105,224,.22);font-size:11px;letter-spacing:.7px;transition:.18s}
+.purchase-btn:hover:not(:disabled){filter:brightness(1.06)}
+.purchase-btn:active:not(:disabled){transform:scale(.98)}
+.purchase-btn:disabled{opacity:.65;cursor:not-allowed}
+.purchase-btn.owned{background:linear-gradient(135deg,#0d6645,#179666);box-shadow:0 5px 13px rgba(19,132,91,.22)}
+
+.notice{font-size:12px;color:var(--muted);line-height:1.75;margin-top:22px;padding:16px 18px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:14px}
+.navigation{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.back{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;color:#fff;padding:14px 16px;background:linear-gradient(125deg,#0b2242,#1769e0);border:1px solid rgba(216,189,121,.45);border-radius:12px;font-weight:800;font-size:12px;letter-spacing:.5px;box-shadow:0 8px 20px rgba(7,23,47,.16);transition:.18s}
+.back:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.logout{background:#07172f;color:#ffcccc;border:1px solid rgba(255,184,184,.25);padding:14px 16px;border-radius:12px;width:100%;font-size:12px;letter-spacing:.6px;transition:.18s}
+.logout:hover{background:#12294b}
+
+.modal-backdrop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,15,32,.72);backdrop-filter:blur(7px)}
+.modal-backdrop.show{display:flex}
+.modal-card{width:100%;max-width:410px;background:#fff;border:1px solid rgba(216,189,121,.65);border-radius:22px;padding:25px 22px 22px;box-shadow:0 26px 70px rgba(0,0,0,.32);animation:pop .2s ease-out;position:relative;overflow:hidden}
+.modal-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#07172f,#d8bd79,#1769e0)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.modal-kicker{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#987225;margin-bottom:6px;text-align:center}
+.modal-card h3{font-size:19px;color:var(--navy);margin-bottom:8px;text-align:center}
+.modal-card p{font-size:12px;line-height:1.65;color:var(--muted);margin-bottom:14px;text-align:center}
+.summary-box{background:#f3f7fc;border:1px solid #dce6f4;border-radius:12px;padding:12px;display:grid;gap:8px;margin-bottom:18px;font-size:12px}
+.summary-row{display:flex;justify-content:space-between;gap:10px}
+.summary-row span{color:#647690;font-weight:700}
+.summary-row strong{color:var(--navy);text-align:right}
+.modal-actions{display:grid;grid-template-columns:1fr 1.2fr;gap:10px}
+.btn-cancel,.btn-confirm{padding:13px 12px;border-radius:11px;font-size:11px;letter-spacing:.5px}
+.btn-cancel{background:#eef2f7;color:#334155}
+.btn-confirm{background:linear-gradient(125deg,#07172f,#1769e0);color:#fff;box-shadow:0 6px 16px rgba(23,105,224,.22)}
+.btn-confirm:disabled{opacity:.65;cursor:wait}
 body.modal-open{overflow:hidden}
 
-.notice{font-size:12px;color:#718096;line-height:1.7;margin-top:22px;padding:16px;background:white;border:1px solid #E2E8F0;border-radius:12px}
-footer{text-align:center;padding:27px 15px;color:#8A96A8;font-size:11px}
-#loading{text-align:center;padding:85px 15px;color:#1B5FC2;font-size:14px}
-#error{display:none;text-align:center;padding:45px 20px;color:#DC2626}
-.deposit-page{display:none;max-width:650px;margin:25px auto;padding:18px}
-.deposit-card{background:white;border-radius:16px;padding:22px;margin-bottom:15px;border:1px solid #E5EAF2;box-shadow:0 5px 18px rgba(16,36,71,.045)}
-.deposit-card h3{color:#1B5FC2;margin-bottom:15px;font-size:17px}
-.deposit-card p{font-size:13px;margin:12px 0;color:#64748B;line-height:1.6}
-.deposit-card strong{color:#102447}
-.bank-number{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F5F8FD;border:1px solid #E7EDF6;border-radius:10px;padding:12px;margin-top:10px}
-.bank-number strong{font-size:14px;letter-spacing:.4px;overflow-wrap:anywhere}
-.copy-btn{background:#E6EEFC;color:#1555A7;padding:10px 13px;border-radius:8px;font-size:11px;white-space:nowrap;transition:.2s}
-.copy-btn:active{transform:scale(.96)}
-.copy-btn.copied{background:#DCFCE7;color:#166534}
-.amount-box{background:linear-gradient(125deg,#102447,#174B91,#1B5FC2);color:white;padding:25px;border-radius:18px;text-align:center;margin-bottom:19px;box-shadow:0 10px 25px rgba(16,36,71,.17)}
-.amount-box small{color:#DCE8FA;font-size:11px;letter-spacing:1px}
-.amount-box h2{color:white;font-size:29px;margin:9px 0}
-.back-btn{width:100%;padding:14px;background:#102447;color:white;border-radius:10px;margin-top:10px;font-size:13px}
-.telegram-btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#1B5FC2,#3479DC);color:white;padding:14px;border-radius:10px;margin-top:12px;font-weight:bold;font-size:12px}
-.deposit-form{background:linear-gradient(145deg,#102447,#17345F 65%,#1B5FC2);color:white;border-radius:19px;padding:23px;margin:18px 0;box-shadow:0 12px 28px rgba(16,36,71,.2)}
-.form-label{display:block;font-size:12px;font-weight:bold;margin:18px 0 8px;color:#E5EDFF;letter-spacing:.5px}
-.form-input{width:100%;padding:15px;border:1px solid #4967A6;border-radius:10px;background:#F8FAFF;color:#102447;font-size:14px;outline:none}
-.form-input:focus{border:2px solid #8DB5FF}
-.upload-area{display:block;margin-top:8px;padding:24px 14px;text-align:center;border:2px dashed #7898D8;border-radius:12px;background:rgba(255,255,255,.08);cursor:pointer}
-.upload-area strong{display:block;margin-bottom:7px;color:white}
-.upload-area span{font-size:12px;color:#D5E3FF;line-height:1.5}
-.upload-area input{display:none}
-#fileName{display:block;margin-top:12px;color:#C5DCFF;font-size:12px;overflow-wrap:anywhere}
-.submit-btn{width:100%;padding:16px;border-radius:10px;margin-top:20px;background:linear-gradient(135deg,#1B5FC2,#3479DC);color:white;font-size:12px;letter-spacing:.4px;box-shadow:0 5px 16px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .2s,transform .2s}
-.submit-btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
-.submit-btn.is-loading{background:#315F9E}
-.submit-spinner{width:19px;height:19px;border:3px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;display:inline-block;animation:submitSpin .75s linear infinite;flex-shrink:0}
-@keyframes submitSpin{to{transform:rotate(360deg)}}
-.form-message{display:none;margin-top:15px;padding:14px;border-radius:10px;font-size:12px;line-height:1.6}
-.form-success{display:block;background:#DCFCE7;color:#166534}
-.form-error{display:block;background:#FEE2E2;color:#991B1B}
-.form-note{font-size:11px;color:#C5D7FF;line-height:1.7;margin-top:13px}
-.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#102447;color:white;padding:13px 19px;border-radius:12px;display:flex;align-items:center;gap:11px;box-shadow:0 12px 35px rgba(0,0,0,.22);font-size:13px;font-weight:bold;opacity:0;visibility:hidden;transition:all .3s ease;z-index:9999;width:max-content;max-width:90%}
+footer{text-align:center;padding:26px 15px;color:#8493a8;font-size:11px}
+#loading{text-align:center;padding:90px 15px;color:var(--blue);font-size:14px;font-weight:700}
+#error{display:none;text-align:center;padding:48px 20px;color:#c33c4b;font-weight:700}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#07172f;color:#fff;border:1px solid rgba(216,189,121,.55);padding:13px 18px;border-radius:12px;display:flex;align-items:center;gap:11px;box-shadow:0 14px 36px rgba(0,0,0,.25);font-size:12px;font-weight:700;opacity:0;visibility:hidden;transition:all .28s ease;z-index:10000;width:max-content;max-width:92%}
 .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.toast-icon{width:25px;height:25px;border-radius:50%;background:#DCFCE7;color:#166534;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
-.toast.error .toast-icon{background:#FEE2E2;color:#991B1B}
+.toast-icon{width:24px;height:24px;border-radius:50%;background:#dcfce7;color:#166534;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.toast.error .toast-icon{background:#fee2e2;color:#991b1b}
 
-/* Premium member support / complaint center */
-.support-card{margin-top:26px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#fff,#F4F8FF);border:1px solid #DCE6F5;box-shadow:0 9px 25px rgba(16,36,71,.07)}
-.support-top{display:flex;align-items:center;gap:14px;margin-bottom:13px}
-.support-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#102447,#3479DC);color:white;font-size:22px;box-shadow:0 7px 16px rgba(27,95,194,.2)}
-.support-card h3{font-size:17px;color:#102447}
-.support-card p{font-size:12px;color:#718096;line-height:1.6}
-.support-open{width:100%;margin-top:16px;padding:15px;border-radius:11px;background:linear-gradient(135deg,#102447,#1B5FC2);color:#fff;font-size:12px;letter-spacing:.5px;box-shadow:0 6px 16px rgba(27,95,194,.18)}
-.complaint-panel{display:none;max-width:650px;margin:25px auto;padding:18px}
-.complaint-hero{padding:25px;border-radius:19px;color:white;background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.16),transparent 35%),linear-gradient(130deg,#09182F,#174B91,#1B5FC2);box-shadow:0 12px 28px rgba(16,36,71,.17);margin-bottom:18px}
-.complaint-hero small{font-size:10px;letter-spacing:1.5px;color:#D5E3FF;font-weight:bold}
-.complaint-hero h2{font-size:25px;margin:10px 0}
-.complaint-hero p{font-size:12px;color:#DCE8FA;line-height:1.7}
-.complaint-form,.complaint-history{background:#fff;border:1px solid #E5EAF2;border-radius:17px;padding:22px;margin-bottom:16px;box-shadow:0 6px 20px rgba(16,36,71,.05)}
-.complaint-form h3,.complaint-history h3{font-size:16px;margin-bottom:5px;color:#102447}
-.complaint-subtitle{font-size:12px;color:#8290A3;line-height:1.6;margin-bottom:16px}
-.complaint-label{display:block;font-size:11px;font-weight:bold;letter-spacing:.7px;color:#52627A;margin:17px 0 8px}
-.complaint-input,.complaint-select,.complaint-textarea{width:100%;padding:14px;border:1px solid #DCE4EF;border-radius:10px;background:#F9FBFE;color:#102447;font-size:13px;outline:none;transition:.2s}
-.complaint-input:focus,.complaint-select:focus,.complaint-textarea:focus{border-color:#3479DC;box-shadow:0 0 0 3px rgba(52,121,220,.11);background:#fff}
-.complaint-textarea{min-height:135px;resize:vertical;line-height:1.6}
-.complaint-submit{width:100%;padding:15px;border-radius:10px;margin-top:18px;background:linear-gradient(135deg,#102447,#1B5FC2);color:#fff;font-size:12px;letter-spacing:.5px}
-.complaint-submit:disabled{opacity:.65;cursor:not-allowed}
-.complaint-back{width:100%;padding:14px;border-radius:10px;background:#EDF3FC;color:#174B91;font-size:12px;margin-top:10px}
-.complaint-list{display:grid;gap:10px;margin-top:14px}
-.complaint-item{padding:14px;border:1px solid #E7EDF5;border-radius:12px;background:#FBFCFF}
-.complaint-item-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
-.complaint-item strong{font-size:12px;color:#102447}
-.complaint-item p{font-size:12px;color:#64748B;line-height:1.55;overflow-wrap:anywhere}
-.status-pill{font-size:9px;font-weight:bold;letter-spacing:.5px;border-radius:20px;padding:6px 9px;background:#FFF4D6;color:#946200;white-space:nowrap}
-.status-pill.resolved{background:#DCFCE7;color:#166534}
-.status-pill.closed{background:#E9EEF5;color:#52627A}
-.status-pill.review{background:#DBEAFE;color:#1D4ED8}
-.empty-complaints{text-align:center;padding:20px 10px;color:#8794A7;font-size:12px;line-height:1.6}
-@media(max-width:420px){.levels{grid-template-columns:1fr}.deposit-page,.complaint-panel{padding:14px}.bank-number strong{font-size:12px}.copy-btn{padding:10px;font-size:10px}.support-card{padding:18px}}
-
-/* Premium membership and support experience */
-body{background:radial-gradient(circle at 10% 0%,#e7efff 0,transparent 28%),linear-gradient(180deg,#f7f9fd 0%,#edf2fa 100%)}
-header{padding:34px 18px 31px;background:radial-gradient(circle at 85% 0%,rgba(92,151,255,.28),transparent 30%),linear-gradient(125deg,#07152c 0%,#102447 55%,#1c5db6 100%);box-shadow:0 10px 30px rgba(8,27,59,.13)}
-header h2{font-size:25px;font-weight:800;letter-spacing:2.4px}
-header p:last-child{display:inline-block;margin-top:13px;padding:7px 13px;border:1px solid rgba(213,227,255,.25);border-radius:30px;background:rgba(255,255,255,.08);font-size:10px;letter-spacing:1.5px}
-.container{max-width:900px;padding-top:30px;padding-bottom:35px}
-.heading h2{font-size:27px;letter-spacing:-.5px}
-.heading p{font-size:13px}
-.current{padding:29px 27px;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 38px rgba(16,36,71,.2)}
-.current:before{content:"✦ VIP MEMBER";display:inline-block;font-size:9px;font-weight:bold;letter-spacing:1.5px;color:#f4d58b;border:1px solid rgba(244,213,139,.4);border-radius:30px;padding:7px 11px;background:rgba(255,255,255,.07)}
-.current h2{font-size:34px}
-.section-title{font-size:20px;letter-spacing:-.3px}
-.levels{gap:17px}
-.level{position:relative;overflow:hidden;border:1px solid #e1e8f3;border-radius:18px;padding:22px 19px;box-shadow:0 8px 24px rgba(16,36,71,.055);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-.level:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#102447,#3479dc,#d6b56d)}
-.level:hover{transform:translateY(-4px);box-shadow:0 15px 32px rgba(16,36,71,.11);border-color:#b8cbea}
-.level h3{font-size:24px;color:#174b91}
-.detail{font-size:12px;padding:12px 0}
-.purchase-btn{border-radius:11px;padding:15px;font-size:11px;letter-spacing:.8px}
-.support-card{margin-top:30px;padding:24px;border-radius:20px;background:radial-gradient(circle at 100% 0%,#e5efff 0,transparent 38%),linear-gradient(135deg,#fff,#f5f8ff);border-color:#d8e4f5;box-shadow:0 12px 30px rgba(16,36,71,.075)}
-.support-icon{border-radius:16px;width:52px;height:52px;font-size:23px}
-.support-card h3{font-size:18px}
-.support-open{padding:16px;border-radius:12px;letter-spacing:.8px}
-.notice{border-radius:14px;line-height:1.8}
-.back,.logout{border-radius:12px}
-.complaint-panel{max-width:690px;padding:18px}
-.complaint-hero{padding:28px;border:1px solid rgba(255,255,255,.15)}
-.support-options{display:grid;gap:13px;margin:0 0 18px}
-.support-option{display:flex;align-items:center;gap:14px;width:100%;padding:18px;text-align:left;text-decoration:none;color:#102447;background:#fff;border:1px solid #e1e9f5;border-radius:16px;box-shadow:0 7px 20px rgba(16,36,71,.055);transition:transform .2s,border-color .2s,box-shadow .2s}
-.support-option:hover{transform:translateY(-2px);border-color:#9bb9e8;box-shadow:0 12px 25px rgba(16,36,71,.1)}
-.support-option-icon{width:47px;height:47px;flex:0 0 47px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#102447,#3479dc);color:white;font-size:21px}
-.support-option-copy{display:grid;gap:5px;flex:1}
-.support-option-copy strong{font-size:14px;color:#102447}
-.support-option-copy small{font-size:11px;line-height:1.5;color:#7b8798;font-weight:normal}
-.support-option-arrow{font-size:19px;color:#1b5fc2;font-weight:bold}
-.customer-service-option{border-color:#d7e5f8}
-.complaint-option{font-family:Arial,sans-serif;cursor:pointer}
-.support-return{margin:0 0 14px;background:#eaf1fc}
-.complaint-form,.complaint-history{border-radius:18px}
-.complaint-submit{padding:16px;border-radius:11px;letter-spacing:.7px}
-@media(min-width:700px){.support-options{grid-template-columns:1fr 1fr}.support-option{min-height:112px}}
-@media(max-width:420px){header h2{font-size:22px}.current{padding:24px 20px}.current h2{font-size:30px}.support-option{padding:15px}.complaint-hero{padding:22px}}
-
+@media(max-width:640px){.levels{grid-template-columns:1fr}.navigation{grid-template-columns:1fr}}
+@media(max-width:420px){header h2{font-size:22px}.current{padding:22px 18px}.current h2{font-size:29px}}
 </style>
 </head>
 <body>
 <div id="loading">Loading membership information...</div>
 <div id="page" style="display:none">
-<header><h2>BLUE HORIZON AI</h2><p>CONNECTING MARKETS. DELIVERING TRUST.</p><p>VIP MEMBERSHIP CENTER</p></header>
-<div class="container">
-<div class="heading"><h2>Membership Center</h2><p>Explore our available membership levels.</p></div>
-<section class="current"><p>YOUR CURRENT MEMBERSHIP</p><h2 id="currentLevel">LEVEL 1</h2><p id="membershipStatus">Loading account status...</p></section>
-<h3 class="section-title">Available Membership Levels</h3>
-<div class="levels" id="levels"></div>
-<div class="support-card">
-  <div class="support-top"><div class="support-icon">✦</div><div><h3>Member Support Center</h3><p>We're here to help with account, payment and membership concerns.</p></div></div>
-  <p>Submit a private complaint or feedback message directly to the Blue Horizon AI management team. You can also review the status of your previous submissions.</p>
-  <button class="support-open" onclick="openComplaintCenter()">OPEN COMPLAINT CENTER&nbsp; →</button>
-</div>
-<div class="notice"><strong>Important:</strong> Daily income figures are advertised amounts, not guaranteed returns. Review all membership terms and risks before making a payment.</div>
-<div class="navigation"><a class="back" href="dashboard.html">← Back to Dashboard</a><button class="logout" onclick="logout()">LOG OUT</button></div>
-</div></div>
+  <header>
+    <h2>BLUE HORIZON AI</h2>
+    <p class="tagline">CONNECTING MARKETS. DELIVERING TRUST.</p>
+    <p class="badge">✦ EXECUTIVE VIP MEMBERSHIP CENTER</p>
+  </header>
 
-<div id="depositPage" class="deposit-page">
-<div class="heading"><h2>Membership Deposit</h2><p>Complete your membership payment and submit your transaction details for verification.</p></div>
-<div class="amount-box"><small>SELECTED MEMBERSHIP</small><h2 id="depositLevel">LEVEL 1</h2><small>Required activation payment</small><h2 id="depositAmount">500 ETB</h2></div>
-<div id="ownerBankDetails">
-  <div class="deposit-card"><h3>Registered Payment Accounts</h3><p>Loading the company's current payment details...</p></div>
-</div>
-<div class="deposit-card"><h3>Payment Instructions</h3><p>1. Select your preferred payment method.</p><p>2. Deposit the exact membership activation amount.</p><p>3. Keep your payment receipt or screenshot.</p><p>4. Enter your FT transaction code and upload your receipt below.</p></div>
-<form id="depositForm" class="deposit-form">
-<h2 style="font-size:20px;letter-spacing:.5px">DEPOSIT CONFIRMATION</h2><p style="font-size:12px;color:#D5E3FF;margin-top:8px;line-height:1.6">Submit your transaction information for verification.</p>
-<label class="form-label" for="ftCode">FT TRANSACTION CODE</label><input class="form-input" type="text" id="ftCode" placeholder="Enter your FT code" maxlength="100" required autocomplete="off">
-<label class="form-label">DEPOSIT SCREENSHOT</label><label class="upload-area" for="depositScreenshot"><strong>＋ Upload Deposit Screenshot</strong><span>Tap to select your payment receipt.<br>JPG, PNG or WEBP · Maximum 5 MB</span><input type="file" id="depositScreenshot" accept="image/jpeg,image/png,image/webp" required><span id="fileName">No screenshot selected</span></label>
-<button class="submit-btn" id="submitDeposit" type="submit" aria-busy="false"><span id="submitButtonText">SUBMIT DEPOSIT FOR VERIFICATION</span></button><div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
-<p class="form-note">Your screenshot and FT code will be submitted securely for review. Your membership is not activated automatically. Please wait for verification.</p>
-</form>
-<div class="deposit-card"><h3>Need Assistance?</h3><p>Contact our customer service team if you need help with your deposit submission.</p><a class="telegram-btn" id="confirmTelegram" href="dashboard.html#support">CONTACT CUSTOMER SERVICE</a></div>
-<button class="back-btn" onclick="backToMembership()">BACK TO MEMBERSHIP</button><button class="back-btn" onclick="logout()">LOG OUT</button>
-</div>
+  <div class="container">
+    <div class="heading">
+      <div>
+        <h2>Membership Center</h2>
+        <p>Select a membership plan covered by your available balance. Approved task &amp; daily income credits update your dashboard balance.</p>
+      </div>
+      <div class="live-pill"><span class="live-dot"></span>LIVE TIER SYNC</div>
+    </div>
 
-<div id="complaintPage" class="complaint-panel">
-  <div class="complaint-hero"><small>BLUE HORIZON AI · PRIVATE SUPPORT</small><h2>Complaint Center</h2><p>Tell us what happened. Your submission will be sent privately to the management team for review.</p></div>
-  <div class="support-options" id="supportOptions">
-    <a class="support-option customer-service-option" href="dashboard.html#complaints">
-      <span class="support-option-icon">☎</span>
-      <span class="support-option-copy"><strong>Customer Service</strong><small>Open the official support and complaint center inside your dashboard.</small></span>
-      <span class="support-option-arrow">↗</span>
-    </a>
-    <a class="support-option complaint-option" href="dashboard.html#complaints">
-      <span class="support-option-icon">✉</span>
-      <span class="support-option-copy"><strong>Complaint Box</strong><small>Open the dashboard complaint form and track your submissions.</small></span>
-      <span class="support-option-arrow">→</span>
-    </a>
+    <section class="current">
+      <div class="current-top">
+        <span class="current-kicker">✦ ACTIVE VIP STATUS</span>
+        <button type="button" class="refresh-btn" id="refreshBalanceBtn" onclick="loadMembership(true)">↻ SYNC BALANCE</button>
+      </div>
+      <h2 id="currentLevel">LEVEL 0</h2>
+      <p class="sub" id="membershipStatus">Loading account status...</p>
+      <div class="balance-strip">
+        <div class="bal-box">
+          <span>AVAILABLE BALANCE</span>
+          <strong id="availableBalance">0.00 ETB</strong>
+        </div>
+        <div class="bal-box">
+          <span>ACTIVE DAILY INCOME RATE</span>
+          <strong id="activeDailyRate">0.00 ETB / day</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h3 class="section-title">Available Membership Levels</h3>
+      <span class="section-note">Levels 1–8 · Daily income &amp; total cycle projection</span>
+    </div>
+    <div class="levels" id="levels"></div>
+
+    <div class="notice">
+      <strong>Important:</strong> Ensure your balance covers the selected plan before purchasing. Daily income is credited according to active plan terms and verified task/income rules. Advertised daily income figures are not guaranteed returns.
+    </div>
+
+    <div class="navigation">
+      <a class="back" id="backToDashboardBtn" href="dashboard.html">← BACK TO DASHBOARD</a>
+      <button type="button" class="logout" onclick="logout()">LOG OUT</button>
+    </div>
   </div>
-  <div id="complaintContent" style="display:none">
-    <button class="complaint-back support-return" type="button" onclick="backToSupportOptions()">← BACK TO SUPPORT OPTIONS</button>
-  <form id="complaintForm" class="complaint-form">
-    <h3>Submit a Complaint</h3><p class="complaint-subtitle">Choose the category that best describes your concern and provide clear details.</p>
-    <label class="complaint-label" for="complaintCategory">COMPLAINT CATEGORY</label>
-    <select class="complaint-select" id="complaintCategory" required>
-      <option value="">Choose a category</option>
-      <option value="Deposit / Payment">Deposit / Payment</option>
-      <option value="Withdrawal">Withdrawal</option>
-      <option value="Membership / Level">Membership / Level</option>
-      <option value="Bank Account Details">Bank Account Details</option>
-      <option value="Referral / Commission">Referral / Commission</option>
-      <option value="Tasks / Assignments">Tasks / Assignments</option>
-      <option value="Account Access / Technical Issue">Account Access / Technical Issue</option>
-      <option value="Customer Service">Customer Service</option>
-      <option value="Other">Other</option>
-    </select>
-    <label class="complaint-label" for="complaintSubject">SUBJECT</label>
-    <input class="complaint-input" id="complaintSubject" type="text" maxlength="120" placeholder="Briefly describe your concern" required>
-    <label class="complaint-label" for="complaintMessage">COMPLAINT DETAILS</label>
-    <textarea class="complaint-textarea" id="complaintMessage" maxlength="5000" placeholder="Explain your concern with relevant details..." required></textarea>
-    <button class="complaint-submit" id="complaintSubmit" type="submit">SUBMIT COMPLAINT SECURELY</button>
-    <div id="complaintMessageBox" class="form-message" role="status" aria-live="polite"></div>
-  </form>
-  <div class="complaint-history"><h3>My Previous Complaints</h3><p class="complaint-subtitle">Track the latest status and management response to your submissions.</p><div id="complaintHistory" class="complaint-list"><div class="empty-complaints">Loading your complaint history...</div></div></div>
-  </div>
-  <button class="complaint-back" onclick="backFromComplaint()">← BACK TO MEMBERSHIP</button>
 </div>
 
 <div id="error">Unable to load your account. Please log in again.</div>
-<div id="copyToast" class="toast" role="status" aria-live="polite"><span class="toast-icon" id="toastIcon">✓</span><span id="toastMessage">Account number copied successfully!</span></div>
+<div id="copyToast" class="toast" role="status" aria-live="polite">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span id="toastMessage">Membership updated!</span>
+</div>
 <footer>© 2026 Blue Horizon AI Company. All rights reserved.</footer>
 
+<!-- Purchase Confirmation Modal -->
+<div class="modal-backdrop" id="purchaseModal" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
+  <div class="modal-card">
+    <div class="modal-kicker">BLUE HORIZON AI · PLAN ACTIVATION</div>
+    <h3 id="purchaseTitle">Confirm VIP Upgrade</h3>
+    <p id="purchaseDesc">Review your selected membership plan details before activating.</p>
+    <div class="summary-box" id="purchaseSummary"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="cancelPurchaseBtn">CANCEL</button>
+      <button type="button" class="btn-confirm" id="confirmPurchaseBtn">ACTIVATE PLAN</button>
+    </div>
+  </div>
+</div>
 
-<div class="logout-modal" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle" aria-describedby="logoutDescription">
-  <div class="logout-dialog">
-    <div class="logout-mark" aria-hidden="true">↗</div>
+<!-- Logout Confirmation Modal -->
+<div class="modal-backdrop" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle" aria-describedby="logoutDescription">
+  <div class="modal-card" style="text-align:center">
+    <div class="modal-kicker">SESSION CONTROL</div>
     <h3 id="logoutTitle">Leaving Blue Horizon AI?</h3>
     <p id="logoutDescription">Are you sure you want to log out of your account? You can sign in again at any time.</p>
-    <div class="logout-actions">
-      <button type="button" class="logout-cancel" id="cancelLogout" onclick="closeLogoutModal()">STAY SIGNED IN</button>
-      <button type="button" class="logout-confirm" id="confirmLogout" onclick="confirmLogout()">YES, LOG OUT</button>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="cancelLogout" onclick="closeLogoutModal()">STAY SIGNED IN</button>
+      <button type="button" class="btn-confirm" id="confirmLogout" onclick="confirmLogout()">YES, LOG OUT</button>
     </div>
   </div>
 </div>
@@ -270,208 +191,303 @@ header p:last-child{display:inline-block;margin-top:13px;padding:7px 13px;border
 <script>
 const SUPABASE_URL = "https://rcgbrkiwjlgxtlejcjbm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Zm3I2DcH_2JrVtNCMhVtcQ_8aCTRx0A";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const plans={1:{payment:500,daily:22,days:46},2:{payment:1000,daily:44,days:46},3:{payment:2000,daily:88,days:50},4:{payment:7000,daily:308,days:50},5:{payment:10000,daily:440,days:50},6:{payment:25000,daily:1100,days:50},7:{payment:60000,daily:2640,days:50},8:{payment:75000,daily:3300,days:50}};
-let currentUser=null,selectedLevel=null,toastTimer=null;
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-async function loadMembership(){
- try{
-  const {data:{session},error:authError}=await supabaseClient.auth.getSession();
-  if(authError||!session){window.location.replace("index.html");return}
-  currentUser=session.user;
-  const {data:member,error}=await supabaseClient.from("Members").select("membership_level,account_status").eq("id",session.user.id).maybeSingle();
-  if(error)throw error;
-  const level=Number(member?.membership_level);
-  document.getElementById("currentLevel").textContent=Number.isInteger(level)&&level>=1&&level<=8?"LEVEL "+level:"NOT ASSIGNED";
-  document.getElementById("membershipStatus").textContent="Account status: "+(member?.account_status||"Not available");
-  renderPlans();
-  document.getElementById("loading").style.display="none";
-  document.getElementById("page").style.display="block";
- }catch(error){console.error(error);document.getElementById("loading").style.display="none";document.getElementById("error").style.display="block"}
-}
-function renderPlans(){
- const container=document.getElementById("levels");container.innerHTML="";
- for(let level=1;level<=8;level++){
-  const plan=plans[level];
-  container.innerHTML+=`<div class="level"><p>MEMBERSHIP PLAN</p><h3>LEVEL ${level}</h3><div class="detail"><span>Activation Payment</span><strong>${plan.payment.toLocaleString()} ETB</strong></div><div class="detail"><span>Advertised Daily Income</span><strong>${plan.daily.toLocaleString()} ETB</strong></div><div class="detail"><span>Duration</span><strong>${plan.days} Days</strong></div><button class="purchase-btn" onclick="purchaseLevel(${level})">SELECT MEMBERSHIP</button></div>`;
- }
-}
-async function loadOwnerBankDetails(){
- const container=document.getElementById("ownerBankDetails");
- const settings=[
-  ["CBE","owner_cbe_account_name","owner_cbe_account_number"],
-  ["Bank of Abyssinia","owner_boa_account_name","owner_boa_account_number"],
-  ["Awash Bank","owner_awash_account_name","owner_awash_account_number"],
-  ["Telebirr","owner_telebirr_account_name","owner_telebirr_account_number"]
- ];
- container.innerHTML='<div class="deposit-card"><h3>Registered Payment Accounts</h3><p>Loading the company\'s current payment details...</p></div>';
- try{
-  const keys=settings.flatMap(item=>[item[1],item[2]]);
-  const {data,error}=await supabaseClient.from("app_settings").select("key_name,setting_value").in("key_name",keys);
-  if(error)throw error;
-  const values=Object.fromEntries((data||[]).map(row=>[row.key_name,row.setting_value]));
-  const cards=settings.map(([label,nameKey,numberKey])=>{
-   const accountName=values[nameKey]||"";
-   const accountNumber=values[numberKey]||"";
-   if(!accountName&&!accountNumber)return "";
-   const safeLabel=escapeHtml(label);
-   const safeName=escapeHtml(accountName);
-   const safeNumber=escapeHtml(accountNumber);
-   const copyButton=accountNumber?`<div class="bank-number"><strong>${safeNumber}</strong><button class="copy-btn" onclick="copyText('${String(accountNumber).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}',this)">COPY</button></div>`:"<p>Account number not configured.</p>";
-   return `<div class="deposit-card"><h3>${safeLabel}</h3>${accountName?`<p>Account Name: <strong>${safeName}</strong></p>`:""}<p>Account Number:</p>${copyButton}</div>`;
-  }).filter(Boolean);
-  container.innerHTML=cards.length?cards.join(""):'<div class="deposit-card"><h3>Payment Accounts Unavailable</h3><p>The company payment accounts have not been configured yet. Please contact customer service.</p></div>';
- }catch(error){
-  console.error("Owner bank details error:",error);
-  container.innerHTML='<div class="deposit-card"><h3>Unable to Load Payment Details</h3><p>Please refresh the page or contact customer service.</p></div>';
- }
+const plans = {
+  1: { payment: 500, daily: 22, days: 46 },
+  2: { payment: 1000, daily: 44, days: 46 },
+  3: { payment: 2000, daily: 88, days: 50 },
+  4: { payment: 7000, daily: 308, days: 50 },
+  5: { payment: 10000, daily: 440, days: 50 },
+  6: { payment: 25000, daily: 1100, days: 50 },
+  7: { payment: 60000, daily: 2640, days: 50 },
+  8: { payment: 75000, daily: 3300, days: 50 }
+};
+
+let currentUser = null;
+let currentLevelNum = 0;
+let availableBalance = 0;
+let toastTimer = null;
+let pendingPurchaseResolver = null;
+
+function formatETB(amount) {
+  return Number(amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ETB";
 }
 
-function purchaseLevel(level){
- if(!plans[level])return;selectedLevel=level;const plan=plans[level];
- loadOwnerBankDetails();
- document.getElementById("page").style.display="none";document.getElementById("complaintPage").style.display="none";document.getElementById("depositPage").style.display="block";
- document.getElementById("depositLevel").textContent="LEVEL "+level;document.getElementById("depositAmount").textContent=plan.payment.toLocaleString()+" ETB";
- document.getElementById("depositForm").reset();document.getElementById("fileName").textContent="No screenshot selected";showFormMessage("","");
- const message="Hello Customer Service. I am "+(currentUser.phone||"a member")+". I have selected VIP Level "+level+" with an activation payment of "+plan.payment+" ETB. Please assist me with payment confirmation.";
- window.scrollTo(0,0);
+function showToast(message, isError = false) {
+  const toast = document.getElementById("copyToast");
+  document.getElementById("toastMessage").textContent = message;
+  document.getElementById("toastIcon").textContent = isError ? "!" : "✓";
+  toast.classList.toggle("error", isError);
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
 }
-function backToMembership(){document.getElementById("depositPage").style.display="none";document.getElementById("page").style.display="block";window.scrollTo(0,0)}
-function openComplaintCenter(){
- document.getElementById("page").style.display="none";
- document.getElementById("depositPage").style.display="none";
- document.getElementById("complaintPage").style.display="block";
- document.getElementById("supportOptions").style.display="grid";
- document.getElementById("complaintContent").style.display="none";
- document.getElementById("complaintForm").reset();
- showComplaintMessage("","");
- loadComplaintHistory();
- window.scrollTo(0,0);
-}
-function openComplaintForm(){
- document.getElementById("supportOptions").style.display="none";
- document.getElementById("complaintContent").style.display="block";
- document.getElementById("complaintForm").reset();
- showComplaintMessage("","");
- window.scrollTo(0,0);
-}
-function backToSupportOptions(){
- document.getElementById("complaintContent").style.display="none";
- document.getElementById("supportOptions").style.display="grid";
- window.scrollTo(0,0);
-}
-function backFromComplaint(){
- document.getElementById("complaintPage").style.display="none";
- document.getElementById("page").style.display="block";
- window.scrollTo(0,0);
-}
-document.getElementById("depositScreenshot").addEventListener("change",function(){const file=this.files[0];document.getElementById("fileName").textContent=file?"Selected: "+file.name:"No screenshot selected"});
-function showFormMessage(type,message){const box=document.getElementById("formMessage");box.className="form-message";if(!message){box.textContent="";return}box.textContent=message;box.classList.add(type==="success"?"form-success":"form-error")}
-function showComplaintMessage(type,message){const box=document.getElementById("complaintMessageBox");box.className="form-message";if(!message){box.textContent="";return}box.textContent=message;box.classList.add(type==="success"?"form-success":"form-error")}
-function showToast(message,isError=false){const toast=document.getElementById("copyToast");document.getElementById("toastMessage").textContent=message;document.getElementById("toastIcon").textContent=isError?"!":"✓";toast.classList.toggle("error",isError);toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600)}
-async function copyText(value,button){
- try{
-  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
-  else{const input=document.createElement("textarea");input.value=value;input.style.position="fixed";input.style.opacity="0";document.body.appendChild(input);input.select();const copied=document.execCommand("copy");input.remove();if(!copied)throw new Error("Copy unavailable")}
-  const originalText=button.textContent;button.textContent="COPIED ✓";button.classList.add("copied");showToast("Account number copied successfully!");
-  setTimeout(()=>{button.textContent=originalText;button.classList.remove("copied")},2200);
- }catch(error){console.error("Copy error:",error);showToast("Unable to copy. Please copy the number manually.",true)}
-}
-function setSubmitLoading(isLoading){const button=document.getElementById("submitDeposit");button.disabled=isLoading;button.setAttribute("aria-busy",String(isLoading));button.classList.toggle("is-loading",isLoading);button.innerHTML=isLoading?'<span class="submit-spinner" aria-hidden="true"></span><span>SUBMITTING...</span>':'<span>SUBMIT DEPOSIT FOR VERIFICATION</span>'}
 
-document.getElementById("depositForm").addEventListener("submit",async function(event){
- event.preventDefault();const submitButton=document.getElementById("submitDeposit");if(submitButton.disabled)return;
- if(!currentUser){showFormMessage("error","Please log in again before submitting.");return}
- if(!selectedLevel||!plans[selectedLevel]){showFormMessage("error","Please select a membership level first.");return}
- const ftCode=document.getElementById("ftCode").value.trim(),file=document.getElementById("depositScreenshot").files[0];
- if(!ftCode){showFormMessage("error","Please enter your FT transaction code.");return}
- if(!file){showFormMessage("error","Please upload your deposit screenshot.");return}
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){showFormMessage("error","Please upload a JPG, PNG or WEBP image.");return}
- if(file.size>5*1024*1024){showFormMessage("error","Your screenshot must be smaller than 5 MB.");return}
- setSubmitLoading(true);showFormMessage("","");
- try{
-  const extension=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-  const filePath=currentUser.id+"/"+Date.now()+"_"+crypto.randomUUID()+"."+extension;
-  const {error:uploadError}=await supabaseClient.storage.from("deposit-proofs").upload(filePath,file,{contentType:file.type,upsert:false});
-  if(uploadError)throw uploadError;
-  const {error:insertError}=await supabaseClient.from("deposit_submissions").insert({user_id:currentUser.id,membership_level:selectedLevel,amount:plans[selectedLevel].payment,ft_code:ftCode,screenshot_path:filePath,status:"pending"});
-  if(insertError)throw insertError;
-  showFormMessage("success","Your deposit confirmation was submitted successfully. Your payment is now pending verification. Please wait for customer service to review it.");
-  document.getElementById("depositForm").reset();document.getElementById("fileName").textContent="No screenshot selected";
- }catch(error){console.error("Deposit submission error:",error);showFormMessage("error","Submission failed: "+(error.message||"Please try again or contact customer service."))}
- finally{setSubmitLoading(false)}
+function goToDashboard(event) {
+  if (event) event.preventDefault();
+  try {
+    const targetUrl = new URL("dashboard.html", window.location.href).href;
+    window.location.assign(targetUrl);
+  } catch (_e) {
+    window.location.href = "dashboard.html";
+  }
+}
+
+document.getElementById("backToDashboardBtn")?.addEventListener("click", goToDashboard);
+
+function askPurchaseConfirm(level, plan) {
+  return new Promise(resolve => {
+    pendingPurchaseResolver = resolve;
+    const totalProjected = plan.daily * plan.days;
+    const remainingAfter = Math.max(0, Number((availableBalance - plan.payment).toFixed(2)));
+    document.getElementById("purchaseTitle").textContent = "Activate VIP Level " + level;
+    document.getElementById("purchaseDesc").textContent = "Confirm activation of this membership tier using your available balance.";
+    document.getElementById("purchaseSummary").innerHTML = `
+      <div class="summary-row"><span>Selected Tier</span><strong>LEVEL ${level}</strong></div>
+      <div class="summary-row"><span>Plan Price</span><strong>${plan.payment.toLocaleString()} ETB</strong></div>
+      <div class="summary-row"><span>Daily Income</span><strong>${plan.daily.toLocaleString()} ETB / day</strong></div>
+      <div class="summary-row"><span>Cycle Duration</span><strong>${plan.days} Days (${totalProjected.toLocaleString()} ETB est.)</strong></div>
+      <div class="summary-row"><span>Balance After Purchase</span><strong>${formatETB(remainingAfter)}</strong></div>
+    `;
+    const modal = document.getElementById("purchaseModal");
+    modal.classList.add("show");
+    document.body.classList.add("modal-open");
+  });
+}
+
+function finishPurchaseConfirm(result) {
+  const modal = document.getElementById("purchaseModal");
+  modal.classList.remove("show");
+  document.body.classList.remove("modal-open");
+  if (pendingPurchaseResolver) {
+    const fn = pendingPurchaseResolver;
+    pendingPurchaseResolver = null;
+    fn(result);
+  }
+}
+
+document.getElementById("cancelPurchaseBtn")?.addEventListener("click", () => finishPurchaseConfirm(false));
+document.getElementById("confirmPurchaseBtn")?.addEventListener("click", () => finishPurchaseConfirm(true));
+document.getElementById("purchaseModal")?.addEventListener("click", e => {
+  if (e.target.id === "purchaseModal") finishPurchaseConfirm(false);
 });
 
-document.getElementById("complaintForm").addEventListener("submit",async function(event){
- event.preventDefault();const button=document.getElementById("complaintSubmit");if(button.disabled)return;
- if(!currentUser){showComplaintMessage("error","Your session has expired. Please log in again.");return}
- const category=document.getElementById("complaintCategory").value;
- const subject=document.getElementById("complaintSubject").value.trim();
- const message=document.getElementById("complaintMessage").value.trim();
- if(!category||!subject||!message){showComplaintMessage("error","Please complete the category, subject and complaint details.");return}
- button.disabled=true;button.textContent="SUBMITTING SECURELY...";showComplaintMessage("","");
- try{
-  const {error}=await supabaseClient.from("member_complaints").insert({user_id:currentUser.id,category,subject,message,status:"OPEN"});
-  if(error)throw error;
-  showComplaintMessage("success","Your complaint has been submitted securely. Management will review it. You can track its status below.");
-  document.getElementById("complaintForm").reset();await loadComplaintHistory();
- }catch(error){console.error("Complaint submission error:",error);showComplaintMessage("error","Could not submit your complaint: "+(error.message||"Please try again."))}
- finally{button.disabled=false;button.textContent="SUBMIT COMPLAINT SECURELY"}
+async function fetchAvailableBalance(userId) {
+  const { data: balRow, error: balErr } = await supabaseClient
+    .from("member_balances")
+    .select("balance")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (!balErr && balRow && typeof balRow.balance !== "undefined" && balRow.balance !== null) {
+    return Math.max(0, Number(Number(balRow.balance).toFixed(2)));
+  }
+
+  const { data: bonus, error: bonusError } = await supabaseClient
+    .from("welcome_bonus_credits")
+    .select("amount,status")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (bonusError) console.warn("Bonus lookup:", bonusError);
+
+  const { data: deposits, error: depError } = await supabaseClient
+    .from("payment_requests")
+    .select("amount,status")
+    .or("member_id.eq." + userId + ",user_id.eq." + userId)
+    .eq("request_type", "Deposit")
+    .eq("status", "APPROVED");
+  if (depError) console.warn("Approved deposits lookup:", depError);
+
+  const bonusAmount = (bonus && String(bonus.status).toUpperCase() === "CREDITED") ? Number(bonus.amount || 0) : 0;
+  const approvedDeposits = (deposits || []).reduce((sum, row) => sum + Number(row.amount || 0), 0);
+  return Math.max(0, Number((bonusAmount + approvedDeposits).toFixed(2)));
+}
+
+async function loadMembership(isManualSync = false) {
+  const syncBtn = document.getElementById("refreshBalanceBtn");
+  if (isManualSync && syncBtn) {
+    syncBtn.disabled = true;
+    syncBtn.textContent = "SYNCING...";
+  }
+  try {
+    const { data: { session }, error: authError } = await supabaseClient.auth.getSession();
+    if (authError || !session) {
+      window.location.replace("index.html");
+      return;
+    }
+    currentUser = session.user;
+
+    const { data: member, error } = await supabaseClient
+      .from("Members")
+      .select("membership_level,account_status")
+      .eq("id", session.user.id)
+      .maybeSingle();
+    if (error) throw error;
+
+    const rawLevel = Number(member?.membership_level);
+    currentLevelNum = (Number.isInteger(rawLevel) && rawLevel >= 1 && rawLevel <= 8) ? rawLevel : 0;
+    availableBalance = await fetchAvailableBalance(session.user.id);
+
+    const activeDaily = currentLevelNum > 0 && plans[currentLevelNum] ? plans[currentLevelNum].daily : 0;
+    document.getElementById("currentLevel").textContent = currentLevelNum > 0 ? "LEVEL " + currentLevelNum : "LEVEL 0";
+    document.getElementById("membershipStatus").textContent = "Account status: " + (member?.account_status || "Active");
+    document.getElementById("availableBalance").textContent = formatETB(availableBalance);
+    document.getElementById("activeDailyRate").textContent = formatETB(activeDaily) + " / day";
+
+    renderPlans();
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("page").style.display = "block";
+    if (isManualSync) showToast("Balance & VIP tier synced.");
+  } catch (err) {
+    console.error(err);
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("error").style.display = "block";
+  } finally {
+    if (syncBtn) {
+      syncBtn.disabled = false;
+      syncBtn.textContent = "↻ SYNC BALANCE";
+    }
+  }
+}
+
+function renderPlans() {
+  const container = document.getElementById("levels");
+  container.innerHTML = "";
+  for (let level = 1; level <= 8; level++) {
+    const plan = plans[level];
+    const isOwned = currentLevelNum === level;
+    const canAfford = availableBalance >= plan.payment;
+    const totalProjected = plan.daily * plan.days;
+    const roiPct = Math.round((totalProjected / plan.payment) * 100);
+    const shortfall = Math.max(0, Number((plan.payment - availableBalance).toFixed(2)));
+
+    const btnClass = isOwned ? "purchase-btn owned" : "purchase-btn";
+    const btnLabel = isOwned ? "✓ PURCHASED (ACTIVE)" : (canAfford ? "ACTIVATE LEVEL " + level : "INSUFFICIENT BALANCE");
+    const disabledAttr = (isOwned || !canAfford) ? "disabled" : "";
+
+    let statusBadgeHtml = "";
+    if (isOwned) {
+      statusBadgeHtml = `<div class="shortfall-note ok">✓ Active VIP Tier on your account</div>`;
+    } else if (!canAfford) {
+      statusBadgeHtml = `<div class="shortfall-note">Shortfall: ${formatETB(shortfall)} needed</div>`;
+    } else {
+      statusBadgeHtml = `<div class="shortfall-note ok">✓ Covered by your available balance</div>`;
+    }
+
+    container.innerHTML += `
+      <div class="level ${isOwned ? "active-tier" : ""}">
+        <div class="level-top">
+          <span class="level-tag">MEMBERSHIP PLAN</span>
+          <span class="roi-badge">${roiPct}% Est. Cycle</span>
+        </div>
+        <h3>LEVEL ${level}</h3>
+        <div class="detail"><span>Plan Price</span><strong>${plan.payment.toLocaleString()} ETB</strong></div>
+        <div class="detail"><span>Daily Income</span><strong>${plan.daily.toLocaleString()} ETB</strong></div>
+        <div class="detail"><span>Duration</span><strong>${plan.days} Days</strong></div>
+        <div class="detail"><span>Est. Total Cycle</span><strong>${totalProjected.toLocaleString()} ETB</strong></div>
+        ${statusBadgeHtml}
+        <div class="level-spacer"></div>
+        <button type="button" class="${btnClass}" ${disabledAttr} onclick="purchaseLevel(${level}, this)">${btnLabel}</button>
+      </div>`;
+  }
+}
+
+async function purchaseLevel(level, buttonEl) {
+  if (!currentUser || !plans[level]) return;
+  const plan = plans[level];
+
+  if (availableBalance < plan.payment) {
+    showToast("Need " + formatETB(plan.payment - availableBalance) + " more to activate Level " + level + ".", true);
+    return;
+  }
+
+  const confirmed = await askPurchaseConfirm(level, plan);
+  if (!confirmed) return;
+
+  if (buttonEl) {
+    buttonEl.disabled = true;
+    buttonEl.textContent = "ACTIVATING...";
+  }
+
+  try {
+    const { error: memberErr } = await supabaseClient
+      .from("Members")
+      .update({ membership_level: level })
+      .eq("id", currentUser.id);
+    if (memberErr) throw memberErr;
+
+    const today = new Date().toISOString().slice(0, 10);
+    const { error: subErr } = await supabaseClient
+      .from("member_memberships")
+      .upsert({
+        user_id: currentUser.id,
+        level,
+        price: plan.payment,
+        daily_income: plan.daily,
+        duration_days: plan.days,
+        started_at: new Date().toISOString(),
+        last_credited_date: today,
+        status: "ACTIVE"
+      }, { onConflict: "user_id" });
+    if (subErr) console.warn("Membership schedule record:", subErr);
+
+    currentLevelNum = level;
+    const activeDaily = plans[currentLevelNum].daily;
+    document.getElementById("currentLevel").textContent = "LEVEL " + level;
+    document.getElementById("activeDailyRate").textContent = formatETB(activeDaily) + " / day";
+    renderPlans();
+    showToast("VIP Level " + level + " activated successfully!");
+  } catch (err) {
+    console.error("Purchase failed:", err);
+    showToast("Could not complete activation: " + (err.message || "Try again."), true);
+    renderPlans();
+  }
+}
+
+function logout() {
+  const modal = document.getElementById("logoutModal");
+  if (!modal) return;
+  modal.classList.add("show");
+  document.body.classList.add("modal-open");
+  document.getElementById("cancelLogout")?.focus();
+}
+function closeLogoutModal() {
+  const modal = document.getElementById("logoutModal");
+  if (modal) modal.classList.remove("show");
+  document.body.classList.remove("modal-open");
+}
+async function confirmLogout() {
+  const button = document.getElementById("confirmLogout");
+  button.disabled = true;
+  button.textContent = "SIGNING OUT...";
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) throw error;
+    window.location.replace("index.html");
+  } catch (error) {
+    console.error("Logout error:", error);
+    closeLogoutModal();
+    showToast("Unable to log out. Please try again.", true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "YES, LOG OUT";
+  }
+}
+document.getElementById("logoutModal")?.addEventListener("click", event => {
+  if (event.target.id === "logoutModal") closeLogoutModal();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    finishPurchaseConfirm(false);
+    closeLogoutModal();
+  }
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && currentUser) {
+    loadMembership(false);
+  }
 });
 
-async function loadComplaintHistory(){
- const box=document.getElementById("complaintHistory");
- if(!currentUser){box.innerHTML='<div class="empty-complaints">Please log in to view your complaints.</div>';return}
- box.innerHTML='<div class="empty-complaints">Loading your complaint history...</div>';
- try{
-  const {data,error}=await supabaseClient.from("member_complaints").select("id,category,subject,message,status,management_note,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20);
-  if(error)throw error;
-  if(!data||!data.length){box.innerHTML='<div class="empty-complaints">You have not submitted any complaints yet.</div>';return}
-  box.innerHTML=data.map(item=>{
-   const status=String(item.status||"OPEN").toUpperCase();
-   const statusClass=status==="RESOLVED"?"resolved":status==="CLOSED"?"closed":status==="IN_REVIEW"?"review":"";
-   const date=item.created_at?new Date(item.created_at).toLocaleString():"";
-   const note=item.management_note?`<p style="margin-top:8px"><strong>Management response:</strong> ${escapeHtml(item.management_note)}</p>`:"";
-   return `<article class="complaint-item"><div class="complaint-item-head"><strong>${escapeHtml(item.category)} · ${escapeHtml(item.subject)}</strong><span class="status-pill ${statusClass}">${escapeHtml(status.replace("_"," "))}</span></div><p>${escapeHtml(item.message)}</p><p style="margin-top:7px;font-size:10px;color:#94A3B8">${escapeHtml(date)}</p>${note}</article>`;
-  }).join("");
- }catch(error){console.error("Complaint history error:",error);box.innerHTML='<div class="empty-complaints">Unable to load complaint history. Please refresh and try again.</div>'}
-}
-function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
-function logout(){
- const modal=document.getElementById("logoutModal");
- if(!modal)return;
- modal.classList.add("show");
- document.body.classList.add("modal-open");
- document.getElementById("cancelLogout")?.focus();
-}
-function closeLogoutModal(){
- const modal=document.getElementById("logoutModal");
- if(modal)modal.classList.remove("show");
- document.body.classList.remove("modal-open");
-}
-async function confirmLogout(){
- const button=document.getElementById("confirmLogout");
- button.disabled=true;
- button.textContent="SIGNING OUT...";
- try{
-  const {error}=await supabaseClient.auth.signOut();
-  if(error)throw error;
-  window.location.replace("index.html");
- }catch(error){
-  console.error("Logout error:",error);
-  closeLogoutModal();
-  showToast("Unable to log out. Please try again.",true);
- }finally{
-  button.disabled=false;
-  button.textContent="YES, LOG OUT";
- }
-}
-document.getElementById("logoutModal")?.addEventListener("click",event=>{
- if(event.target.id==="logoutModal")closeLogoutModal();
-});
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape")closeLogoutModal();
-});
 loadMembership();
 </script>
 </body>
