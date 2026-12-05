@@ -8,8 +8,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#07172f;--navy2:#102b50;--blue:#1769e0;--blue2:#3b82f6;--gold:#d8bd79;--bg:#f3f6fb;--ink:#1c2b42;--muted:#8190a5;--line:#e6ebf3;--white:#fff;--green:#13845b;--red:#c33c4b;--amber:#a87516;--shadow:0 12px 35px rgba(12,35,69,.07)}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
-body{background:var(--bg);color:var(--ink);min-height:100vh}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .app{min-height:100vh}
@@ -60,33 +60,99 @@ button{cursor:pointer}
 .field textarea{min-height:85px;resize:vertical;line-height:1.5}
 .field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e014}
 .search{min-width:190px;max-width:340px}
-.btn{border:0;border-radius:9px;padding:10px 13px;background:linear-gradient(110deg,#102b50,#1769e0);color:white;font-size:10px;font-weight:800;letter-spacing:.3px}
-.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(110deg,#102b50,#1769e0);color:white;font-size:10px;font-weight:800;letter-spacing:.4px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:transform .12s ease,filter .15s ease,opacity .15s ease}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.65;cursor:not-allowed}
 .btn.secondary{background:#f1f5fb;color:#35506f;border:1px solid #dce5f0}.btn.gold{background:linear-gradient(110deg,#8b6b2f,#d4b66b);color:#fff}.btn.danger{background:#fff0f1;color:#b42332;border:1px solid #f5cbd0}.btn.success{background:#e8f7ef;color:#13734e;border:1px solid #c4ead5}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
 table{width:100%;border-collapse:collapse;min-width:620px}
 th{background:#f7f9fc;color:#7b899c;text-align:left;font-size:9px;letter-spacing:.7px;padding:12px;font-weight:800;white-space:nowrap}
 td{padding:12px;border-top:1px solid #edf1f6;font-size:11px;color:#35465d;vertical-align:middle}
 td strong{color:#142b4b}td small{display:block;color:#93a0b1;margin-top:4px;font-size:10px}
-.status{display:inline-block;padding:5px 8px;border-radius:30px;font-size:9px;font-weight:800;background:#eef2f7;color:#66758a;white-space:nowrap}
-.status.pending,.status.in_review{background:#fff5dc;color:#986b10}.status.approved,.status.resolved,.status.active,.status.published{background:#e5f7ed;color:#14744d}.status.rejected,.status.closed,.status.banned{background:#fff0f1;color:#b42332}.status.draft,.status.suspended{background:#eef2f7;color:#66758a}
-.actions{display:flex;gap:6px;flex-wrap:wrap}.actions .btn{padding:7px 9px;font-size:9px}
-.empty{padding:28px;text-align:center;color:#8492a5;font-size:12px;line-height:1.7}
+.status{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:30px;font-size:9px;font-weight:800;letter-spacing:.6px;background:#eef2f7;color:#66758a;white-space:nowrap;flex-shrink:0}
+.status.pending,.status.in_review{background:#fff6df;color:#9a6708;border:1px solid #f3dc9c}.status.approved,.status.resolved,.status.active,.status.published{background:#e6f8ee;color:#11744c;border:1px solid #b8e8cd}.status.rejected,.status.declined,.status.closed,.status.banned{background:#fff0f2;color:#b42332;border:1px solid #f5c2c8}.status.draft,.status.suspended{background:#eef2f7;color:#66758a}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.actions.three{grid-template-columns:repeat(3,1fr)}
+.actions .btn{width:100%;min-height:42px;padding:10px 12px;font-size:10px;border-radius:11px;letter-spacing:.6px}
+.empty{padding:32px;text-align:center;color:#8492a5;font-size:12px;line-height:1.7}
 .notice{padding:12px 14px;border-radius:10px;background:#f1f6ff;border:1px solid #dce9ff;color:#526b8b;font-size:11px;line-height:1.65;margin:12px 0}
 .notice.warn{background:#fff8e8;border-color:#f2e1b6;color:#88641e}
-.feedback{font-size:11px;line-height:1.6;margin-top:10px;color:#526b8b;min-height:16px}
+.feedback{font-size:11px;line-height:1.6;margin-top:8px;margin-bottom:10px;color:#13734e;font-weight:700;min-height:16px}
+.feedback.err{color:#b42332}
 .split-form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}
-.card-list{display:grid;gap:10px}
-.record{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
-.record-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.record h4{font-size:12px;color:var(--navy);margin-bottom:5px}.record p{font-size:11px;color:#64748b;line-height:1.65;margin-top:5px;overflow-wrap:anywhere}
-.record textarea{width:100%;margin:10px 0;border:1px solid #dce4ef;border-radius:8px;padding:10px;font-size:11px;min-height:55px}
+.card-list{display:grid;gap:14px}
+
+.record,.lux-record{border:1px solid #dbe4f0;border-left:4px solid #d8bd79;border-radius:16px;padding:17px;background:linear-gradient(180deg,#ffffff 0%,#f9fbff 100%);box-shadow:0 10px 26px rgba(10,29,58,.055);position:relative;overflow:hidden;transition:opacity .2s ease,transform .2s ease}
+.record.approved,.lux-record.approved{border-left-color:#13845b}
+.record.rejected,.lux-record.rejected{border-left-color:#c33c4b}
+.record-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.record h4,.lux-record h4{font-size:15px;color:var(--navy);font-weight:800;letter-spacing:-.2px;line-height:1.35}
+.record p,.lux-record p{font-size:11px;color:#64748b;line-height:1.6;margin-top:4px;overflow-wrap:anywhere}
+
+.member-meta-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.lux-member-tag{display:inline-flex;align-items:center;gap:6px;background:#f1f5fb;border:1px solid #dce6f3;color:#1c3557;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;max-width:100%}
+.uuid-pill{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:700;color:#486284;background:#fff;border:1px solid #d5e1f0;padding:2px 6px;border-radius:6px;cursor:pointer}
+.uuid-pill:hover{border-color:#1769e0;color:#1769e0}
+.meta-time{display:flex;align-items:center;gap:6px;font-size:11px;color:#73849c;margin-top:7px;font-weight:500}
+
+.note-box-wrap{margin-top:12px;margin-bottom:12px}
+.note-box-label{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:800;letter-spacing:.7px;color:#667892;margin-bottom:5px}
+.note-box-label span{font-weight:600;color:#93a3b8;letter-spacing:0}
+.record textarea,.lux-record textarea{width:100%;margin:0;border:1px solid #d6e1ef;border-radius:11px;padding:10px 12px;font-size:12px;line-height:1.5;min-height:46px;max-height:110px;resize:none;background:#f7faff;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;display:block}
+.record textarea::placeholder,.lux-record textarea::placeholder{color:#8fa0b5;font-size:12px;font-weight:400}
+.record textarea:focus,.lux-record textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px #1769e014}
+
+.lux-desk-banner{background:linear-gradient(125deg,#07172f 0%,#102b50 58%,#184275 100%);border:1px solid #d8bd7966;border-radius:18px;padding:22px 24px;color:#fff;margin-bottom:18px;box-shadow:0 16px 36px rgba(7,23,47,.16);position:relative;overflow:hidden}
+.lux-desk-banner:after{content:"";position:absolute;right:-40px;top:-70px;width:190px;height:190px;border-radius:50%;border:1px solid #d8bd7933;box-shadow:0 0 0 22px #d8bd790a}
+.lux-desk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.lux-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#d8bd791f;border:1px solid #d8bd7966;color:#ebd394;font-size:9px;font-weight:800;letter-spacing:1.4px;margin-bottom:10px}
+.lux-desk-banner h2{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:6px}
+.lux-desk-banner p{font-size:12px;color:#d2dfef;line-height:1.6;max-width:640px}
+.lux-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;position:relative;z-index:1}
+.lux-stat{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:12px;padding:11px 14px}
+.lux-stat span{display:block;font-size:9px;letter-spacing:1px;color:#c9d6e8;font-weight:800}
+.lux-stat strong{display:block;font-size:18px;color:#fff;margin-top:4px;font-weight:800}
+.bank-card-box{margin-top:12px;padding:12px;border-radius:13px;background:linear-gradient(135deg,#f3f7fd,#edf3fb);border:1px solid #dce6f5;display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:9px}
+.bank-card-box div{background:#fff;border:1px solid #e4ecf7;border-radius:10px;padding:10px 12px}
+.bank-card-box span{display:block;font-size:9px;font-weight:800;letter-spacing:.8px;color:#73849c;margin-bottom:3px}
+.bank-card-box strong{font-size:12px;color:#0e2544;overflow-wrap:anywhere;letter-spacing:.2px}
+.lux-sync-note{display:flex;align-items:center;gap:7px;font-size:10px;color:#355378;background:#eef5ff;border:1px solid #d5e6ff;padding:8px 11px;border-radius:9px;margin-top:11px;line-height:1.45}
+.btn.approve-lux{background:linear-gradient(115deg,#0d6645,#179666);color:#fff;box-shadow:0 6px 15px rgba(19,132,91,.22)}
+.btn.decline-lux{background:linear-gradient(115deg,#9b2331,#cf3b4d);color:#fff;box-shadow:0 6px 15px rgba(195,60,75,.18)}
+.lux-filter-pills{display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:14px;background:linear-gradient(135deg,#0b1f3d,#13335e);border:1px solid #d8bd7966;box-shadow:0 8px 22px rgba(7,23,47,.14);flex-wrap:wrap}
+.lux-filter-pill{border:1px solid transparent;background:transparent;color:#d6e2f3;padding:8px 14px;border-radius:10px;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;transition:all .18s ease;white-space:nowrap}
+.lux-filter-pill:hover{color:#fff;background:rgba(255,255,255,.08)}
+.lux-filter-pill.active{background:linear-gradient(120deg,#d8bd79,#ebd394);color:#07172f;border-color:#f5e4b5;box-shadow:0 4px 12px rgba(216,189,121,.35)}
+.btn.refresh-gold{background:linear-gradient(115deg,#b59247,#dfc37d);color:#091a33;border:1px solid #ebd59c;padding:10px 15px;border-radius:11px;font-weight:900;letter-spacing:.6px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+
+/* Luxury Action Modal & Toast */
+.lux-modal-backdrop{position:fixed;inset:0;background:rgba(5,16,34,.62);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
+.lux-modal-backdrop.open{display:flex;animation:fade .16s ease}
+.lux-modal{width:min(440px,100%);background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);border:1px solid #d8bd7988;border-radius:20px;padding:22px;box-shadow:0 28px 70px rgba(4,15,34,.35);position:relative;overflow:hidden}
+.lux-modal:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#07172f,#d8bd79,#1769e0)}
+.lux-modal-kicker{font-size:9px;font-weight:800;letter-spacing:1.6px;color:#9b7932;margin-bottom:6px}
+.lux-modal h3{font-size:17px;color:var(--navy);font-weight:800;letter-spacing:-.2px;margin-bottom:6px}
+.lux-modal p{font-size:12px;color:#5c6e87;line-height:1.55}
+.lux-modal-summary{margin:14px 0;padding:12px;border-radius:12px;background:#f2f6fc;border:1px solid #dce6f4;display:grid;gap:7px;font-size:11px}
+.lux-modal-row{display:flex;justify-content:space-between;gap:10px}
+.lux-modal-row span{color:#6f819a;font-weight:700}
+.lux-modal-row strong{color:#0e2544;text-align:right;overflow-wrap:anywhere}
+.lux-modal-actions{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;margin-top:16px}
+.lux-modal-actions .btn{min-height:42px;font-size:10px;letter-spacing:.6px}
+
+.lux-toast{position:fixed;top:16px;right:16px;left:16px;margin:0 auto;max-width:460px;background:linear-gradient(120deg,#07172f,#102b50);color:#fff;border:1px solid #d8bd7988;border-radius:14px;padding:13px 16px;box-shadow:0 18px 40px rgba(7,23,47,.28);display:none;align-items:center;gap:10px;font-size:12px;font-weight:600;z-index:120}
+.lux-toast.show{display:flex;animation:fade .18s ease}
+.lux-toast.success{border-color:#34d39999}
+.lux-toast.error{background:linear-gradient(120deg,#3b0d14,#781826);border-color:#fca5a599}
+.lux-toast-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.lux-toast.success .lux-toast-dot{background:#34d399}
+.lux-toast.error .lux-toast-dot{background:#f87171}
+
 .login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#214b7b,#07172f 60%)}
 .login-card{width:min(440px,100%);background:white;border-radius:19px;padding:28px;box-shadow:0 25px 70px #0005}
 .login-card .brand-mark{background:linear-gradient(135deg,#102b50,#1769e0);color:#e5cf91}
 .login-card h2{font-size:20px;color:var(--navy);margin:15px 0 7px}.login-card p{font-size:12px;color:var(--muted);line-height:1.6}
 #loginError{color:#b42332;margin-top:10px;font-size:11px}
 .loading{text-align:center;padding:35px;color:var(--muted);font-size:12px}
-.mobile-top{display:none}
 .footer{text-align:center;color:#9aa5b4;font-size:10px;padding:25px 0 5px}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}
 @media(max-width:760px){
@@ -101,6 +167,21 @@ td strong{color:#142b4b}td small{display:block;color:#93a0b1;margin-top:4px;font
 </style>
 </head>
 <body>
+<div id="luxToast" class="lux-toast" role="status" aria-live="polite"><span class="lux-toast-dot"></span><span id="luxToastText"></span></div>
+
+<div id="luxModal" class="lux-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="luxModalTitle">
+ <div class="lux-modal">
+  <div class="lux-modal-kicker" id="luxModalKicker">BLUE HORIZON AI · ACTION CONFIRMATION</div>
+  <h3 id="luxModalTitle">Confirm Action</h3>
+  <p id="luxModalDesc">Please review the details below before proceeding.</p>
+  <div class="lux-modal-summary" id="luxModalSummary"></div>
+  <div class="lux-modal-actions">
+   <button type="button" class="btn secondary" id="luxModalCancel">CANCEL</button>
+   <button type="button" class="btn approve-lux" id="luxModalConfirm">CONFIRM</button>
+  </div>
+ </div>
+</div>
+
 <div id="loginScreen" class="login-screen">
  <div class="login-card">
   <div class="brand-mark">BH</div><div class="kicker">BLUE HORIZON AI · SECURE ACCESS</div>
@@ -121,6 +202,7 @@ td strong{color:#142b4b}td small{display:block;color:#93a0b1;margin-top:4px;font
   <button data-page="members"><span class="ico">♙</span>Members</button>
   <button data-page="membership"><span class="ico">♛</span>VIP Levels</button>
   <button data-page="tasks"><span class="ico">✓</span>Tasks</button>
+  <button data-page="submissions"><span class="ico">✦</span>Task Credits</button>
   <button data-page="payments"><span class="ico">◇</span>Payments</button>
   <button data-page="complaints"><span class="ico">✉</span>Complaints</button>
   <button data-page="bank"><span class="ico">▤</span>Bank Changes</button>
@@ -177,6 +259,37 @@ td strong{color:#142b4b}td small{display:block;color:#93a0b1;margin-top:4px;font
   <div class="panel"><div class="panel-head"><h3>Existing Tasks</h3></div><div id="tasksList" class="loading">Loading tasks...</div></div>
  </section>
 
+ <section class="page" id="submissions">
+  <div class="lux-desk-banner">
+   <div class="lux-desk-top">
+    <div>
+     <div class="lux-badge">✦ TASK VERIFICATION & DAILY INCOME CREDIT</div>
+     <h2>Task Submissions & Daily Income</h2>
+     <p>Review member task screenshots and click <strong>CREDIT</strong> to approve the task and automatically add their level daily income to their dashboard.</p>
+    </div>
+    <button class="btn refresh-gold" id="reloadSubmissions">↻ REFRESH SUBMISSIONS</button>
+   </div>
+   <div class="lux-stats">
+    <div class="lux-stat"><span>PENDING REVIEW</span><strong id="subPendingCount">0</strong></div>
+    <div class="lux-stat"><span>CREDITED</span><strong id="subApprovedCount">0</strong></div>
+    <div class="lux-stat"><span>DECLINED</span><strong id="subRejectedCount">0</strong></div>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="panel-head">
+    <div><h3>Submitted Task Proofs</h3><p class="sub">Clicking Credit logs the credit in <code>member_daily_income_credits</code>, adds the level daily income to <code>member_balances</code>, and marks the submission APPROVED.</p></div>
+    <div class="lux-filter-pills" id="submissionFilterGroup" role="tablist" aria-label="Filter task submissions">
+     <button type="button" class="lux-filter-pill active" data-sub-filter="" aria-selected="true">All</button>
+     <button type="button" class="lux-filter-pill" data-sub-filter="PENDING" aria-selected="false">Pending</button>
+     <button type="button" class="lux-filter-pill" data-sub-filter="APPROVED" aria-selected="false">Credited</button>
+     <button type="button" class="lux-filter-pill" data-sub-filter="REJECTED" aria-selected="false">Declined</button>
+    </div>
+   </div>
+   <div class="feedback" id="submissionFeedback" role="status"></div>
+   <div id="taskSubmissionsList" class="card-list"><div class="loading">Loading task submissions...</div></div>
+  </div>
+ </section>
+
  <section class="page" id="payments">
   <div class="page-head"><div><h1>Payment Review Center</h1><p>Review deposits and withdrawals. Approve or reject requests with a written management note.</p></div><button class="btn secondary" id="reloadPayments">↻ REFRESH</button></div>
   <div class="notice warn">Approval changes the request status in the database. It does not initiate a bank transfer. Verify the actual transfer independently before marking a withdrawal as approved.</div>
@@ -189,8 +302,34 @@ td strong{color:#142b4b}td small{display:block;color:#93a0b1;margin-top:4px;font
  </section>
 
  <section class="page" id="bank">
-  <div class="page-head"><div><h1>Bank Account Change Requests</h1><p>Review member requests to change saved bank account details.</p></div><button class="btn secondary" id="reloadBank">↻ REFRESH</button></div>
-  <div class="panel"><div id="bankRequestsList" class="card-list"><div class="loading">Loading bank change requests...</div></div></div>
+  <div class="lux-desk-banner">
+   <div class="lux-desk-top">
+    <div>
+     <div class="lux-badge">✦ EXECUTIVE BANK VERIFICATION DESK</div>
+     <h2>Member Bank Account Change Requests</h2>
+     <p>Approve to automatically update the member's registered bank account on their dashboard, or decline with a management note.</p>
+    </div>
+    <button class="btn refresh-gold" id="reloadBank">↻ REFRESH REQUESTS</button>
+   </div>
+   <div class="lux-stats">
+    <div class="lux-stat"><span>PENDING REVIEW</span><strong id="bankPendingCount">0</strong></div>
+    <div class="lux-stat"><span>APPROVED</span><strong id="bankApprovedCount">0</strong></div>
+    <div class="lux-stat"><span>DECLINED</span><strong id="bankRejectedCount">0</strong></div>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="panel-head">
+    <div><h3>Verification Queue</h3><p class="sub">Approving immediately syncs the new bank name, account holder, and account number to the member's profile.</p></div>
+    <select class="search" id="bankFilter" style="max-width:210px">
+     <option value="">All requests</option>
+     <option value="PENDING">Pending only</option>
+     <option value="APPROVED">Approved</option>
+     <option value="REJECTED">Declined</option>
+    </select>
+   </div>
+   <div class="feedback" id="bankFeedback" role="status"></div>
+   <div id="bankRequestsList" class="card-list"><div class="loading">Loading bank change requests...</div></div>
+  </div>
  </section>
 
  <section class="page" id="photos">
@@ -206,15 +345,61 @@ const SUPABASE_URL="https://rcgbrkiwjlgxtlejcjbm.supabase.co";
 const SUPABASE_KEY="sb_publishable_Zm3I2DcH_2JrVtNCMhVtcQ_8aCTRx0A";
 const PROFILE_PHOTO_BUCKET="member-profile-photos";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null, memberRows=[], paymentRows=[], complaintRows=[], taskRows=[], bankRows=[];
+let currentUser=null, memberRows=[], paymentRows=[], complaintRows=[], taskRows=[], bankRows=[], submissionRows=[], activeSubmissionFilter="", toastTimer=null, modalResolver=null;
+const TASK_PROOF_BUCKET="task-proofs";
+const LEVEL_DAILY_INCOME={1:22,2:44,3:88,4:308,5:440,6:1100,7:2640,8:3300};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const dateFmt=v=>v?new Date(v).toLocaleString():"—";
+const dateFmt=v=>v?new Date(v).toLocaleString(undefined,{year:"numeric",month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
 const money=v=>Number(v||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+" ETB";
 const roleOf=u=>String(u?.app_metadata?.role||"").toLowerCase();
-function feedback(id,msg){$(id).textContent=msg}
+
+function showToast(msg,type="info"){
+ const el=$("luxToast"),txt=$("luxToastText");
+ if(!el||!txt)return;
+ txt.textContent=msg;
+ el.className="lux-toast show "+(type||"info");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.className="lux-toast",3400);
+}
+
+function askConfirm({kicker="BLUE HORIZON AI · CONFIRMATION",title="Confirm Action",desc="",rows=[],confirmText="CONFIRM",danger=false}){
+ return new Promise(resolve=>{
+  modalResolver=resolve;
+  $("luxModalKicker").textContent=kicker;
+  $("luxModalTitle").textContent=title;
+  $("luxModalDesc").textContent=desc;
+  $("luxModalSummary").innerHTML=rows.map(r=>'<div class="lux-modal-row"><span>'+esc(r.label)+'</span><strong>'+esc(r.value)+'</strong></div>').join("");
+  const btn=$("luxModalConfirm");
+  btn.textContent=confirmText;
+  btn.className="btn "+(danger?"decline-lux":"approve-lux");
+  $("luxModal").classList.add("open");
+ });
+}
+
+function closeConfirm(result){
+ $("luxModal").classList.remove("open");
+ if(modalResolver){const fn=modalResolver;modalResolver=null;fn(result)}
+}
+
+$("luxModalCancel").addEventListener("click",()=>closeConfirm(false));
+$("luxModalConfirm").addEventListener("click",()=>closeConfirm(true));
+$("luxModal").addEventListener("click",e=>{if(e.target===$("luxModal"))closeConfirm(false)});
+
+function feedback(id,msg,isErr=false){
+ if(!$(id))return;
+ $(id).textContent=msg;
+ $(id).classList.toggle("err",!!isErr);
+}
 function statusPill(s){return '<span class="status '+esc(String(s||"").toLowerCase())+'">'+esc(s||"UNKNOWN")+'</span>'}
-function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));const titles={overview:"Administrator Overview",members:"Member Management",membership:"VIP Membership Management",tasks:"Task Management",payments:"Payment Review Center",complaints:"Customer Support",bank:"Bank Change Requests",photos:"Member Profile Photos"};$("topTitle").textContent=titles[id]||"Administration";if(id==="members")renderMembers();if(id==="payments")renderPayments();if(id==="complaints")renderComplaints();window.scrollTo({top:0,behavior:"smooth"})}
+function copyUid(uid,el){if(!uid)return;navigator.clipboard?.writeText(uid);showToast("Member ID copied to clipboard.","info");if(el){const old=el.textContent;el.textContent="Copied!";setTimeout(()=>el.textContent=old,1200)}}
+function memberBadge(uid,memberMap){
+ const fullId=String(uid||"");
+ const shortUid=fullId.slice(0,8).toUpperCase();
+ const name=memberMap?.get(fullId)||"Registered Member";
+ return '<div class="member-meta-row"><span class="lux-member-tag">♙ '+esc(name)+'</span><button type="button" class="uuid-pill" title="Copy full Member ID: '+esc(fullId)+'" onclick="copyUid(\''+esc(fullId)+'\',this)">ID: '+esc(shortUid)+' ⧉</button></div>';
+}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));const titles={overview:"Administrator Overview",members:"Member Management",membership:"VIP Membership Management",tasks:"Task Management",submissions:"Task Credits & Daily Income",payments:"Payment Review Center",complaints:"Customer Support",bank:"Bank Change Requests",photos:"Member Profile Photos"};$("topTitle").textContent=titles[id]||"Administration";if(id==="members")renderMembers();if(id==="payments")renderPayments();if(id==="complaints")renderComplaints();if(id==="bank")renderBankRequests();if(id==="submissions")renderTaskSubmissions();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.jump)));
 function requireManagement(){if(!currentUser||!["owner","supervisor","admin"].includes(roleOf(currentUser)))throw new Error("Your account is not authorized for administration.")}
@@ -227,7 +412,7 @@ async function signIn(){
   else result=await supabaseClient.auth.signInWithPassword({phone:identity,password});
   if(result.error)throw result.error;
   await checkSession();
- }catch(e){feedback("loginError",e.message||"Sign-in failed.");}
+ }catch(e){feedback("loginError",e.message||"Sign-in failed.",true);}
  finally{$("loginButton").disabled=false;$("loginButton").textContent="SECURE SIGN IN →"}
 }
 async function checkSession(){
@@ -235,18 +420,18 @@ async function checkSession(){
  if(error||!data.user){$("loginScreen").hidden=false;$("app").hidden=true;return}
  currentUser=data.user;
  if(!["owner","supervisor","admin"].includes(roleOf(currentUser))){
-  await supabaseClient.auth.signOut();currentUser=null;feedback("loginError","Access denied. This account does not have an authorized management role.");$("loginScreen").hidden=false;$("app").hidden=true;return;
+  await supabaseClient.auth.signOut();currentUser=null;feedback("loginError","Access denied. This account does not have an authorized management role.",true);$("loginScreen").hidden=false;$("app").hidden=true;return;
  }
  $("loginScreen").hidden=true;$("app").hidden=false;$("roleName").textContent=roleOf(currentUser).toUpperCase();$("adminEmail").textContent=currentUser.email||currentUser.phone||currentUser.id;
  await refreshAll();
 }
 async function refreshAll(){
- try{$("connectionStatus").textContent="Connecting...";await Promise.allSettled([loadMembers(),loadPayments(),loadComplaints(),loadTasks(),loadBankRequests(),loadPhotos()]);$("connectionStatus").textContent="Database connected";$("connectionStatus").className="status active";renderOverview();}
+ try{$("connectionStatus").textContent="Connecting...";await Promise.allSettled([loadMembers(),loadPayments(),loadComplaints(),loadTasks(),loadBankRequests(),loadTaskSubmissions(),loadPhotos()]);$("connectionStatus").textContent="Database connected";$("connectionStatus").className="status active";renderOverview();}
  catch(e){$("connectionStatus").textContent="Connection issue";$("connectionStatus").className="status pending";console.error(e)}
 }
 async function loadMembers(){
  const {data,error}=await supabaseClient.from("Members").select('id, "Full name", membership_level, account_status').order("id",{ascending:false}).limit(500);
- if(error)throw error;memberRows=data||[];renderMembers();renderOverview();
+ if(error)throw error;memberRows=data||[];renderMembers();renderBankRequests();renderPayments();renderComplaints();renderOverview();
 }
 function renderMembers(){
  const q=($("memberSearch")?.value||"").toLowerCase(),f=$("memberStatusFilter")?.value||"";
@@ -260,15 +445,44 @@ async function loadPayments(){
 }
 function renderPayments(){
  const q=($("paymentSearch")?.value||"").toLowerCase(),f=$("paymentFilter")?.value||"";
+ const memberMap=new Map(memberRows.map(m=>[String(m.id),m["Full name"]||"Member"]));
  const rows=paymentRows.filter(x=>(!q||String(x.user_id).toLowerCase().includes(q)||String(x.request_type).toLowerCase().includes(q))&&(!f||String(x.status).toUpperCase()===f));
- $("paymentsList").innerHTML=rows.length?'<div class="card-list">'+rows.map(x=>'<article class="record"><div class="record-top"><div><h4>'+esc(x.request_type)+' · '+money(x.amount)+'</h4><p>Member ID: '+esc(x.user_id)+'</p><p>Method: '+esc(x.payment_method||"Registered bank account")+' · Fee: '+money(x.withdrawal_fee||0)+' · Net: '+money(x.net_amount??x.amount)+'</p><p>Submitted: '+dateFmt(x.created_at)+'</p></div>'+statusPill(x.status)+'</div><textarea id="paymentNote'+Number(x.id)+'" placeholder="Optional management note for the member"></textarea><div class="actions"><button class="btn success" data-payment="'+Number(x.id)+'" data-status="APPROVED">APPROVE</button><button class="btn danger" data-payment="'+Number(x.id)+'" data-status="REJECTED">REJECT</button></div></article>').join("")+'</div>':'<div class="empty">No payment requests match this filter.</div>';
- document.querySelectorAll("[data-payment]").forEach(b=>b.addEventListener("click",()=>reviewPayment(Number(b.dataset.payment),b.dataset.status)));
+ $("paymentsList").innerHTML=rows.length?'<div class="card-list">'+rows.map(x=>{
+  const st=String(x.status||"").toUpperCase();
+  const cardCls=st==="APPROVED"?"approved":(st==="REJECTED"?"rejected":"");
+  return '<article class="record '+cardCls+'"><div class="record-top"><div><h4>'+esc(x.request_type)+' · '+money(x.amount)+'</h4>'+memberBadge(x.user_id,memberMap)+'<div class="meta-time">Submitted: '+dateFmt(x.created_at)+'</div></div>'+statusPill(x.status)+'</div><div class="bank-card-box"><div><span>METHOD</span><strong>'+esc(x.payment_method||"Registered bank")+'</strong></div><div><span>WITHDRAWAL FEE</span><strong>'+money(x.withdrawal_fee||0)+'</strong></div><div><span>NET PAYOUT</span><strong>'+money(x.net_amount??x.amount)+'</strong></div></div><div class="note-box-wrap"><div class="note-box-label">MANAGEMENT NOTE <span>Optional</span></div><textarea id="paymentNote'+Number(x.id)+'" rows="2" placeholder="Add an optional management note for the member..."></textarea></div><div class="actions"><button type="button" class="btn approve-lux" data-payment="'+Number(x.id)+'" data-status="APPROVED">✓ APPROVE</button><button type="button" class="btn decline-lux" data-payment="'+Number(x.id)+'" data-status="REJECTED">✕ REJECT</button></div></article>';
+ }).join("")+'</div>':'<div class="empty">No payment requests match this filter.</div>';
+ document.querySelectorAll("[data-payment]").forEach(b=>b.addEventListener("click",()=>reviewPayment(Number(b.dataset.payment),b.dataset.status,b)));
 }
-async function reviewPayment(id,status){
- requireManagement();const note=$("paymentNote"+id)?.value.trim()||"";
- if(!confirm("Change payment request #"+id+" to "+status+"? Verify the transaction before approving."))return;
- const {error}=await supabaseClient.from("payment_requests").update({status,management_note:note,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",id);
- if(error){alert("Unable to update request: "+error.message);return}await loadPayments();alert("Payment request status updated.");
+async function reviewPayment(id,status,btn){
+ try{
+  requireManagement();
+  const item=paymentRows.find(r=>Number(r.id)===Number(id));
+  const note=$("paymentNote"+id)?.value.trim()||"";
+  const ok=await askConfirm({
+   kicker:"PAYMENT REVIEW · #"+id,
+   title:status==="APPROVED"?"Approve Payment Request":"Reject Payment Request",
+   desc:"Verify the transaction before updating this payment request.",
+   rows:[
+    {label:"Type",value:item?.request_type||"—"},
+    {label:"Amount",value:money(item?.amount||0)},
+    {label:"New Status",value:status},
+    ...(note?[{label:"Note",value:note}]:[])
+   ],
+   confirmText:status==="APPROVED"?"✓ APPROVE":"✕ REJECT",
+   danger:status!=="APPROVED"
+  });
+  if(!ok)return;
+  if(btn){btn.disabled=true;btn.textContent="SAVING...";}
+  const {error}=await supabaseClient.from("payment_requests").update({status,management_note:note,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",id);
+  if(error)throw error;
+  await loadPayments();
+  showToast("Payment request #"+id+" marked as "+status+".","success");
+ }catch(e){
+  showToast("Unable to update request: "+(e.message||"Error"),"error");
+ }finally{
+  if(btn){btn.disabled=false;btn.textContent=status==="APPROVED"?"✓ APPROVE":"✕ REJECT";}
+ }
 }
 async function loadComplaints(){
  const {data,error}=await supabaseClient.from("member_complaints").select("id,user_id,category,subject,message,status,management_note,created_at").order("created_at",{ascending:false}).limit(200);
@@ -276,14 +490,30 @@ async function loadComplaints(){
 }
 function renderComplaints(){
  const q=($("complaintSearch")?.value||"").toLowerCase(),f=$("complaintFilter")?.value||"";
+ const memberMap=new Map(memberRows.map(m=>[String(m.id),m["Full name"]||"Member"]));
  const rows=complaintRows.filter(x=>(!q||[x.subject,x.category,x.user_id].join(" ").toLowerCase().includes(q))&&(!f||String(x.status).toUpperCase()===f));
- $("complaintsList").innerHTML=rows.length?rows.map(x=>'<article class="record"><div class="record-top"><div><h4>'+esc(x.subject||"Member complaint")+'</h4><p>Category: '+esc(x.category||"—")+' · Member: '+esc(x.user_id)+'</p><p>Submitted: '+dateFmt(x.created_at)+'</p></div>'+statusPill(x.status)+'</div><p>'+esc(x.message)+'</p><textarea id="complaintNote'+Number(x.id)+'" placeholder="Write a response or internal note">'+esc(x.management_note||"")+'</textarea><div class="actions"><button class="btn success" data-complaint="'+Number(x.id)+'" data-status="RESOLVED">MARK RESOLVED</button><button class="btn secondary" data-complaint="'+Number(x.id)+'" data-status="IN_REVIEW">IN REVIEW</button><button class="btn danger" data-complaint="'+Number(x.id)+'" data-status="CLOSED">CLOSE</button></div></article>').join(""):'<div class="empty">No complaints match this filter.</div>';
- document.querySelectorAll("[data-complaint]").forEach(b=>b.addEventListener("click",()=>reviewComplaint(Number(b.dataset.complaint),b.dataset.status)));
+ $("complaintsList").innerHTML=rows.length?rows.map(x=>{
+  const st=String(x.status||"").toUpperCase();
+  const cardCls=st==="RESOLVED"?"approved":(st==="CLOSED"?"rejected":"");
+  return '<article class="record '+cardCls+'"><div class="record-top"><div><h4>'+esc(x.subject||"Member complaint")+'</h4>'+memberBadge(x.user_id,memberMap)+'<div class="meta-time">Category: '+esc(x.category||"—")+' · '+dateFmt(x.created_at)+'</div></div>'+statusPill(x.status)+'</div><p style="margin-top:10px;padding:10px 12px;background:#f4f7fc;border:1px solid #e2e9f4;border-radius:10px;color:#27384f">'+esc(x.message)+'</p><div class="note-box-wrap"><div class="note-box-label">RESPONSE / INTERNAL NOTE <span>Visible to member</span></div><textarea id="complaintNote'+Number(x.id)+'" rows="2" placeholder="Write a response or internal note...">'+esc(x.management_note||"")+'</textarea></div><div class="actions three"><button type="button" class="btn approve-lux" data-complaint="'+Number(x.id)+'" data-status="RESOLVED">✓ RESOLVE</button><button type="button" class="btn secondary" data-complaint="'+Number(x.id)+'" data-status="IN_REVIEW">IN REVIEW</button><button type="button" class="btn decline-lux" data-complaint="'+Number(x.id)+'" data-status="CLOSED">✕ CLOSE</button></div></article>';
+ }).join(""):'<div class="empty">No complaints match this filter.</div>';
+ document.querySelectorAll("[data-complaint]").forEach(b=>b.addEventListener("click",()=>reviewComplaint(Number(b.dataset.complaint),b.dataset.status,b)));
 }
-async function reviewComplaint(id,status){
- requireManagement();const note=$("complaintNote"+id)?.value.trim()||"";
- const {error}=await supabaseClient.from("member_complaints").update({status,management_note:note,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",id);
- if(error){alert("Unable to update complaint: "+error.message);return}await loadComplaints();alert("Complaint updated.");
+async function reviewComplaint(id,status,btn){
+ const orig=btn?.textContent||"SAVE";
+ try{
+  requireManagement();
+  const note=$("complaintNote"+id)?.value.trim()||"";
+  if(btn){btn.disabled=true;btn.textContent="SAVING...";}
+  const {error}=await supabaseClient.from("member_complaints").update({status,management_note:note,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",id);
+  if(error)throw error;
+  await loadComplaints();
+  showToast("Complaint #"+id+" updated to "+status.replace("_"," ")+".","success");
+ }catch(e){
+  showToast("Unable to update complaint: "+(e.message||"Error"),"error");
+ }finally{
+  if(btn){btn.disabled=false;btn.textContent=orig;}
+ }
 }
 async function loadTasks(){
  const {data,error}=await supabaseClient.from("tasks").select("id,title,video_url,instructions,deadline,status,created_at,published_at").order("created_at",{ascending:false}).limit(150);
@@ -296,30 +526,295 @@ async function createTask(e){
  if(!payload.title||!payload.instructions)return;
  const now=new Date().toISOString();if(status==="PUBLISHED")payload.published_at=now;
  const {error}=await supabaseClient.from("tasks").insert(payload);
- if(error){feedback("taskFeedback","Task could not be saved: "+error.message);return}
- $("taskForm").reset();feedback("taskFeedback","Task saved successfully.");await loadTasks();
+ if(error){feedback("taskFeedback","Task could not be saved: "+error.message,true);return}
+ $("taskForm").reset();feedback("taskFeedback","Task saved successfully.");showToast("Task saved successfully.","success");await loadTasks();
 }
 async function updateVIP(e){
  e.preventDefault();requireManagement();const id=$("vipMemberId").value.trim(),level=Number($("vipLevel").value);
  if(!id||!level)return;
- if(!confirm("Set this member's VIP membership to Level "+level+"?"))return;
+ const ok=await askConfirm({
+  kicker:"VIP MEMBERSHIP UPDATE",
+  title:"Update Member VIP Level",
+  desc:"Confirm updating this member's VIP membership tier.",
+  rows:[{label:"Member ID",value:id},{label:"New VIP Level",value:"Level "+level}],
+  confirmText:"✓ SAVE LEVEL",
+  danger:false
+ });
+ if(!ok)return;
  const {data,error}=await supabaseClient.from("Members").update({membership_level:level}).eq("id",id).select("id");
- if(error){feedback("vipFeedback","Update failed: "+error.message);return}
- if(!data?.length){feedback("vipFeedback","No member was updated. Check the member ID and permissions.");return}
- feedback("vipFeedback","Membership level updated successfully.");await loadMembers();
+ if(error){feedback("vipFeedback","Update failed: "+error.message,true);return}
+ if(!data?.length){feedback("vipFeedback","No member was updated. Check the member ID and permissions.",true);return}
+ feedback("vipFeedback","Membership level updated successfully.");showToast("VIP level updated to Level "+level+".","success");await loadMembers();
 }
 async function loadBankRequests(){
- const {data,error}=await supabaseClient.from("member_bank_change_requests").select("*").order("created_at",{ascending:false}).limit(100);
+ const {data,error}=await supabaseClient.from("bank_account_change_requests").select("*").order("created_at",{ascending:false}).limit(100);
  if(error){$("bankRequestsList").innerHTML='<div class="empty">Could not load bank requests: '+esc(error.message)+'</div>';return}
  bankRows=data||[];
- $("bankRequestsList").innerHTML=bankRows.length?bankRows.map(x=>'<article class="record"><div class="record-top"><div><h4>'+esc(x.requested_bank_name||"Bank change request")+'</h4><p>Member ID: '+esc(x.user_id)+'</p><p>Account holder: '+esc(x.requested_account_holder||"—")+' · Account ending: '+esc(String(x.requested_account_number||"").slice(-4))+'</p><p>Submitted: '+dateFmt(x.created_at)+'</p><p>Reviewer note: '+esc(x.reviewer_note||"—")+'</p></div>'+statusPill(x.status)+'</div></article>').join(""):'<div class="empty">No bank account change requests found.</div>';
+ renderBankRequests();
 }
+function renderBankRequests(){
+ const pending=bankRows.filter(x=>String(x.status||"PENDING").toUpperCase()==="PENDING").length;
+ const approved=bankRows.filter(x=>String(x.status||"").toUpperCase()==="APPROVED").length;
+ const rejected=bankRows.filter(x=>["REJECTED","DECLINED"].includes(String(x.status||"").toUpperCase())).length;
+ if($("bankPendingCount"))$("bankPendingCount").textContent=pending;
+ if($("bankApprovedCount"))$("bankApprovedCount").textContent=approved;
+ if($("bankRejectedCount"))$("bankRejectedCount").textContent=rejected;
+
+ const f=($("bankFilter")?.value||"").toUpperCase();
+ const rows=bankRows.filter(x=>!f||String(x.status||"PENDING").toUpperCase()===f);
+ const memberMap=new Map(memberRows.map(m=>[String(m.id),m["Full name"]||"Member"]));
+
+ $("bankRequestsList").innerHTML=rows.length?rows.map(x=>{
+  const id=String(x.id);
+  const shortId=id.slice(0,8).toUpperCase();
+  const st=String(x.status||"PENDING").toUpperCase();
+  const cardCls=st==="APPROVED"?"approved":(st==="REJECTED"||st==="DECLINED"?"rejected":"");
+  const bankName=x.requested_bank_name||x.new_bank_name||x.bank_name||"—";
+  const holder=x.requested_account_holder||x.new_account_holder||x.account_holder||x.account_holder_name||"—";
+  const accNum=x.requested_account_number||x.new_account_number||x.account_number||"—";
+  return '<article id="bankCard_'+esc(id)+'" class="lux-record '+cardCls+'"><div class="record-top"><div><h4>'+esc(bankName)+' · Ref #'+esc(shortId)+'</h4>'+memberBadge(x.user_id,memberMap)+'<div class="meta-time">Submitted: '+dateFmt(x.created_at)+(x.reviewed_at?' · Reviewed: '+dateFmt(x.reviewed_at):'')+'</div></div>'+statusPill(st)+'</div><div class="bank-card-box"><div><span>NEW BANK NAME</span><strong>'+esc(bankName)+'</strong></div><div><span>ACCOUNT HOLDER</span><strong>'+esc(holder)+'</strong></div><div><span>NEW ACCOUNT NUMBER</span><strong>'+esc(accNum)+'</strong></div></div><div class="lux-sync-note">✦ Approving automatically syncs this bank account to the member\'s dashboard.</div><div class="note-box-wrap"><div class="note-box-label">SUPERVISOR / ADMIN NOTE <span>Optional</span></div><textarea id="bankNote_'+esc(id)+'" rows="2" placeholder="Add an optional note for the member...">'+esc(x.reviewer_note||"")+'</textarea></div><div class="actions"><button type="button" class="btn approve-lux" data-bank="'+esc(id)+'" data-status="APPROVED">✓ APPROVE</button><button type="button" class="btn decline-lux" data-bank="'+esc(id)+'" data-status="REJECTED">✕ DECLINE</button></div></article>';
+ }).join(""):'<div class="empty">No bank account change requests match this filter.</div>';
+
+ document.querySelectorAll("[data-bank]").forEach(b=>b.addEventListener("click",()=>reviewBankRequest(b.dataset.bank,b.dataset.status,b)));
+}
+async function reviewBankRequest(id,status,btn){
+ const origText=btn?.textContent||(status==="APPROVED"?"✓ APPROVE":"✕ DECLINE");
+ try{
+  requireManagement();
+  const req=bankRows.find(r=>String(r.id)===String(id));
+  if(!req)throw new Error("Request record not found.");
+  const shortId=String(id).slice(0,8).toUpperCase();
+  const note=$("bankNote_"+id)?.value.trim()||"";
+  const bankName=req.requested_bank_name||req.new_bank_name||req.bank_name||"—";
+  const holder=req.requested_account_holder||req.new_account_holder||req.account_holder||req.account_holder_name||"—";
+  const accNum=req.requested_account_number||req.new_account_number||req.account_number||"—";
+  const isApprove=status==="APPROVED";
+
+  const ok=await askConfirm({
+   kicker:"BANK REQUEST · REF #"+shortId,
+   title:isApprove?"Approve & Sync Bank Account":"Decline Bank Change Request",
+   desc:isApprove
+    ?"This will approve the request and automatically update the member's registered bank account."
+    :"This will mark the member's bank account change request as declined.",
+   rows:[
+    {label:"Bank",value:bankName},
+    {label:"Account Holder",value:holder},
+    {label:"Account Number",value:accNum},
+    ...(note?[{label:"Reviewer Note",value:note}]:[])
+   ],
+   confirmText:isApprove?"✓ APPROVE & SYNC":"✕ DECLINE",
+   danger:!isApprove
+  });
+  if(!ok)return;
+
+  if(btn){btn.disabled=true;btn.textContent=isApprove?"SYNCING...":"DECLINING...";}
+  const cardEl=$("bankCard_"+id);
+  if(cardEl)cardEl.style.opacity="0.72";
+
+  const {error}=await supabaseClient
+   .from("bank_account_change_requests")
+   .update({status,reviewer_note:note||null,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()})
+   .eq("id",id);
+  if(error)throw error;
+
+  if(isApprove){
+   await supabaseClient
+    .from("Members")
+    .update({
+     bank_name:bankName==="—"||!bankName?null:bankName,
+     account_holder:holder==="—"||!holder?null:holder,
+     account_number:accNum==="—"||!accNum?null:accNum
+    })
+    .eq("id",req.user_id);
+  }
+
+  const msg=isApprove
+   ?"✓ Request #"+shortId+" approved and member's registered bank account synced."
+   :"✕ Request #"+shortId+" declined.";
+  feedback("bankFeedback",msg,false);
+  showToast(msg,isApprove?"success":"info");
+  await loadBankRequests();
+ }catch(e){
+  console.error(e);
+  const errMsg="Unable to update bank request: "+(e.message||"Permission denied.");
+  feedback("bankFeedback",errMsg,true);
+  showToast(errMsg,"error");
+ }finally{
+  const cardEl=$("bankCard_"+id);
+  if(cardEl)cardEl.style.opacity="1";
+  if(btn){btn.disabled=false;btn.textContent=origText;}
+ }
+}
+async function loadTaskSubmissions(){
+ const {data,error}=await supabaseClient.from("task_submissions").select("id,task_id,user_id,screenshot_path,video_seen,confirmation,status,reviewer_note,submitted_at,reviewed_at").order("submitted_at",{ascending:false}).limit(200);
+ if(error){if($("taskSubmissionsList"))$("taskSubmissionsList").innerHTML='<div class="empty">Could not load task submissions: '+esc(error.message)+'</div>';return}
+ submissionRows=data||[];
+ renderTaskSubmissions();
+}
+async function renderTaskSubmissions(){
+ const box=$("taskSubmissionsList");
+ if(!box)return;
+ const pending=submissionRows.filter(x=>String(x.status||"PENDING").toUpperCase()==="PENDING").length;
+ const approved=submissionRows.filter(x=>String(x.status||"").toUpperCase()==="APPROVED").length;
+ const rejected=submissionRows.filter(x=>["REJECTED","DECLINED"].includes(String(x.status||"").toUpperCase())).length;
+ if($("subPendingCount"))$("subPendingCount").textContent=pending;
+ if($("subApprovedCount"))$("subApprovedCount").textContent=approved;
+ if($("subRejectedCount"))$("subRejectedCount").textContent=rejected;
+
+ const f=String(activeSubmissionFilter||"").toUpperCase();
+ const rows=submissionRows.filter(x=>!f||String(x.status||"PENDING").toUpperCase()===f);
+ const memberObjMap=new Map(memberRows.map(m=>[String(m.id),m]));
+ const memberNameMap=new Map(memberRows.map(m=>[String(m.id),m["Full name"]||"Member"]));
+ const taskTitleMap=new Map(taskRows.map(t=>[String(t.id),t.title||("Task #"+t.id)]));
+
+ if(!rows.length){box.innerHTML='<div class="empty">No task submissions match this filter.</div>';return;}
+
+ const cards=await Promise.all(rows.map(async x=>{
+  const id=Number(x.id);
+  const st=String(x.status||"PENDING").toUpperCase();
+  const cardCls=st==="APPROVED"?"approved":(st==="REJECTED"||st==="DECLINED"?"rejected":"");
+  const member=memberObjMap.get(String(x.user_id))||{};
+  const level=Number(member.membership_level)||0;
+  const dailyCredit=LEVEL_DAILY_INCOME[level]??0;
+  const taskName=taskTitleMap.get(String(x.task_id))||("Task #"+(x.task_id||"—"));
+
+  let proofHtml="";
+  if(x.screenshot_path){
+   const {data:signed,error:se}=await supabaseClient.storage.from(TASK_PROOF_BUCKET).createSignedUrl(x.screenshot_path,600);
+   if(!se&&signed?.signedUrl){
+    proofHtml='<p style="margin-top:8px"><a class="btn secondary" href="'+esc(signed.signedUrl)+'" target="_blank" rel="noopener noreferrer">VIEW SCREENSHOT PROOF ↗</a></p>';
+   }
+  }
+
+  const canCredit=st!=="APPROVED"&&dailyCredit>0;
+  return '<article id="subCard_'+id+'" class="lux-record '+cardCls+'">'+
+   '<div class="record-top"><div><h4>'+esc(taskName)+' · '+money(dailyCredit)+' Daily</h4>'+
+   memberBadge(x.user_id,memberNameMap)+
+   '<div class="meta-time">VIP Level: <strong>Level '+esc(level)+'</strong> · Video Seen: <strong>'+(x.video_seen?"Yes":"No")+'</strong> · Submitted: '+dateFmt(x.submitted_at)+'</div></div>'+
+   statusPill(st)+'</div>'+
+   '<div class="bank-card-box">'+
+   '<div><span>MEMBER VIP LEVEL</span><strong>Level '+esc(level)+'</strong></div>'+
+   '<div><span>DAILY INCOME CREDIT</span><strong>'+money(dailyCredit)+'</strong></div>'+
+   '<div><span>CONFIRMATION</span><strong>'+esc(x.confirmation||"Submitted")+'</strong></div>'+
+   '</div>'+
+   proofHtml+
+   '<div class="note-box-wrap"><div class="note-box-label">REVIEWER NOTE <span>Optional</span></div><textarea id="subNote_'+id+'" rows="2" placeholder="Optional note for this task review...">'+esc(x.reviewer_note||"")+'</textarea></div>'+
+   '<div class="actions">'+
+   '<button type="button" class="btn approve-lux" '+(canCredit?"":"disabled")+' onclick="creditTaskIncome('+id+',this)">✓ CREDIT '+esc(money(dailyCredit))+'</button>'+
+   '<button type="button" class="btn decline-lux" onclick="declineTaskSubmission('+id+',this)">✕ DECLINE</button>'+
+   '</div></article>';
+ }));
+ box.innerHTML=cards.join("");
+}
+
+async function creditTaskIncome(submissionId,btn){
+ const orig=btn?.textContent||"✓ CREDIT";
+ try{
+  requireManagement();
+  const sub=submissionRows.find(r=>Number(r.id)===Number(submissionId));
+  if(!sub)throw new Error("Submission not found.");
+
+  const {data:member,error:memErr}=await supabaseClient.from("Members").select("membership_level").eq("id",sub.user_id).maybeSingle();
+  if(memErr)throw memErr;
+
+  const level=Number(member?.membership_level)||0;
+  const creditAmount=LEVEL_DAILY_INCOME[level]??0;
+  if(creditAmount<=0)throw new Error("No daily income amount configured for Level "+level+".");
+
+  const note=$("subNote_"+submissionId)?.value.trim()||("Credited "+money(creditAmount)+" daily income for Level "+level);
+  const ok=await askConfirm({
+   kicker:"DAILY INCOME CREDIT · #"+submissionId,
+   title:"Approve Task & Credit Daily Income",
+   desc:"Credit the member's level daily income directly to their dashboard balance.",
+   rows:[
+    {label:"Member ID",value:sub.user_id},
+    {label:"VIP Level",value:"Level "+level},
+    {label:"Daily Income Credit",value:money(creditAmount)},
+    {label:"Note",value:note}
+   ],
+   confirmText:"✓ CREDIT "+money(creditAmount),
+   danger:false
+  });
+  if(!ok)return;
+
+  if(btn){btn.disabled=true;btn.textContent="CREDITING...";}
+
+  const {error:logErr}=await supabaseClient.from("member_daily_income_credits").insert({
+   user_id:sub.user_id,
+   submission_id:Number(submissionId),
+   membership_level:level,
+   amount:creditAmount,
+   credited_by:currentUser.id
+  });
+  if(logErr){
+   if(logErr.code==="23505")throw new Error("Daily income has already been credited for this submission.");
+   throw logErr;
+  }
+
+  const {data:existingBal}=await supabaseClient.from("member_balances").select("balance").eq("user_id",sub.user_id).maybeSingle();
+  const nextBalance=Number(((Number(existingBal?.balance||0))+creditAmount).toFixed(2));
+  const {error:balErr}=await supabaseClient.from("member_balances").upsert({
+   user_id:sub.user_id,
+   balance:nextBalance,
+   updated_at:new Date().toISOString()
+  },{onConflict:"user_id"});
+  if(balErr)throw balErr;
+
+  const {error:updErr}=await supabaseClient.from("task_submissions").update({
+   status:"APPROVED",
+   reviewer_note:note,
+   reviewed_by:currentUser.id,
+   reviewed_at:new Date().toISOString()
+  }).eq("id",submissionId);
+  if(updErr)throw updErr;
+
+  const msg="✓ Credited "+money(creditAmount)+" (Level "+level+") to member dashboard.";
+  feedback("submissionFeedback",msg,false);
+  showToast(msg,"success");
+  await loadTaskSubmissions();
+ }catch(e){
+  console.error(e);
+  const errMsg="Unable to credit daily income: "+(e.message||"Error");
+  feedback("submissionFeedback",errMsg,true);
+  showToast(errMsg,"error");
+ }finally{
+  if(btn){btn.disabled=false;btn.textContent=orig;}
+ }
+}
+
+async function declineTaskSubmission(submissionId,btn){
+ const orig=btn?.textContent||"✕ DECLINE";
+ try{
+  requireManagement();
+  const note=$("subNote_"+submissionId)?.value.trim()||"Task proof not approved.";
+  if(btn){btn.disabled=true;btn.textContent="DECLINING...";}
+  const {error}=await supabaseClient.from("task_submissions").update({
+   status:"REJECTED",
+   reviewer_note:note,
+   reviewed_by:currentUser.id,
+   reviewed_at:new Date().toISOString()
+  }).eq("id",submissionId);
+  if(error)throw error;
+  const msg="✕ Task submission #"+submissionId+" declined.";
+  feedback("submissionFeedback",msg,false);
+  showToast(msg,"info");
+  await loadTaskSubmissions();
+ }catch(e){
+  const errMsg="Unable to decline submission: "+(e.message||"Error");
+  feedback("submissionFeedback",errMsg,true);
+  showToast(errMsg,"error");
+ }finally{
+  if(btn){btn.disabled=false;btn.textContent=orig;}
+ }
+}
+
 async function loadPhotos(){
  const {data,error}=await supabaseClient.from("member_profile_photos").select("user_id,photo_path,updated_at").order("updated_at",{ascending:false}).limit(100);
  if(error){$("photosList").innerHTML='<div class="empty">Could not load profile photos: '+esc(error.message)+'</div>';return}
  const rows=data||[];
  if(!rows.length){$("photosList").innerHTML='<div class="empty">No profile photos have been uploaded.</div>';return}
- const cards=await Promise.all(rows.map(async x=>{const {data:signed,error:se}=await supabaseClient.storage.from(PROFILE_PHOTO_BUCKET).createSignedUrl(x.photo_path,600);const url=!se?signed?.signedUrl:"";return '<article class="record"><h4>Member: '+esc(x.user_id)+'</h4><p>Updated: '+dateFmt(x.updated_at)+'</p>'+(url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener">Open private photo</a></p>':'<p>Photo preview unavailable or storage permission denied.</p>')+'</article>'}));
+ const memberMap=new Map(memberRows.map(m=>[String(m.id),m["Full name"]||"Member"]));
+ const cards=await Promise.all(rows.map(async x=>{const {data:signed,error:se}=await supabaseClient.storage.from(PROFILE_PHOTO_BUCKET).createSignedUrl(x.photo_path,600);const url=!se?signed?.signedUrl:"";return '<article class="record"><h4>Member Profile Photo</h4>'+memberBadge(x.user_id,memberMap)+'<div class="meta-time">Updated: '+dateFmt(x.updated_at)+'</div>'+(url?'<p style="margin-top:10px"><a class="btn secondary" href="'+esc(url)+'" target="_blank" rel="noopener">OPEN PRIVATE PHOTO ↗</a></p>':'<p>Photo preview unavailable or storage permission denied.</p>')+'</article>'}));
  $("photosList").innerHTML=cards.join("");
 }
 function renderOverview(){
@@ -332,15 +827,37 @@ function renderOverview(){
  $("recentPayments").innerHTML=recent.length?'<div class="table-wrap"><table><thead><tr><th>TYPE</th><th>AMOUNT</th><th>MEMBER ID</th><th>STATUS</th><th>DATE</th></tr></thead><tbody>'+recent.map(x=>'<tr><td>'+esc(x.request_type)+'</td><td>'+money(x.amount)+'</td><td>'+esc(x.user_id)+'</td><td>'+statusPill(x.status)+'</td><td>'+dateFmt(x.created_at)+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No payment records available.</div>';
 }
 $("loginForm").addEventListener("submit",e=>{e.preventDefault();signIn()});
-$("logoutButton").addEventListener("click",async()=>{if(confirm("Sign out of the administration panel?")){await supabaseClient.auth.signOut();location.reload()}});
+$("logoutButton").addEventListener("click",async()=>{
+ const ok=await askConfirm({
+  kicker:"SESSION CONTROL",
+  title:"Sign Out of Admin Center",
+  desc:"End your current administrator session?",
+  confirmText:"LOG OUT",
+  danger:true
+ });
+ if(ok){await supabaseClient.auth.signOut();location.reload()}
+});
 $("refreshAll").addEventListener("click",refreshAll);
-$("reloadMembers").addEventListener("click",loadMembers);$("reloadTasks").addEventListener("click",loadTasks);$("reloadPayments").addEventListener("click",loadPayments);$("reloadComplaints").addEventListener("click",loadComplaints);$("reloadBank").addEventListener("click",loadBankRequests);$("reloadPhotos").addEventListener("click",loadPhotos);
+$("reloadMembers").addEventListener("click",loadMembers);$("reloadTasks").addEventListener("click",loadTasks);$("reloadPayments").addEventListener("click",loadPayments);$("reloadComplaints").addEventListener("click",loadComplaints);$("reloadBank").addEventListener("click",loadBankRequests);
+$("reloadSubmissions")?.addEventListener("click",loadTaskSubmissions);
+document.querySelectorAll("[data-sub-filter]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  activeSubmissionFilter=btn.dataset.subFilter||"";
+  document.querySelectorAll("[data-sub-filter]").forEach(b=>{
+   const isAct=b===btn;
+   b.classList.toggle("active",isAct);
+   b.setAttribute("aria-selected",String(isAct));
+  });
+  renderTaskSubmissions();
+ });
+});$("reloadPhotos").addEventListener("click",loadPhotos);
 $("memberSearch").addEventListener("input",renderMembers);$("memberStatusFilter").addEventListener("change",renderMembers);
 $("paymentSearch").addEventListener("input",renderPayments);$("paymentFilter").addEventListener("change",renderPayments);
 $("complaintSearch").addEventListener("input",renderComplaints);$("complaintFilter").addEventListener("change",renderComplaints);
+$("bankFilter").addEventListener("change",renderBankRequests);
 $("taskForm").addEventListener("submit",createTask);$("vipForm").addEventListener("submit",updateVIP);
 supabaseClient.auth.onAuthStateChange((_event,session)=>{if(!session?.user){currentUser=null;$("app").hidden=true;$("loginScreen").hidden=false}});
-checkSession().catch(e=>{console.error(e);feedback("loginError",e.message||"Unable to verify session")});
+checkSession().catch(e=>{console.error(e);feedback("loginError",e.message||"Unable to verify session",true)});
 </script>
 </body>
 </html>
